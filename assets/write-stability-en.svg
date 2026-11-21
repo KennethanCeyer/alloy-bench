@@ -10,7 +10,7 @@
       .nt { font: 400 11px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #6b7280; }
     </style>
   </defs>
-  <rect width="960" height="290" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="289" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
 
   <line x1="32" y1="24" x2="54" y2="24" stroke="#101216" stroke-width="2.2"/>
   <text x="62" y="28" class="lg">AlloyDB (11,330 TPS)</text>

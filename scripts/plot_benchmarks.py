@@ -24,7 +24,12 @@ def e(s: str) -> str:
     return html.escape(str(s), quote=False)
 
 
-def svg_head(w: int, h: int, aria: str) -> str:
+def svg_head(w: int, h: int, aria: str, rounded_frame: bool = False) -> str:
+    bg = (
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>\n'
+        if rounded_frame
+        else f'  <rect width="{w}" height="{h}" fill="#ffffff"/>\n'
+    )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{e(aria)}">
   <defs>
     <style>
@@ -37,11 +42,10 @@ def svg_head(w: int, h: int, aria: str) -> str:
       .nt {{ font: 400 11px {FONT_SANS}; fill: #6b7280; }}
     </style>
   </defs>
-  <rect width="{w}" height="{h}" fill="#ffffff"/>
-"""
+{bg}"""
 
 
-def plot_oltp_scaling(oltp: dict, out_dir: Path, lang: str):
+def plot_oltp_scaling(oltp: dict, out_dir: Path, lang: str, rounded: bool = False):
     clients = ["16", "32", "64", "128"]
     alloy = oltp.get("alloydb_pg16", {})
     csql = oltp.get("cloudsql_pg16", {})
@@ -55,7 +59,7 @@ def plot_oltp_scaling(oltp: dict, out_dir: Path, lang: str):
     xl = "동시 클라이언트" if lang == "ko" else "Clients"
 
     w, h = 960, 340
-    parts = [svg_head(w, h, "OLTP Scaling")]
+    parts = [svg_head(w, h, "OLTP Scaling", rounded)]
 
     # Compact top legend
     parts.append(f'  <rect x="32" y="18" width="11" height="11" rx="2.5" fill="{C_INK}"/>')
@@ -107,7 +111,7 @@ def plot_oltp_scaling(oltp: dict, out_dir: Path, lang: str):
     (out_dir / f"oltp-scaling-{lang}.svg").write_text("\n".join(parts), encoding="utf-8")
 
 
-def plot_write_stability(oltp: dict, out_dir: Path, lang: str):
+def plot_write_stability(oltp: dict, out_dir: Path, lang: str, rounded: bool = False):
     sa = oltp.get("alloydb_pg16", {}).get("write_stress", {}).get("series", [])
     sc = oltp.get("cloudsql_pg16", {}).get("write_stress", {}).get("series", [])
     ca = oltp.get("alloydb_pg16", {}).get("write_stress", {})
@@ -116,7 +120,7 @@ def plot_write_stability(oltp: dict, out_dir: Path, lang: str):
         return
 
     w, h = 960, 290
-    parts = [svg_head(w, h, "Sustained Write Stability")]
+    parts = [svg_head(w, h, "Sustained Write Stability", rounded)]
 
     # Legend bar
     parts.append(f'  <line x1="32" y1="24" x2="54" y2="24" stroke="{C_INK}" stroke-width="2.2"/>')
@@ -164,7 +168,7 @@ def plot_write_stability(oltp: dict, out_dir: Path, lang: str):
     (out_dir / f"write-stability-{lang}.svg").write_text("\n".join(parts), encoding="utf-8")
 
 
-def plot_olap_comparison(olap_csql: dict, olap_arow: dict, olap_acol: dict, out_dir: Path, lang: str):
+def plot_olap_comparison(olap_csql: dict, olap_arow: dict, olap_acol: dict, out_dir: Path, lang: str, rounded: bool = False):
     q_order = ["Q1_full_scan_agg", "Q2_date_range_agg", "Q3_star_join_3way", "Q4_wide_narrow_proj", "Q5_point_lookup"]
     labels = {
         "ko": {
@@ -184,7 +188,7 @@ def plot_olap_comparison(olap_csql: dict, olap_arow: dict, olap_acol: dict, out_
     }[lang]
 
     w, h = 960, 386
-    parts = [svg_head(w, h, "OLAP Latency")]
+    parts = [svg_head(w, h, "OLAP Latency", rounded)]
 
     # Legend
     parts.append(f'  <rect x="32" y="18" width="11" height="11" rx="2.5" fill="{C_LIGHT}"/>')
@@ -231,7 +235,7 @@ def plot_olap_comparison(olap_csql: dict, olap_arow: dict, olap_acol: dict, out_
     (out_dir / f"olap-latency-{lang}.svg").write_text("\n".join(parts), encoding="utf-8")
 
 
-def plot_htap_impact(htap_csql: dict, htap_alloy: dict, out_dir: Path, lang: str):
+def plot_htap_impact(htap_csql: dict, htap_alloy: dict, out_dir: Path, lang: str, rounded: bool = False):
     if not htap_csql or not htap_alloy:
         return
 
@@ -241,7 +245,7 @@ def plot_htap_impact(htap_csql: dict, htap_alloy: dict, out_dir: Path, lang: str
     l_conc = "OLTP + OLAP"
 
     w, h = 960, 286
-    parts = [svg_head(w, h, "HTAP Impact")]
+    parts = [svg_head(w, h, "HTAP Impact", rounded)]
 
     # Legend
     parts.append(f'  <rect x="32" y="18" width="11" height="11" rx="2.5" fill="{C_LIGHT}"/>')
@@ -310,6 +314,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--results-dir", required=True)
     parser.add_argument("--out-dir", required=True)
+    parser.add_argument("--rounded", action="store_true")
     args = parser.parse_args()
 
     res, out = Path(args.results_dir), Path(args.out_dir)
@@ -323,12 +328,12 @@ def main():
     htap_alloy = json.loads((res / "htap_alloydb_columnar.json").read_text(encoding="utf-8"))
 
     for lang in ("ko", "en"):
-        plot_oltp_scaling(oltp, out, lang)
-        plot_write_stability(oltp, out, lang)
-        plot_olap_comparison(olap_csql, olap_arow, olap_acol, out, lang)
-        plot_htap_impact(htap_csql, htap_alloy, out, lang)
+        plot_oltp_scaling(oltp, out, lang, args.rounded)
+        plot_write_stability(oltp, out, lang, args.rounded)
+        plot_olap_comparison(olap_csql, olap_arow, olap_acol, out, lang, args.rounded)
+        plot_htap_impact(htap_csql, htap_alloy, out, lang, args.rounded)
 
-    print(f"Generated 8 minimal benchmark SVGs in {out}")
+    print(f"Generated 8 minimal benchmark SVGs in {out} (rounded={args.rounded})")
 
 
 if __name__ == "__main__":

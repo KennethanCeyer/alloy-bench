@@ -10,7 +10,7 @@
       .nt { font: 400 11px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #6b7280; }
     </style>
   </defs>
-  <rect width="960" height="286" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="959" height="285" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
 
   <rect x="32" y="18" width="11" height="11" rx="2.5" fill="#ced3dc"/>
   <text x="49" y="28" class="lg">OLTP 단독</text>
