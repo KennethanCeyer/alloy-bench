@@ -1,54 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-label="OLTP 쓰기 부하와 분석 쿼리 동시 실행 시 간섭 비교">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="286" viewBox="0 0 960 286" role="img" aria-label="HTAP Impact">
   <defs>
     <style>
-      .eyebrow { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
-      .title { font: 700 22px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; letter-spacing: -0.02em; }
-      .subtitle { font: 400 13px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
-      .panel-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
-      .axis-label { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
-      .tick { font: 400 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; }
-      .val { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #101216; }
-      .val-muted { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
-      .legend { font: 500 12px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
-      .note { font: 400 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #6b7280; }
+      .ptitle { font: 600 13.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .ax { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
+      .tk { font: 400 10.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; }
+      .v { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #101216; }
+      .vm { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
+      .lg { font: 500 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .nt { font: 400 11px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #6b7280; }
     </style>
   </defs>
-  <rect width="1120" height="430" fill="#ffffff"/>
+  <rect width="960" height="286" fill="#ffffff"/>
 
-  <text x="48" y="44" class="eyebrow">HTAP INTERFERENCE · 32 OLTP CLIENTS + CONCURRENT OLAP AGGREGATION (45S)</text>
-  <text x="48" y="74" class="title">OLTP 쓰기 부하와 분석 쿼리 동시 실행 시 간섭 비교</text>
-  <text x="48" y="98" class="subtitle">32개 OLTP 클라이언트가 동시에 쓰기를 수행하는 동안 10M 행 범위 집계 쿼리를 반복 실행한 결과</text>
-  <rect x="48" y="120" width="520" height="280" rx="14" fill="#f6f7f9"/>
-  <text x="72" y="152" class="panel-title">OLTP 처리량 유지 (TPS)</text>
-  <rect x="72" y="166" width="11" height="11" rx="2.5" fill="#c9ced6"/>
-  <text x="89" y="176" class="note">OLTP 단독</text>
-  <rect x="188" y="166" width="11" height="11" rx="2.5" fill="#101216"/>
-  <text x="205" y="176" class="note">OLTP + OLAP 동시</text>
-  <line x1="112" y1="348.0" x2="536" y2="348.0" stroke="#ebedf0" stroke-width="1"/>
-  <line x1="112" y1="297.3" x2="536" y2="297.3" stroke="#ebedf0" stroke-width="1"/>
-  <line x1="112" y1="246.7" x2="536" y2="246.7" stroke="#ebedf0" stroke-width="1"/>
-  <line x1="112" y1="196.0" x2="536" y2="196.0" stroke="#ebedf0" stroke-width="1"/>
-  <rect x="168.0" y="226.4" width="44" height="121.6" rx="5" fill="#c9ced6"/>
-  <text x="190.0" y="219.4" text-anchor="middle" class="val-muted">4,108</text>
-  <rect x="224.0" y="254.6" width="44" height="93.4" rx="5" fill="#101216"/>
-  <text x="246.0" y="247.6" text-anchor="middle" class="val">3,155</text>
-  <text x="218.0" y="370.0" text-anchor="middle" class="legend">Cloud SQL PG 16</text>
-  <text x="218.0" y="388.0" text-anchor="middle" class="tick">(-23.2%)</text>
-  <rect x="380.0" y="232.4" width="44" height="115.6" rx="5" fill="#c9ced6"/>
-  <text x="402.0" y="225.4" text-anchor="middle" class="val-muted">3,906</text>
-  <rect x="436.0" y="256.9" width="44" height="91.1" rx="5" fill="#101216"/>
-  <text x="458.0" y="249.9" text-anchor="middle" class="val">3,077</text>
-  <text x="430.0" y="370.0" text-anchor="middle" class="legend">AlloyDB Columnar</text>
-  <text x="430.0" y="388.0" text-anchor="middle" class="tick">(-21.2%)</text>
-  <rect x="592" y="120" width="480" height="280" rx="14" fill="#f6f7f9"/>
-  <text x="616" y="152" class="panel-title">동시 분석 쿼리 중앙 지연 (ms, 낮을수록 유리)</text>
-  <text x="616" y="204" class="legend">Cloud SQL PG 16</text>
-  <text x="766" y="204" class="note"> (4회 완료)</text>
-  <rect x="616" y="216" width="280.0" height="28" rx="6" fill="#c9ced6"/>
-  <text x="906.0" y="235" class="val-muted">11,922.6 ms</text>
-  <text x="616" y="294" class="legend">AlloyDB Columnar</text>
-  <text x="766" y="294" class="note"> (9회 완료)</text>
-  <rect x="616" y="306" width="127.7" height="28" rx="6" fill="#101216"/>
-  <text x="753.7" y="325" class="val">5,435.9 ms</text>
-  <text x="616" y="380" class="note">동시 쓰기 부하 하에서 AlloyDB Columnar 분석 지연 2.2x 단축</text>
+  <rect x="32" y="18" width="11" height="11" rx="2.5" fill="#ced3dc"/>
+  <text x="49" y="28" class="lg">OLTP 단독</text>
+  <rect x="148" y="18" width="11" height="11" rx="2.5" fill="#101216"/>
+  <text x="165" y="28" class="lg">OLTP + OLAP</text>
+  <rect x="32" y="42" width="438" height="224" rx="14" fill="#f6f7f9"/>
+  <text x="52" y="70" class="ptitle">OLTP TPS (32 clients)</text>
+  <line x1="76" y1="214.0" x2="426" y2="214.0" stroke="#e8eaee" stroke-width="1"/>
+  <line x1="76" y1="174.0" x2="426" y2="174.0" stroke="#e8eaee" stroke-width="1"/>
+  <line x1="76" y1="134.0" x2="426" y2="134.0" stroke="#e8eaee" stroke-width="1"/>
+  <line x1="76" y1="94.0" x2="426" y2="94.0" stroke="#e8eaee" stroke-width="1"/>
+  <rect x="121.5" y="118.0" width="36" height="96.0" rx="4.5" fill="#ced3dc"/>
+  <text x="139.5" y="112.0" text-anchor="middle" class="vm">4,108</text>
+  <rect x="169.5" y="140.3" width="36" height="73.7" rx="4.5" fill="#101216"/>
+  <text x="187.5" y="134.3" text-anchor="middle" class="v">3,155</text>
+  <text x="163.5" y="232.0" text-anchor="middle" class="lg">Cloud SQL</text>
+  <text x="163.5" y="248.0" text-anchor="middle" class="tk">(-23.2%)</text>
+  <rect x="296.5" y="122.7" width="36" height="91.3" rx="4.5" fill="#ced3dc"/>
+  <text x="314.5" y="116.7" text-anchor="middle" class="vm">3,906</text>
+  <rect x="344.5" y="142.1" width="36" height="71.9" rx="4.5" fill="#101216"/>
+  <text x="362.5" y="136.1" text-anchor="middle" class="v">3,077</text>
+  <text x="338.5" y="232.0" text-anchor="middle" class="lg">AlloyDB</text>
+  <text x="338.5" y="248.0" text-anchor="middle" class="tk">(-21.2%)</text>
+  <rect x="490" y="42" width="438" height="224" rx="14" fill="#f6f7f9"/>
+  <text x="510" y="70" class="ptitle">동시 OLAP 중앙 지연 (ms)</text>
+  <text x="514" y="110" class="lg">Cloud SQL (4q)</text>
+  <rect x="514" y="120" width="239.1" height="24" rx="5" fill="#ced3dc"/>
+  <text x="761.1" y="136" class="vm">11,923 ms</text>
+  <text x="514" y="184" class="lg">AlloyDB (9q)</text>
+  <rect x="514" y="194" width="109.0" height="24" rx="5" fill="#101216"/>
+  <text x="631.0" y="210" class="v">5,436 ms (2.2x)</text>
 </svg>

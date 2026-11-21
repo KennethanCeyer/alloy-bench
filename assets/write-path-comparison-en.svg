@@ -1,85 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-label="Write Path Comparison: Standard PostgreSQL vs AlloyDB">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-label="Write Path Comparison">
 
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#101216"/>
     </marker>
-    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6b7280"/>
-    </marker>
-    <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ffffff"/>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8b92a1"/>
     </marker>
     <style>
-      .eyebrow { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
-      .title { font: 700 24px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; letter-spacing: -0.02em; }
-      .subtitle { font: 400 13.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
-      .zone-label { font: 600 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; letter-spacing: 0.04em; }
-      .node-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
-      .node-desc { font: 400 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
-      .node-mono { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
-      .dark-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
-      .dark-desc { font: 400 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #d1d5db; }
-      .dark-mono { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e5e7eb; }
-      .tag { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
-      .edge-label { font: 500 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #374151; }
-      .surface { fill: #f6f7f9; }
-      .surface-alt { fill: #eef0f3; }
+      .zone { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
+      .lbl { font: 600 14px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .sub { font: 400 12px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
+      .mono { font: 500 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #101216; }
+      .lbl-w { font: 600 14px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .sub-w { font: 400 12px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #d1d5db; }
+      .mono-w { font: 500 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .edge { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
+      .surf { fill: #f6f7f9; }
+      .surf2 { fill: #eceff3; }
       .card { fill: #ffffff; }
-      .card-dark { fill: #101216; }
-      .pill { fill: #ffffff; }
-      .pill-muted { fill: #e5e7eb; }
-      .line { fill: none; stroke: #101216; stroke-width: 1.6; marker-end: url(#arrow); }
-      .line-muted { fill: none; stroke: #6b7280; stroke-width: 1.4; stroke-dasharray: 5 4; marker-end: url(#arrow-muted); }
-      .divider { stroke: #e5e7eb; stroke-width: 1; }
+      .dark { fill: #101216; }
+      .ln { fill: none; stroke: #101216; stroke-width: 1.6; marker-end: url(#arr); }
+      .ln-m { fill: none; stroke: #8b92a1; stroke-width: 1.4; stroke-dasharray: 5 4; marker-end: url(#arr-m); }
     </style>
   </defs>
 
-  <rect width="1120" height="520" fill="#ffffff"/>
+  <rect width="960" height="290" fill="#ffffff"/>
 
-  <text x="48" y="48" class="eyebrow">STORAGE I/O PATH · WRITE AMPLIFICATION COMPARISON</text>
-  <text x="48" y="80" class="title">Write Path Comparison: Standard PostgreSQL vs AlloyDB</text>
-  <text x="48" y="106" class="subtitle">Eliminating 8 KB full-page writes and checkpoint dirty-buffer flushes removes write-latency spikes.</text>
+  <!-- Top Row: Standard PG -->
+  <rect x="32" y="24" width="896" height="110" rx="16" class="surf"/>
+  <text x="54" y="50" class="zone">Standard PostgreSQL (Cloud SQL)</text>
 
-  <!-- Left column: Standard PG -->
-  <rect x="48" y="132" width="496" height="352" rx="16" class="surface"/>
-  <text x="72" y="164" class="node-title">Standard PostgreSQL (Cloud SQL · PD-SSD)</text>
-  <text x="72" y="184" class="node-desc">Monolithic buffer flush + block-device write amplification</text>
+  <rect x="54" y="64" width="248" height="50" rx="10" class="card"/>
+  <text x="178" y="94" text-anchor="middle" class="mono">XLogInsert() + 8 KB FPI</text>
 
-  <rect x="72" y="204" width="448" height="72" rx="10" class="card"/>
-  <text x="90" y="232" class="node-title" style="font-size:13.5px">1. XLogInsert() writes WAL + 8 KB Full-Page Images</text>
-  <text x="90" y="254" class="node-desc" style="font-size:12px">First page edit after each checkpoint emits the entire 8 KB page to prevent torn pages</text>
+  <line x1="302" y1="89" x2="352" y2="89" class="ln-m"/>
 
-  <line x1="296" y1="276" x2="296" y2="298" class="line-muted"/>
+  <rect x="356" y="64" width="248" height="50" rx="10" class="card"/>
+  <text x="480" y="94" text-anchor="middle" class="mono">BufferSync() Dirty Flush</text>
 
-  <rect x="72" y="302" width="448" height="72" rx="10" class="card"/>
-  <text x="90" y="330" class="node-title" style="font-size:13.5px">2. BufferSync() flushes dirty 8 KB heap &amp; index blocks</text>
-  <text x="90" y="352" class="node-desc" style="font-size:12px">Checkpointer and bgwriter push dirty shared_buffers pages to persistent disk</text>
+  <line x1="604" y1="89" x2="654" y2="89" class="ln-m"/>
 
-  <line x1="296" y1="374" x2="296" y2="396" class="line-muted"/>
+  <rect x="658" y="64" width="248" height="50" rx="10" class="surf2"/>
+  <text x="782" y="94" text-anchor="middle" class="lbl">PD-SSD IOPS Contention</text>
 
-  <rect x="72" y="400" width="448" height="66" rx="10" class="surface-alt"/>
-  <text x="90" y="426" class="node-title" style="font-size:13.5px">3. OS Page Cache &amp; PD-SSD IOPS contention</text>
-  <text x="90" y="447" class="node-desc" style="font-size:12px">WAL fsync, checkpoint writes, and autovacuum compete for the same block-device queue</text>
+  <!-- Bottom Row: AlloyDB -->
+  <rect x="32" y="154" width="896" height="110" rx="16" class="surf"/>
+  <text x="54" y="180" class="zone">AlloyDB for PostgreSQL</text>
 
-  <!-- Right column: AlloyDB -->
-  <rect x="576" y="132" width="496" height="352" rx="16" class="surface"/>
-  <text x="600" y="164" class="node-title">AlloyDB for PostgreSQL (Distributed LPS)</text>
-  <text x="600" y="184" class="node-desc">Log-centric storage · zero dirty-page writes from compute</text>
+  <rect x="54" y="194" width="248" height="50" rx="10" class="card"/>
+  <text x="178" y="224" text-anchor="middle" class="mono">WAL Delta Stream Only</text>
 
-  <rect x="600" y="204" width="448" height="72" rx="10" class="card"/>
-  <text x="618" y="232" class="node-title" style="font-size:13.5px">1. Ship compact WAL delta records only</text>
-  <text x="618" y="254" class="node-desc" style="font-size:12px">No 8 KB full-page images; compute sends minimal redo deltas over the network</text>
+  <line x1="302" y1="219" x2="352" y2="219" class="ln"/>
 
-  <line x1="824" y1="276" x2="824" y2="298" class="line"/>
+  <rect x="356" y="194" width="248" height="50" rx="10" class="card"/>
+  <text x="480" y="224" text-anchor="middle" class="mono">Multi-Zone WAL Commit</text>
 
-  <rect x="600" y="302" width="448" height="72" rx="10" class="card"/>
-  <text x="618" y="330" class="node-title" style="font-size:13.5px">2. Acknowledge commit on multi-zone WAL durability</text>
-  <text x="618" y="352" class="node-desc" style="font-size:12px">Compute avoids checkpoint write storms because dirty pages never flush over network</text>
+  <line x1="604" y1="219" x2="654" y2="219" class="ln"/>
 
-  <line x1="824" y1="374" x2="824" y2="396" class="line"/>
-
-  <rect x="600" y="400" width="448" height="66" rx="10" class="card-dark"/>
-  <text x="618" y="426" class="dark-title" style="font-size:13.5px">3. Log Processing Service materializes pages asynchronously</text>
-  <text x="618" y="447" class="dark-desc" style="font-size:12px">Sharded storage nodes apply WAL in parallel to maintain up-to-date 8 KB page versions</text>
+  <rect x="658" y="194" width="248" height="50" rx="10" class="dark"/>
+  <text x="782" y="224" text-anchor="middle" class="lbl-w">Async Page Build (LPS)</text>
 </svg>

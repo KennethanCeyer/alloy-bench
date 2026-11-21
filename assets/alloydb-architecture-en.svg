@@ -1,107 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710" viewBox="0 0 1120 710" role="img" aria-label="AlloyDB for PostgreSQL Disaggregated Storage &amp; Columnar Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="AlloyDB Architecture">
 
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#101216"/>
     </marker>
-    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6b7280"/>
-    </marker>
-    <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ffffff"/>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8b92a1"/>
     </marker>
     <style>
-      .eyebrow { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
-      .title { font: 700 24px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; letter-spacing: -0.02em; }
-      .subtitle { font: 400 13.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
-      .zone-label { font: 600 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; letter-spacing: 0.04em; }
-      .node-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
-      .node-desc { font: 400 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
-      .node-mono { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
-      .dark-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
-      .dark-desc { font: 400 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #d1d5db; }
-      .dark-mono { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e5e7eb; }
-      .tag { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
-      .edge-label { font: 500 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #374151; }
-      .surface { fill: #f6f7f9; }
-      .surface-alt { fill: #eef0f3; }
+      .zone { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
+      .lbl { font: 600 14px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .sub { font: 400 12px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
+      .mono { font: 500 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #101216; }
+      .lbl-w { font: 600 14px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .sub-w { font: 400 12px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #d1d5db; }
+      .mono-w { font: 500 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .edge { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
+      .surf { fill: #f6f7f9; }
+      .surf2 { fill: #eceff3; }
       .card { fill: #ffffff; }
-      .card-dark { fill: #101216; }
-      .pill { fill: #ffffff; }
-      .pill-muted { fill: #e5e7eb; }
-      .line { fill: none; stroke: #101216; stroke-width: 1.6; marker-end: url(#arrow); }
-      .line-muted { fill: none; stroke: #6b7280; stroke-width: 1.4; stroke-dasharray: 5 4; marker-end: url(#arrow-muted); }
-      .divider { stroke: #e5e7eb; stroke-width: 1; }
+      .dark { fill: #101216; }
+      .ln { fill: none; stroke: #101216; stroke-width: 1.6; marker-end: url(#arr); }
+      .ln-m { fill: none; stroke: #8b92a1; stroke-width: 1.4; stroke-dasharray: 5 4; marker-end: url(#arr-m); }
     </style>
   </defs>
 
-  <rect width="1120" height="710" fill="#ffffff"/>
+  <rect width="960" height="470" fill="#ffffff"/>
 
-  <!-- Header -->
-  <text x="48" y="48" class="eyebrow">ARCHITECTURE · DISAGGREGATED COMPUTE &amp; INTELLIGENT STORAGE</text>
-  <text x="48" y="80" class="title">AlloyDB for PostgreSQL Disaggregated Storage &amp; Columnar Architecture</text>
-  <text x="48" y="106" class="subtitle">Compute nodes ship WAL delta records only; block materialization and multi-zone durability run in the storage tier.</text>
+  <!-- Compute Tier -->
+  <rect x="32" y="24" width="896" height="202" rx="16" class="surf"/>
+  <text x="54" y="50" class="zone">COMPUTE TIER</text>
 
-  <!-- Compute Tier Container (soft borderless fill) -->
-  <rect x="48" y="132" width="1024" height="236" rx="16" class="surface"/>
-  <text x="72" y="160" class="zone-label">COMPUTE TIER · STATELESS POSTGRESQL 16 NODES</text>
+  <rect x="54" y="64" width="408" height="144" rx="12" class="card"/>
+  <text x="74" y="90" class="lbl">Primary</text>
+  <rect x="74" y="102" width="368" height="26" rx="6" class="surf"/>
+  <text x="86" y="119" class="mono">PostgreSQL 16 + Buffer Pool</text>
+  <rect x="74" y="134" width="368" height="26" rx="6" class="surf"/>
+  <text x="86" y="151" class="mono">NVMe Ultra-Fast Cache</text>
+  <rect x="74" y="166" width="368" height="26" rx="6" class="dark"/>
+  <text x="86" y="183" class="mono-w">Columnar Engine (SIMD)</text>
 
-  <!-- Primary Instance -->
-  <rect x="72" y="176" width="468" height="172" rx="12" class="card"/>
-  <text x="94" y="205" class="node-title">Primary Instance</text>
-  <text x="94" y="225" class="node-desc">OLTP writes · reads · query planner</text>
-  <rect x="94" y="240" width="424" height="28" rx="7" class="surface"/>
-  <text x="108" y="259" class="node-mono">PostgreSQL Executor &amp; Buffer Pool</text>
-  <rect x="94" y="274" width="424" height="28" rx="7" class="surface"/>
-  <text x="108" y="293" class="node-mono">Ultra-Fast Cache (local NVMe block cache)</text>
-  <rect x="94" y="308" width="424" height="28" rx="7" class="card-dark"/>
-  <text x="108" y="327" class="dark-mono">Columnar Engine (SIMD vectorized scan)</text>
+  <rect x="498" y="64" width="408" height="144" rx="12" class="card"/>
+  <text x="518" y="90" class="lbl">Read Pool (&lt;= 20)</text>
+  <rect x="518" y="102" width="368" height="26" rx="6" class="surf"/>
+  <text x="530" y="119" class="mono">Shared Volume Read</text>
+  <rect x="518" y="134" width="368" height="26" rx="6" class="surf"/>
+  <text x="530" y="151" class="mono">WAL Buffer Invalidation</text>
+  <rect x="518" y="166" width="368" height="26" rx="6" class="surf2"/>
+  <text x="530" y="183" class="mono">Isolated Columnar Engine</text>
 
-  <!-- Read Pool -->
-  <rect x="580" y="176" width="468" height="172" rx="12" class="card"/>
-  <text x="602" y="205" class="node-title">Read Pool (up to 20 nodes)</text>
-  <text x="602" y="225" class="node-desc">Horizontal read scale over shared storage</text>
-  <rect x="602" y="240" width="424" height="28" rx="7" class="surface"/>
-  <text x="616" y="259" class="node-mono">Reads shared volume (no storage duplication)</text>
-  <rect x="602" y="274" width="424" height="28" rx="7" class="surface"/>
-  <text x="616" y="293" class="node-mono">WAL metadata stream invalidates stale buffers</text>
-  <rect x="602" y="308" width="424" height="28" rx="7" class="surface-alt"/>
-  <text x="616" y="327" class="node-mono">Dedicated Columnar Engine isolates OLAP</text>
+  <!-- Arrows -->
+  <line x1="258" y1="226" x2="258" y2="274" class="ln"/>
+  <rect x="172" y="238" width="172" height="22" rx="6" class="card"/>
+  <text x="258" y="253" text-anchor="middle" class="edge">WAL Delta Only</text>
 
-  <!-- Connectors between Compute and Storage -->
-  <line x1="306" y1="368" x2="306" y2="424" class="line"/>
-  <rect x="190" y="379" width="232" height="34" rx="8" class="pill"/>
-  <text x="306" y="394" text-anchor="middle" class="edge-label">WAL delta stream only</text>
-  <text x="306" y="408" text-anchor="middle" class="node-desc" style="font-size:11px">No 8 KB dirty-page flushes</text>
+  <line x1="702" y1="274" x2="702" y2="226" class="ln-m"/>
+  <rect x="604" y="238" width="196" height="22" rx="6" class="card"/>
+  <text x="702" y="253" text-anchor="middle" class="edge">8 KB Page Read (LSN)</text>
 
-  <line x1="814" y1="424" x2="814" y2="368" class="line-muted"/>
-  <rect x="706" y="379" width="216" height="34" rx="8" class="pill"/>
-  <text x="814" y="394" text-anchor="middle" class="edge-label">On-demand page fetch</text>
-  <text x="814" y="408" text-anchor="middle" class="node-desc" style="font-size:11px">LSN-consistent block reads</text>
+  <!-- Storage Tier -->
+  <rect x="32" y="278" width="896" height="168" rx="16" class="surf"/>
+  <text x="54" y="304" class="zone">STORAGE TIER</text>
 
-  <!-- Storage Tier Container -->
-  <rect x="48" y="428" width="1024" height="248" rx="16" class="surface"/>
-  <text x="72" y="456" class="zone-label">INTELLIGENT STORAGE TIER · LOG PROCESSING SERVICE + COLOSSUS</text>
+  <rect x="54" y="318" width="852" height="52" rx="10" class="card"/>
+  <text x="74" y="341" class="lbl">Log Processing Service (LPS)</text>
+  <text x="74" y="359" class="sub">Async WAL -&gt; 8 KB Page Materialization</text>
 
-  <!-- LPS Band -->
-  <rect x="72" y="472" width="976" height="92" rx="12" class="card"/>
-  <text x="94" y="498" class="node-title">Distributed Log Processing Service (LPS)</text>
-  <text x="94" y="518" class="node-desc">Sharded storage nodes continuously apply WAL records to materialize 8 KB PostgreSQL pages</text>
-  <rect x="94" y="528" width="190" height="26" rx="13" class="surface"/>
-  <text x="189" y="545" text-anchor="middle" class="tag">No checkpoint I/O storms</text>
-  <rect x="296" y="528" width="190" height="26" rx="13" class="surface"/>
-  <text x="391" y="545" text-anchor="middle" class="tag">No full-page writes</text>
-  <rect x="498" y="528" width="190" height="26" rx="13" class="surface"/>
-  <text x="593" y="545" text-anchor="middle" class="tag">Offloaded page reconstruction</text>
-
-  <!-- Colossus Band (dark monochrome anchor) -->
-  <rect x="72" y="574" width="976" height="88" rx="12" class="card-dark"/>
-  <text x="94" y="600" class="dark-title">Regional Multi-Zone Colossus Storage</text>
-  <text x="94" y="620" class="dark-desc">Synchronously persists WAL and data shards across regional zones before commit acknowledgment</text>
-  <rect x="94" y="630" width="210" height="24" rx="12" fill="#232730"/>
-  <text x="199" y="646" text-anchor="middle" class="dark-mono">Auto-scaling up to 128 TiB</text>
-  <rect x="316" y="630" width="230" height="24" rx="12" fill="#232730"/>
-  <text x="431" y="646" text-anchor="middle" class="dark-mono">Fast failover without WAL replay</text>
-  <rect x="558" y="630" width="180" height="24" rx="12" fill="#232730"/>
-  <text x="648" y="646" text-anchor="middle" class="dark-mono">Continuous backup &amp; PITR</text>
+  <rect x="54" y="380" width="852" height="52" rx="10" class="dark"/>
+  <text x="74" y="403" class="lbl-w">Colossus Regional Storage</text>
+  <text x="74" y="421" class="sub-w">Multi-Zone Sync WAL · Auto-Scale &lt;= 128 TiB</text>
 </svg>

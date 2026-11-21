@@ -1,72 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-label="Analytical Query Latency: Cloud SQL vs AlloyDB Row vs Columnar">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" role="img" aria-label="OLAP Latency">
   <defs>
     <style>
-      .eyebrow { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
-      .title { font: 700 22px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; letter-spacing: -0.02em; }
-      .subtitle { font: 400 13px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
-      .panel-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
-      .axis-label { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
-      .tick { font: 400 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; }
-      .val { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #101216; }
-      .val-muted { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
-      .legend { font: 500 12px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
-      .note { font: 400 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #6b7280; }
+      .ptitle { font: 600 13.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .ax { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
+      .tk { font: 400 10.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; }
+      .v { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #101216; }
+      .vm { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
+      .lg { font: 500 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .nt { font: 400 11px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #6b7280; }
     </style>
   </defs>
-  <rect width="1120" height="560" fill="#ffffff"/>
+  <rect width="960" height="386" fill="#ffffff"/>
 
-  <text x="48" y="44" class="eyebrow">OLAP &amp; HYBRID EXECUTION · MEDIAN EXECUTION TIME (MS, LOWER IS BETTER)</text>
-  <text x="48" y="74" class="title">Analytical Query Latency: Cloud SQL vs AlloyDB Row vs Columnar</text>
-  <text x="48" y="98" class="subtitle">Median server execution time (ms) over 5 runs on 10M lineitems. Q5 is a B-tree index control query.</text>
-  <rect x="48" y="114" width="12" height="12" rx="3" fill="#c9ced6"/>
-  <text x="66" y="124" class="legend">Cloud SQL PG 16 (Row)</text>
-  <rect x="268" y="114" width="12" height="12" rx="3" fill="#7b8494"/>
-  <text x="286" y="124" class="legend">AlloyDB PG 16 (Columnar OFF)</text>
-  <rect x="520" y="114" width="12" height="12" rx="3" fill="#101216"/>
-  <text x="538" y="124" class="legend">AlloyDB PG 16 (Columnar ON)</text>
-  <rect x="48" y="138" width="1024" height="394" rx="14" fill="#f6f7f9"/>
-  <text x="72" y="184" class="panel-title" style="font-size:13.5px">Q1 · Full-Scan Aggregation</text>
-  <text x="72" y="203" class="note">10M rows · multi-metric</text>
-  <rect x="290" y="166" width="457.6" height="15" rx="4" fill="#c9ced6"/>
-  <text x="757.6" y="177.5" class="val-muted">8,031.9 ms</text>
-  <rect x="290" y="186" width="309.6" height="15" rx="4" fill="#7b8494"/>
-  <text x="609.6" y="197.5" class="val-muted">5,433.2 ms</text>
-  <rect x="290" y="206" width="351.9" height="15" rx="4" fill="#101216"/>
-  <text x="651.9" y="217.5" class="val">6,176.4 ms  (1.3x vs Cloud SQL)</text>
-  <line x1="72" y1="226" x2="1048" y2="226" stroke="#ebedf0" stroke-width="1"/>
-  <text x="72" y="256" class="panel-title" style="font-size:13.5px">Q2 · 6-Month Range Roll-up</text>
-  <text x="72" y="275" class="note">Predicate filter + group</text>
-  <rect x="290" y="238" width="77.8" height="15" rx="4" fill="#c9ced6"/>
-  <text x="377.8" y="249.5" class="val-muted">1,364.6 ms</text>
-  <rect x="290" y="258" width="46.0" height="15" rx="4" fill="#7b8494"/>
-  <text x="346.0" y="269.5" class="val-muted">806.7 ms</text>
-  <rect x="290" y="278" width="17.5" height="15" rx="4" fill="#101216"/>
-  <text x="317.5" y="289.5" class="val">307.7 ms  (4.4x vs Cloud SQL)</text>
-  <line x1="72" y1="298" x2="1048" y2="298" stroke="#ebedf0" stroke-width="1"/>
-  <text x="72" y="328" class="panel-title" style="font-size:13.5px">Q3 · 3-Way Star Join</text>
-  <text x="72" y="347" class="note">10M × 2M × 200K</text>
-  <rect x="290" y="310" width="168.3" height="15" rx="4" fill="#c9ced6"/>
-  <text x="468.3" y="321.5" class="val-muted">2,954.2 ms</text>
-  <rect x="290" y="330" width="96.0" height="15" rx="4" fill="#7b8494"/>
-  <text x="396.0" y="341.5" class="val-muted">1,684.8 ms</text>
-  <rect x="290" y="350" width="56.7" height="15" rx="4" fill="#101216"/>
-  <text x="356.7" y="361.5" class="val">995.1 ms  (3.0x vs Cloud SQL)</text>
-  <line x1="72" y1="370" x2="1048" y2="370" stroke="#ebedf0" stroke-width="1"/>
-  <text x="72" y="400" class="panel-title" style="font-size:13.5px">Q4 · Narrow Projection</text>
-  <text x="72" y="419" class="note">3 of 16 wide columns</text>
-  <rect x="290" y="382" width="93.1" height="15" rx="4" fill="#c9ced6"/>
-  <text x="393.1" y="393.5" class="val-muted">1,634.6 ms</text>
-  <rect x="290" y="402" width="59.9" height="15" rx="4" fill="#7b8494"/>
-  <text x="359.9" y="413.5" class="val-muted">1,051.3 ms</text>
-  <rect x="290" y="422" width="58.2" height="15" rx="4" fill="#101216"/>
-  <text x="358.2" y="433.5" class="val">1,022.3 ms  (1.6x vs Cloud SQL)</text>
-  <line x1="72" y1="442" x2="1048" y2="442" stroke="#ebedf0" stroke-width="1"/>
-  <text x="72" y="472" class="panel-title" style="font-size:13.5px">Q5 · B-Tree Point Lookup</text>
-  <text x="72" y="491" class="note">Single order_id control</text>
-  <rect x="290" y="454" width="4.0" height="15" rx="4" fill="#c9ced6"/>
-  <text x="304.0" y="465.5" class="val-muted">0.07 ms</text>
-  <rect x="290" y="474" width="4.0" height="15" rx="4" fill="#7b8494"/>
-  <text x="304.0" y="485.5" class="val-muted">0.03 ms</text>
-  <rect x="290" y="494" width="4.0" height="15" rx="4" fill="#101216"/>
-  <text x="304.0" y="505.5" class="val">0.03 ms</text>
+  <rect x="32" y="18" width="11" height="11" rx="2.5" fill="#ced3dc"/>
+  <text x="49" y="28" class="lg">Cloud SQL PG 16</text>
+  <rect x="190" y="18" width="11" height="11" rx="2.5" fill="#7b8494"/>
+  <text x="207" y="28" class="lg">AlloyDB (Row)</text>
+  <rect x="332" y="18" width="11" height="11" rx="2.5" fill="#101216"/>
+  <text x="349" y="28" class="lg">AlloyDB (Columnar)</text>
+  <rect x="32" y="42" width="896" height="324" rx="14" fill="#f6f7f9"/>
+  <text x="54" y="88" class="ptitle" style="font-size:12.5px">Q1 · Full-Scan Agg</text>
+  <rect x="232" y="64" width="452.2" height="12" rx="3.5" fill="#ced3dc"/>
+  <text x="692.2" y="74.0" class="vm">8,032 ms</text>
+  <rect x="232" y="80" width="305.9" height="12" rx="3.5" fill="#7b8494"/>
+  <text x="545.9" y="90.0" class="vm">5,433 ms</text>
+  <rect x="232" y="96" width="347.7" height="12" rx="3.5" fill="#101216"/>
+  <text x="587.7" y="106.0" class="v">6,176 ms (1.3x)</text>
+  <line x1="54" y1="114" x2="906" y2="114" stroke="#e8eaee" stroke-width="1"/>
+  <text x="54" y="148" class="ptitle" style="font-size:12.5px">Q2 · 6-Month Filter</text>
+  <rect x="232" y="124" width="76.8" height="12" rx="3.5" fill="#ced3dc"/>
+  <text x="316.8" y="134.0" class="vm">1,365 ms</text>
+  <rect x="232" y="140" width="45.4" height="12" rx="3.5" fill="#7b8494"/>
+  <text x="285.4" y="150.0" class="vm">807 ms</text>
+  <rect x="232" y="156" width="17.3" height="12" rx="3.5" fill="#101216"/>
+  <text x="257.3" y="166.0" class="v">308 ms (4.4x)</text>
+  <line x1="54" y1="174" x2="906" y2="174" stroke="#e8eaee" stroke-width="1"/>
+  <text x="54" y="208" class="ptitle" style="font-size:12.5px">Q3 · 3-Way Join</text>
+  <rect x="232" y="184" width="166.3" height="12" rx="3.5" fill="#ced3dc"/>
+  <text x="406.3" y="194.0" class="vm">2,954 ms</text>
+  <rect x="232" y="200" width="94.9" height="12" rx="3.5" fill="#7b8494"/>
+  <text x="334.9" y="210.0" class="vm">1,685 ms</text>
+  <rect x="232" y="216" width="56.0" height="12" rx="3.5" fill="#101216"/>
+  <text x="296.0" y="226.0" class="v">995 ms (3.0x)</text>
+  <line x1="54" y1="234" x2="906" y2="234" stroke="#e8eaee" stroke-width="1"/>
+  <text x="54" y="268" class="ptitle" style="font-size:12.5px">Q4 · 3-Col Projection</text>
+  <rect x="232" y="244" width="92.0" height="12" rx="3.5" fill="#ced3dc"/>
+  <text x="332.0" y="254.0" class="vm">1,635 ms</text>
+  <rect x="232" y="260" width="59.2" height="12" rx="3.5" fill="#7b8494"/>
+  <text x="299.2" y="270.0" class="vm">1,051 ms</text>
+  <rect x="232" y="276" width="57.6" height="12" rx="3.5" fill="#101216"/>
+  <text x="297.6" y="286.0" class="v">1,022 ms (1.6x)</text>
+  <line x1="54" y1="294" x2="906" y2="294" stroke="#e8eaee" stroke-width="1"/>
+  <text x="54" y="328" class="ptitle" style="font-size:12.5px">Q5 · Point Lookup</text>
+  <rect x="232" y="304" width="4.0" height="12" rx="3.5" fill="#ced3dc"/>
+  <text x="244.0" y="314.0" class="vm">0.07 ms</text>
+  <rect x="232" y="320" width="4.0" height="12" rx="3.5" fill="#7b8494"/>
+  <text x="244.0" y="330.0" class="vm">0.03 ms</text>
+  <rect x="232" y="336" width="4.0" height="12" rx="3.5" fill="#101216"/>
+  <text x="244.0" y="346.0" class="v">0.03 ms</text>
 </svg>
