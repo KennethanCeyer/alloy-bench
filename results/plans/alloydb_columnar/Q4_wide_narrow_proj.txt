@@ -1,0 +1,27 @@
+Finalize GroupAggregate  (cost=75446.95..75447.49 rows=2 width=50) (actual time=1152.616..1152.708 rows=2 loops=1)
+  Group Key: line_status
+  Buffers: shared hit=14
+  ->  Gather Merge  (cost=75446.95..75447.42 rows=4 width=50) (actual time=1152.604..1152.697 rows=6 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=14
+        ->  Sort  (cost=74446.93..74446.93 rows=2 width=50) (actual time=1144.830..1144.831 rows=2 loops=3)
+              Sort Key: line_status
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=14
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=74446.89..74446.92 rows=2 width=50) (actual time=1144.809..1144.811 rows=2 loops=3)
+                    Group Key: line_status
+                    Batches: 1  Memory Usage: 24kB
+                    Worker 0:  Batches: 1  Memory Usage: 24kB
+                    Worker 1:  Batches: 1  Memory Usage: 24kB
+                    ->  Parallel Append  (cost=20.00..49556.35 rows=2489054 width=9) (actual time=0.035..548.607 rows=1666667 loops=3)
+                          ->  Parallel Custom Scan (columnar scan) on order_lineitems  (cost=20.00..49552.35 rows=2489053 width=9) (actual time=0.034..421.355 rows=1666667 loops=3)
+                                Filter: (quantity > 25)
+                                Rows Removed by Columnar Filter: 1666667
+                                Columnar cache search mode: native
+                          ->  Parallel Seq Scan on order_lineitems  (cost=0.00..4.01 rows=1 width=9) (never executed)
+                                Filter: (quantity > 25)
+Planning Time: 0.155 ms
+Execution Time: 1152.786 ms

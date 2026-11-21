@@ -1,0 +1,204 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Sorted",
+      "Partial Mode": "Finalize",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 387210.59,
+      "Total Cost": 389420.79,
+      "Plan Rows": 7665,
+      "Plan Width": 85,
+      "Actual Startup Time": 1290.552,
+      "Actual Total Time": 1294.184,
+      "Actual Rows": 42,
+      "Actual Loops": 1,
+      "Group Key": [
+        "(date_trunc('month'::text, (ship_date)::timestamp with time zone))",
+        "ship_mode"
+      ],
+      "Shared Hit Blocks": 285611,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Gather Merge",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 387210.59,
+          "Total Cost": 388999.22,
+          "Plan Rows": 15330,
+          "Plan Width": 85,
+          "Actual Startup Time": 1290.507,
+          "Actual Total Time": 1294.03,
+          "Actual Rows": 126,
+          "Actual Loops": 1,
+          "Workers Planned": 2,
+          "Workers Launched": 2,
+          "Shared Hit Blocks": 285611,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 386210.57,
+              "Total Cost": 386229.73,
+              "Plan Rows": 7665,
+              "Plan Width": 85,
+              "Actual Startup Time": 1283.487,
+              "Actual Total Time": 1283.492,
+              "Actual Rows": 42,
+              "Actual Loops": 3,
+              "Sort Key": [
+                "(date_trunc('month'::text, (ship_date)::timestamp with time zone))",
+                "ship_mode"
+              ],
+              "Sort Method": "quicksort",
+              "Sort Space Used": 32,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 285611,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Workers": [
+                {
+                  "Worker Number": 0,
+                  "Sort Method": "quicksort",
+                  "Sort Space Used": 32,
+                  "Sort Space Type": "Memory"
+                },
+                {
+                  "Worker Number": 1,
+                  "Sort Method": "quicksort",
+                  "Sort Space Used": 32,
+                  "Sort Space Type": "Memory"
+                }
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Aggregate",
+                  "Strategy": "Hashed",
+                  "Partial Mode": "Partial",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 385562.72,
+                  "Total Cost": 385716.02,
+                  "Plan Rows": 7665,
+                  "Plan Width": 85,
+                  "Actual Startup Time": 1283.228,
+                  "Actual Total Time": 1283.34,
+                  "Actual Rows": 42,
+                  "Actual Loops": 3,
+                  "Group Key": [
+                    "date_trunc('month'::text, (ship_date)::timestamp with time zone)",
+                    "ship_mode"
+                  ],
+                  "Planned Partitions": 0,
+                  "HashAgg Batches": 1,
+                  "Peak Memory Usage": 433,
+                  "Disk Usage": 0,
+                  "Shared Hit Blocks": 285579,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": [
+                    {
+                      "Worker Number": 0,
+                      "HashAgg Batches": 1,
+                      "Peak Memory Usage": 433,
+                      "Disk Usage": 0
+                    },
+                    {
+                      "Worker Number": 1,
+                      "HashAgg Batches": 1,
+                      "Peak Memory Usage": 433,
+                      "Disk Usage": 0
+                    }
+                  ],
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": true,
+                      "Async Capable": false,
+                      "Relation Name": "order_lineitems",
+                      "Alias": "order_lineitems",
+                      "Startup Cost": 0.0,
+                      "Total Cost": 380710.49,
+                      "Plan Rows": 277270,
+                      "Plan Width": 22,
+                      "Actual Startup Time": 0.079,
+                      "Actual Total Time": 1076.388,
+                      "Actual Rows": 221006,
+                      "Actual Loops": 3,
+                      "Filter": "((ship_date >= '2024-07-01'::date) AND (ship_date < '2025-01-01'::date) AND (discount >= 0.02) AND (discount <= 0.08) AND (quantity >= 20))",
+                      "Rows Removed by Filter": 3112327,
+                      "Shared Hit Blocks": 285579,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Workers": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.233,
+    "Triggers": [],
+    "Execution Time": 1294.359
+  }
+]

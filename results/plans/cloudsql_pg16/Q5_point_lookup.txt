@@ -1,0 +1,17 @@
+Nested Loop  (cost=1.28..27.31 rows=36 width=37) (actual time=0.024..0.028 rows=5 loops=1)
+  Buffers: shared hit=12
+  ->  Nested Loop  (cost=0.85..16.88 rows=1 width=18) (actual time=0.018..0.019 rows=1 loops=1)
+        Buffers: shared hit=8
+        ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=16) (actual time=0.010..0.010 rows=1 loops=1)
+              Index Cond: (order_id = 1234567)
+              Buffers: shared hit=4
+        ->  Index Scan using customers_pkey on customers c  (cost=0.42..8.44 rows=1 width=10) (actual time=0.005..0.005 rows=1 loops=1)
+              Index Cond: (customer_id = o.customer_id)
+              Buffers: shared hit=4
+  ->  Index Scan using idx_lineitems_order_id on order_lineitems l  (cost=0.43..10.06 rows=36 width=27) (actual time=0.006..0.007 rows=5 loops=1)
+        Index Cond: (order_id = 1234567)
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=16
+Planning Time: 0.319 ms
+Execution Time: 0.070 ms

@@ -1,0 +1,23 @@
+Sort  (cost=18827.25..18846.41 rows=7665 width=85) (actual time=301.295..301.357 rows=42 loops=1)
+  Sort Key: (date_trunc('month'::text, (ship_date)::timestamp with time zone)), ship_mode
+  Sort Method: quicksort  Memory: 27kB
+  ->  Finalize HashAggregate  (cost=18179.40..18332.70 rows=7665 width=85) (actual time=301.164..301.315 rows=42 loops=1)
+        Group Key: (date_trunc('month'::text, (ship_date)::timestamp with time zone)), ship_mode
+        Batches: 1  Memory Usage: 465kB
+        ->  Gather  (cost=16224.82..17911.12 rows=15330 width=85) (actual time=299.899..301.052 rows=126 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              ->  Partial HashAggregate  (cost=15224.82..15378.12 rows=7665 width=85) (actual time=299.575..299.656 rows=42 loops=3)
+                    Group Key: (date_trunc('month'::text, (ship_date)::timestamp with time zone)), ship_mode
+                    Batches: 1  Memory Usage: 433kB
+                    Worker 0:  Batches: 1  Memory Usage: 433kB
+                    Worker 1:  Batches: 1  Memory Usage: 433kB
+                    ->  Parallel Append  (cost=20.00..9442.37 rows=330426 width=22) (actual time=0.094..147.156 rows=221006 loops=3)
+                          ->  Parallel Custom Scan (columnar scan) on order_lineitems  (cost=20.00..9438.36 rows=330425 width=22) (actual time=0.093..132.125 rows=221006 loops=3)
+                                Filter: ((ship_date >= '2024-07-01'::date) AND (quantity >= 20) AND (ship_date < '2025-01-01'::date) AND (discount >= 0.02) AND (discount <= 0.08))
+                                Rows Removed by Columnar Filter: 3112327
+                                Columnar cache search mode: native
+                          ->  Parallel Seq Scan on order_lineitems  (cost=0.00..4.01 rows=1 width=22) (never executed)
+                                Filter: ((ship_date >= '2024-07-01'::date) AND (quantity >= 20) AND (ship_date < '2025-01-01'::date) AND (discount >= 0.02) AND (discount <= 0.08))
+Planning Time: 0.194 ms
+Execution Time: 301.477 ms

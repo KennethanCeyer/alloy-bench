@@ -1,0 +1,27 @@
+Finalize GroupAggregate  (cost=491360.06..491373.75 rows=42 width=185) (actual time=5472.437..5472.775 rows=42 loops=1)
+  Group Key: return_flag, line_status, ship_mode
+  Buffers: shared hit=285646
+  ->  Gather Merge  (cost=491360.06..491369.86 rows=84 width=185) (actual time=5472.414..5472.531 rows=126 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=285646
+        ->  Sort  (cost=490360.04..490360.14 rows=42 width=185) (actual time=5471.213..5471.216 rows=42 loops=3)
+              Sort Key: return_flag, line_status, ship_mode
+              Sort Method: quicksort  Memory: 40kB
+              Buffers: shared hit=285646
+              Worker 0:  Sort Method: quicksort  Memory: 40kB
+              Worker 1:  Sort Method: quicksort  Memory: 40kB
+              ->  Partial HashAggregate  (cost=490358.06..490358.90 rows=42 width=185) (actual time=5471.080..5471.130 rows=42 loops=3)
+                    Group Key: return_flag, line_status, ship_mode
+                    Batches: 1  Memory Usage: 144kB
+                    Buffers: shared hit=285616
+                    Worker 0:  Batches: 1  Memory Usage: 144kB
+                    Worker 1:  Batches: 1  Memory Usage: 144kB
+                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..337693.46 rows=3816615 width=24) (actual time=0.005..785.450 rows=3056318 loops=3)
+                          Filter: (ship_date <= '2025-09-30'::date)
+                          Rows Removed by Filter: 277015
+                          Buffers: shared hit=285616
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.162 ms
+Execution Time: 5472.839 ms

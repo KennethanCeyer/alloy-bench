@@ -1,0 +1,25 @@
+Finalize GroupAggregate  (cost=387198.77..389408.97 rows=7665 width=85) (actual time=813.355..813.639 rows=42 loops=1)
+  Group Key: (date_trunc('month'::text, (ship_date)::timestamp with time zone)), ship_mode
+  Buffers: shared hit=285648
+  ->  Gather Merge  (cost=387198.77..388987.40 rows=15330 width=85) (actual time=813.339..813.481 rows=126 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=285648
+        ->  Sort  (cost=386198.75..386217.91 rows=7665 width=85) (actual time=812.381..812.383 rows=42 loops=3)
+              Sort Key: (date_trunc('month'::text, (ship_date)::timestamp with time zone)), ship_mode
+              Sort Method: quicksort  Memory: 32kB
+              Buffers: shared hit=285648
+              Worker 0:  Sort Method: quicksort  Memory: 32kB
+              Worker 1:  Sort Method: quicksort  Memory: 32kB
+              ->  Partial HashAggregate  (cost=385550.90..385704.20 rows=7665 width=85) (actual time=812.251..812.336 rows=42 loops=3)
+                    Group Key: date_trunc('month'::text, (ship_date)::timestamp with time zone), ship_mode
+                    Batches: 1  Memory Usage: 433kB
+                    Buffers: shared hit=285616
+                    Worker 0:  Batches: 1  Memory Usage: 433kB
+                    Worker 1:  Batches: 1  Memory Usage: 433kB
+                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..380732.20 rows=275354 width=22) (actual time=0.029..661.770 rows=221006 loops=3)
+                          Filter: ((ship_date >= '2024-07-01'::date) AND (ship_date < '2025-01-01'::date) AND (discount >= 0.02) AND (discount <= 0.08) AND (quantity >= 20))
+                          Rows Removed by Filter: 3112327
+                          Buffers: shared hit=285616
+Planning Time: 0.133 ms
+Execution Time: 813.724 ms

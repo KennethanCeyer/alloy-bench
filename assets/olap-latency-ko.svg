@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-label="분석 쿼리 실행 시간 비교: Cloud SQL vs AlloyDB Row vs Columnar">
+  <defs>
+    <style>
+      .eyebrow { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
+      .title { font: 700 22px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; letter-spacing: -0.02em; }
+      .subtitle { font: 400 13px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
+      .panel-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .axis-label { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
+      .tick { font: 400 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; }
+      .val { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #101216; }
+      .val-muted { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; }
+      .legend { font: 500 12px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .note { font: 400 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #6b7280; }
+    </style>
+  </defs>
+  <rect width="1120" height="560" fill="#ffffff"/>
+
+  <text x="48" y="44" class="eyebrow">OLAP &amp; HYBRID EXECUTION · MEDIAN EXECUTION TIME (MS, LOWER IS BETTER)</text>
+  <text x="48" y="74" class="title">분석 쿼리 실행 시간 비교: Cloud SQL vs AlloyDB Row vs Columnar</text>
+  <text x="48" y="98" class="subtitle">10M 행 팩트 테이블 대상 5회 반복 측정 중앙값(ms). Q5는 인덱스를 쓰는 OLTP 대조 쿼리다.</text>
+  <rect x="48" y="114" width="12" height="12" rx="3" fill="#c9ced6"/>
+  <text x="66" y="124" class="legend">Cloud SQL PG 16 (Row)</text>
+  <rect x="268" y="114" width="12" height="12" rx="3" fill="#7b8494"/>
+  <text x="286" y="124" class="legend">AlloyDB PG 16 (Columnar OFF)</text>
+  <rect x="520" y="114" width="12" height="12" rx="3" fill="#101216"/>
+  <text x="538" y="124" class="legend">AlloyDB PG 16 (Columnar ON)</text>
+  <rect x="48" y="138" width="1024" height="394" rx="14" fill="#f6f7f9"/>
+  <text x="72" y="184" class="panel-title" style="font-size:13.5px">Q1 · 전체 스캔 집계</text>
+  <text x="72" y="203" class="note">10M 행 · 다중 집계</text>
+  <rect x="290" y="166" width="457.6" height="15" rx="4" fill="#c9ced6"/>
+  <text x="757.6" y="177.5" class="val-muted">8,031.9 ms</text>
+  <rect x="290" y="186" width="309.6" height="15" rx="4" fill="#7b8494"/>
+  <text x="609.6" y="197.5" class="val-muted">5,433.2 ms</text>
+  <rect x="290" y="206" width="351.9" height="15" rx="4" fill="#101216"/>
+  <text x="651.9" y="217.5" class="val">6,176.4 ms  (1.3x vs Cloud SQL)</text>
+  <line x1="72" y1="226" x2="1048" y2="226" stroke="#ebedf0" stroke-width="1"/>
+  <text x="72" y="256" class="panel-title" style="font-size:13.5px">Q2 · 6개월 범위 집계</text>
+  <text x="72" y="275" class="note">조건절 필터 + 그룹화</text>
+  <rect x="290" y="238" width="77.8" height="15" rx="4" fill="#c9ced6"/>
+  <text x="377.8" y="249.5" class="val-muted">1,364.6 ms</text>
+  <rect x="290" y="258" width="46.0" height="15" rx="4" fill="#7b8494"/>
+  <text x="346.0" y="269.5" class="val-muted">806.7 ms</text>
+  <rect x="290" y="278" width="17.5" height="15" rx="4" fill="#101216"/>
+  <text x="317.5" y="289.5" class="val">307.7 ms  (4.4x vs Cloud SQL)</text>
+  <line x1="72" y1="298" x2="1048" y2="298" stroke="#ebedf0" stroke-width="1"/>
+  <text x="72" y="328" class="panel-title" style="font-size:13.5px">Q3 · 3-Way 스타 조인</text>
+  <text x="72" y="347" class="note">10M × 2M × 200K</text>
+  <rect x="290" y="310" width="168.3" height="15" rx="4" fill="#c9ced6"/>
+  <text x="468.3" y="321.5" class="val-muted">2,954.2 ms</text>
+  <rect x="290" y="330" width="96.0" height="15" rx="4" fill="#7b8494"/>
+  <text x="396.0" y="341.5" class="val-muted">1,684.8 ms</text>
+  <rect x="290" y="350" width="56.7" height="15" rx="4" fill="#101216"/>
+  <text x="356.7" y="361.5" class="val">995.1 ms  (3.0x vs Cloud SQL)</text>
+  <line x1="72" y1="370" x2="1048" y2="370" stroke="#ebedf0" stroke-width="1"/>
+  <text x="72" y="400" class="panel-title" style="font-size:13.5px">Q4 · 와이드 테이블 3컬럼</text>
+  <text x="72" y="419" class="note">16컬럼 중 3개만 조회</text>
+  <rect x="290" y="382" width="93.1" height="15" rx="4" fill="#c9ced6"/>
+  <text x="393.1" y="393.5" class="val-muted">1,634.6 ms</text>
+  <rect x="290" y="402" width="59.9" height="15" rx="4" fill="#7b8494"/>
+  <text x="359.9" y="413.5" class="val-muted">1,051.3 ms</text>
+  <rect x="290" y="422" width="58.2" height="15" rx="4" fill="#101216"/>
+  <text x="358.2" y="433.5" class="val">1,022.3 ms  (1.6x vs Cloud SQL)</text>
+  <line x1="72" y1="442" x2="1048" y2="442" stroke="#ebedf0" stroke-width="1"/>
+  <text x="72" y="472" class="panel-title" style="font-size:13.5px">Q5 · B-Tree 포인트 조회</text>
+  <text x="72" y="491" class="note">단일 주문 ID 대조군</text>
+  <rect x="290" y="454" width="4.0" height="15" rx="4" fill="#c9ced6"/>
+  <text x="304.0" y="465.5" class="val-muted">0.07 ms</text>
+  <rect x="290" y="474" width="4.0" height="15" rx="4" fill="#7b8494"/>
+  <text x="304.0" y="485.5" class="val-muted">0.03 ms</text>
+  <rect x="290" y="494" width="4.0" height="15" rx="4" fill="#101216"/>
+  <text x="304.0" y="505.5" class="val">0.03 ms</text>
+</svg>

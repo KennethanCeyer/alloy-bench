@@ -1,0 +1,18 @@
+{
+  "mode": "cloudsql_pg16",
+  "oltp_clients": 32,
+  "duration_sec": 45,
+  "oltp_only": {
+    "tps": 4108.064442,
+    "latency_avg_ms": 7.79
+  },
+  "oltp_concurrent": {
+    "tps": 3154.752223,
+    "latency_avg_ms": 10.137
+  },
+  "oltp_tps_drop_pct": 23.21,
+  "olap_queries_completed": 4,
+  "olap_median_ms": 11922.57,
+  "olap_p95_ms": 12013.78,
+  "olap_errors": []
+}

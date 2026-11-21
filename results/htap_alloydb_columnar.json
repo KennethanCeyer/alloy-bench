@@ -1,0 +1,18 @@
+{
+  "mode": "alloydb_columnar",
+  "oltp_clients": 32,
+  "duration_sec": 45,
+  "oltp_only": {
+    "tps": 3905.737062,
+    "latency_avg_ms": 8.193
+  },
+  "oltp_concurrent": {
+    "tps": 3076.608641,
+    "latency_avg_ms": 10.392
+  },
+  "oltp_tps_drop_pct": 21.23,
+  "olap_queries_completed": 9,
+  "olap_median_ms": 5435.92,
+  "olap_p95_ms": 5521.08,
+  "olap_errors": []
+}

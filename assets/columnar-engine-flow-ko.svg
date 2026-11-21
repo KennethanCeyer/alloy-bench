@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="530" viewBox="0 0 1120 530" role="img" aria-label="AlloyDB 컬럼형 엔진의 쿼리 실행 및 하이브리드 스캔 경로">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#101216"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ffffff"/>
+    </marker>
+    <style>
+      .eyebrow { font: 600 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7280; letter-spacing: 0.08em; }
+      .title { font: 700 24px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; letter-spacing: -0.02em; }
+      .subtitle { font: 400 13.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
+      .zone-label { font: 600 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #525866; letter-spacing: 0.04em; }
+      .node-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #101216; }
+      .node-desc { font: 400 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #525866; }
+      .node-mono { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
+      .dark-title { font: 600 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .dark-desc { font: 400 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #d1d5db; }
+      .dark-mono { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e5e7eb; }
+      .tag { font: 500 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #374151; }
+      .edge-label { font: 500 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #374151; }
+      .surface { fill: #f6f7f9; }
+      .surface-alt { fill: #eef0f3; }
+      .card { fill: #ffffff; }
+      .card-dark { fill: #101216; }
+      .pill { fill: #ffffff; }
+      .pill-muted { fill: #e5e7eb; }
+      .line { fill: none; stroke: #101216; stroke-width: 1.6; marker-end: url(#arrow); }
+      .line-muted { fill: none; stroke: #6b7280; stroke-width: 1.4; stroke-dasharray: 5 4; marker-end: url(#arrow-muted); }
+      .divider { stroke: #e5e7eb; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="530" fill="#ffffff"/>
+
+  <text x="48" y="48" class="eyebrow">EXECUTION ENGINE · POSTGRESQL PLANNER HOOK + VECTORIZED COLUMNAR SCAN</text>
+  <text x="48" y="80" class="title">AlloyDB 컬럼형 엔진의 쿼리 실행 및 하이브리드 스캔 경로</text>
+  <text x="48" y="106" class="subtitle">PostgreSQL 플래너 훅이 비용 기반으로 행 스캔과 벡터 컬럼 스캔을 선택하고, 최신 변경분은 행 스토어와 병합한다.</text>
+
+  <!-- Step 1 & Step 2 -->
+  <rect x="48" y="132" width="320" height="68" rx="12" class="surface"/>
+  <text x="72" y="160" class="node-title">SQL 쿼리 진입</text>
+  <text x="72" y="182" class="node-mono">Parser → Rewrite → Planner</text>
+
+  <line x1="368" y1="166" x2="424" y2="166" class="line"/>
+
+  <rect x="428" y="132" width="644" height="68" rx="12" class="surface-alt"/>
+  <text x="452" y="160" class="node-mono" style="font-size:14px;font-weight:700;fill:#101216">set_rel_pathlist_hook</text>
+  <text x="452" y="182" class="node-desc">비용 모델 비교: Seq/Index Scan vs Columnar CustomPath</text>
+
+  <!-- Branch arrows -->
+  <path d="M 560 200 V 226 H 244 V 248" class="line-muted"/>
+  <path d="M 760 200 V 248" class="line"/>
+
+  <!-- Left branch: Row path -->
+  <rect x="48" y="252" width="392" height="164" rx="16" class="surface"/>
+  <text x="72" y="284" class="node-title">행 기반 경로 (OLTP · 고선택도 조회)</text>
+  <rect x="72" y="302" width="344" height="42" rx="9" class="card"/>
+  <text x="88" y="328" class="node-mono">B-Tree Index Scan / Heap Fetch</text>
+  <rect x="72" y="354" width="344" height="42" rx="9" class="card"/>
+  <text x="88" y="380" class="node-desc">소수 레코드 포인트 조회 시 기본 경로 유지</text>
+
+  <!-- Right branch: Columnar path -->
+  <rect x="464" y="252" width="608" height="164" rx="16" class="surface"/>
+  <text x="488" y="284" class="node-title">컬럼 기반 경로 (Custom Scan · columnar scan)</text>
+  <rect x="488" y="298" width="560" height="32" rx="8" class="card"/>
+  <text x="504" y="319" class="node-desc" style="fill:#101216">1. Columnar Unit 메타데이터(Min/Max)로 블록 단위 프루닝</text>
+  <rect x="488" y="336" width="560" height="32" rx="8" class="card-dark"/>
+  <text x="504" y="357" class="dark-desc" style="fill:#ffffff">2. 필요한 컬럼만 메모리에서 SIMD 벡터 필터링·집계</text>
+  <rect x="488" y="374" width="560" height="32" rx="8" class="card"/>
+  <text x="504" y="395" class="node-desc" style="fill:#101216">3. 컬럼 스토어 미반영 최신 튜플은 행 스토어(Heap)에서 병합 스캔</text>
+
+  <!-- Merge arrows -->
+  <path d="M 244 416 V 448" class="line-muted"/>
+  <path d="M 760 416 V 448" class="line"/>
+
+  <!-- Bottom unified bar -->
+  <rect x="48" y="452" width="1024" height="50" rx="12" class="card-dark"/>
+  <text x="560" y="482" text-anchor="middle" class="dark-mono">PostgreSQL Parallel Gather / Hash Join / Finalize Aggregate로 통합 반환</text>
+</svg>

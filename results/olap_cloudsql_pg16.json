@@ -1,0 +1,186 @@
+{
+  "mode": "cloudsql_pg16",
+  "pg_version": "PostgreSQL 16.15 on x86_64-pc-linux-gnu, compiled by Debian clang version 12.0.1, 64-bit",
+  "pg_settings": {
+    "shared_buffers": "8684MB",
+    "work_mem": "4MB",
+    "max_parallel_workers": "8",
+    "max_parallel_workers_per_gather": "2",
+    "effective_cache_size": "10670944kB"
+  },
+  "table_sizes": [
+    {
+      "table": "order_lineitems",
+      "heap_pretty": "2231 MB",
+      "heap_bytes": 2339463168,
+      "total_bytes": 2751545344,
+      "live_tuples": 9999482
+    },
+    {
+      "table": "orders",
+      "heap_pretty": "284 MB",
+      "heap_bytes": 297713664,
+      "total_bytes": 375742464,
+      "live_tuples": 2000064
+    },
+    {
+      "table": "customers",
+      "heap_pretty": "32 MB",
+      "heap_bytes": 33103872,
+      "total_bytes": 37658624,
+      "live_tuples": 200000
+    },
+    {
+      "table": "products",
+      "heap_pretty": "8000 kB",
+      "heap_bytes": 8192000,
+      "total_bytes": 9371648,
+      "live_tuples": 50000
+    }
+  ],
+  "columnar_relations": [],
+  "iterations": 5,
+  "queries": {
+    "Q1_full_scan_agg": {
+      "name": "Full-table scan & multi-metric aggregation (TPC-H Q1 style)",
+      "result_rows": 42,
+      "exec_ms_runs": [
+        7930.036,
+        8031.932,
+        7898.152,
+        8462.365,
+        8167.623
+      ],
+      "exec_ms_median": 8031.932,
+      "exec_ms_mean": 8098.022,
+      "exec_ms_min": 7898.152,
+      "exec_ms_p95": 8462.365,
+      "plan_ms_median": 0.238,
+      "wall_ms_median": 8035.925,
+      "shared_hit_blocks": 285609,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "A",
+        "F",
+        "AIR",
+        "5662024",
+        "1537381244.00",
+        "1460504580.660000",
+        "1518924842.5896000000",
+        "25.9876075162708722",
+        "0.04999995410191211434",
+        "217874"
+      ]
+    },
+    "Q2_date_range_agg": {
+      "name": "Selective 6-month range filter + revenue roll-up",
+      "result_rows": 42,
+      "exec_ms_runs": [
+        1378.689,
+        1542.465,
+        1364.628,
+        1323.879,
+        1294.359
+      ],
+      "exec_ms_median": 1364.628,
+      "exec_ms_mean": 1380.804,
+      "exec_ms_min": 1294.359,
+      "exec_ms_p95": 1542.465,
+      "plan_ms_median": 0.171,
+      "wall_ms_median": 1366.2,
+      "shared_hit_blocks": 285611,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "2024-07-01 00:00:00+00:00",
+        "AIR",
+        "15941",
+        "142247890.780000",
+        "9393.0875101938397842"
+      ]
+    },
+    "Q3_star_join_3way": {
+      "name": "3-way star-schema join (10M lineitems x 2M orders x 200K customers)",
+      "result_rows": 20,
+      "exec_ms_runs": [
+        2963.503,
+        2954.16,
+        3034.403,
+        2900.805,
+        2807.302
+      ],
+      "exec_ms_median": 2954.16,
+      "exec_ms_mean": 2932.035,
+      "exec_ms_min": 2807.302,
+      "exec_ms_p95": 3034.403,
+      "plan_ms_median": 0.545,
+      "wall_ms_median": 2957.025,
+      "shared_hit_blocks": 326024,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "APAC",
+        "ENTERPRISE",
+        "SELF-SERVE",
+        "55254",
+        "644335543.580000"
+      ]
+    },
+    "Q4_wide_narrow_proj": {
+      "name": "Wide-table narrow projection (3 of 16 columns touched)",
+      "result_rows": 2,
+      "exec_ms_runs": [
+        1634.623,
+        1612.237,
+        1605.877,
+        1637.099,
+        1655.721
+      ],
+      "exec_ms_median": 1634.623,
+      "exec_ms_mean": 1629.111,
+      "exec_ms_min": 1605.877,
+      "exec_ms_p95": 1655.721,
+      "plan_ms_median": 0.164,
+      "wall_ms_median": 1636.669,
+      "shared_hit_blocks": 285593,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "F",
+        "2600000",
+        "98800000",
+        "26713600000.00"
+      ]
+    },
+    "Q5_point_lookup": {
+      "name": "High-selectivity B-tree index point lookup (control query)",
+      "result_rows": 5,
+      "exec_ms_runs": [
+        0.067,
+        0.06,
+        0.068,
+        0.067,
+        0.152
+      ],
+      "exec_ms_median": 0.067,
+      "exec_ms_mean": 0.083,
+      "exec_ms_min": 0.06,
+      "exec_ms_p95": 0.152,
+      "plan_ms_median": 0.311,
+      "wall_ms_median": 1.39,
+      "shared_hit_blocks": 12,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "6172831",
+        "1234567",
+        "38128",
+        "32",
+        "4256.00",
+        "2025-11-17",
+        "NA-WEST"
+      ]
+    }
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "mode": "alloydb_row",
+  "pg_version": "PostgreSQL 16.14 on x86_64-pc-linux-gnu, compiled by Debian clang version 12.0.1, 64-bit",
+  "pg_settings": {
+    "shared_buffers": "17490MB",
+    "work_mem": "4MB",
+    "max_parallel_workers": "8",
+    "max_parallel_workers_per_gather": "2",
+    "effective_cache_size": "19724000kB"
+  },
+  "table_sizes": [
+    {
+      "table": "order_lineitems",
+      "heap_pretty": "2231 MB",
+      "heap_bytes": 2339766272,
+      "total_bytes": 2754174976,
+      "live_tuples": 9998873
+    },
+    {
+      "table": "orders",
+      "heap_pretty": "284 MB",
+      "heap_bytes": 297713664,
+      "total_bytes": 377274368,
+      "live_tuples": 2000006
+    },
+    {
+      "table": "customers",
+      "heap_pretty": "32 MB",
+      "heap_bytes": 33103872,
+      "total_bytes": 41615360,
+      "live_tuples": 200000
+    },
+    {
+      "table": "products",
+      "heap_pretty": "8000 kB",
+      "heap_bytes": 8192000,
+      "total_bytes": 10387456,
+      "live_tuples": 50000
+    }
+  ],
+  "columnar_relations": [
+    {
+      "db": "benchdb",
+      "schema": "public",
+      "relation": "order_lineitems",
+      "status": "Usable",
+      "size_bytes": 172208081,
+      "block_count_in_cc": 285616,
+      "total_block_count": 285616,
+      "invalid_block_count": 0
+    },
+    {
+      "db": "benchdb",
+      "schema": "public",
+      "relation": "orders",
+      "status": "Usable",
+      "size_bytes": 52175442,
+      "block_count_in_cc": 36342,
+      "total_block_count": 36342,
+      "invalid_block_count": 0
+    },
+    {
+      "db": "benchdb",
+      "schema": "public",
+      "relation": "customers",
+      "status": "Usable",
+      "size_bytes": 2220528,
+      "block_count_in_cc": 4041,
+      "total_block_count": 4041,
+      "invalid_block_count": 0
+    }
+  ],
+  "iterations": 5,
+  "queries": {
+    "Q1_full_scan_agg": {
+      "name": "Full-table scan & multi-metric aggregation (TPC-H Q1 style)",
+      "result_rows": 42,
+      "exec_ms_runs": [
+        6318.727,
+        5433.233,
+        5384.149,
+        5424.71,
+        5493.053
+      ],
+      "exec_ms_median": 5433.233,
+      "exec_ms_mean": 5610.774,
+      "exec_ms_min": 5384.149,
+      "exec_ms_p95": 6318.727,
+      "plan_ms_median": 0.156,
+      "wall_ms_median": 5436.791,
+      "shared_hit_blocks": 285646,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "A",
+        "F",
+        "AIR",
+        "5662024",
+        "1537381244.00",
+        "1460504580.660000",
+        "1518924842.5896000000",
+        "25.9876075162708722",
+        "0.04999995410191211434",
+        "217874"
+      ]
+    },
+    "Q2_date_range_agg": {
+      "name": "Selective 6-month range filter + revenue roll-up",
+      "result_rows": 42,
+      "exec_ms_runs": [
+        799.403,
+        806.656,
+        817.757,
+        815.918,
+        803.606
+      ],
+      "exec_ms_median": 806.656,
+      "exec_ms_mean": 808.668,
+      "exec_ms_min": 799.403,
+      "exec_ms_p95": 817.757,
+      "plan_ms_median": 0.123,
+      "wall_ms_median": 808.373,
+      "shared_hit_blocks": 285648,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "2024-07-01 00:00:00+00:00",
+        "AIR",
+        "15941",
+        "142247890.780000",
+        "9393.0875101938397842"
+      ]
+    },
+    "Q3_star_join_3way": {
+      "name": "3-way star-schema join (10M lineitems x 2M orders x 200K customers)",
+      "result_rows": 20,
+      "exec_ms_runs": [
+        1695.432,
+        1658.533,
+        1641.539,
+        1684.827,
+        1696.315
+      ],
+      "exec_ms_median": 1684.827,
+      "exec_ms_mean": 1675.329,
+      "exec_ms_min": 1641.539,
+      "exec_ms_p95": 1696.315,
+      "plan_ms_median": 0.445,
+      "wall_ms_median": 1687.546,
+      "shared_hit_blocks": 326061,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "APAC",
+        "ENTERPRISE",
+        "SELF-SERVE",
+        "55254",
+        "644335543.580000"
+      ]
+    },
+    "Q4_wide_narrow_proj": {
+      "name": "Wide-table narrow projection (3 of 16 columns touched)",
+      "result_rows": 2,
+      "exec_ms_runs": [
+        1051.251,
+        1043.23,
+        1039.606,
+        1351.305,
+        1388.907
+      ],
+      "exec_ms_median": 1051.251,
+      "exec_ms_mean": 1174.86,
+      "exec_ms_min": 1039.606,
+      "exec_ms_p95": 1388.907,
+      "plan_ms_median": 0.105,
+      "wall_ms_median": 1053.057,
+      "shared_hit_blocks": 285630,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "F",
+        "2600000",
+        "98800000",
+        "26713600000.00"
+      ]
+    },
+    "Q5_point_lookup": {
+      "name": "High-selectivity B-tree index point lookup (control query)",
+      "result_rows": 5,
+      "exec_ms_runs": [
+        0.036,
+        0.034,
+        0.03,
+        0.029,
+        0.027
+      ],
+      "exec_ms_median": 0.03,
+      "exec_ms_mean": 0.031,
+      "exec_ms_min": 0.027,
+      "exec_ms_p95": 0.036,
+      "plan_ms_median": 0.12,
+      "wall_ms_median": 1.256,
+      "shared_hit_blocks": 12,
+      "shared_read_blocks": 0,
+      "uses_columnar_scan": false,
+      "sample_first_row": [
+        "6172831",
+        "1234567",
+        "38128",
+        "32",
+        "4256.00",
+        "2025-11-17",
+        "NA-WEST"
+      ]
+    }
+  }
+}

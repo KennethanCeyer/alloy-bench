@@ -1,0 +1,24 @@
+pgbench (16.15 (Ubuntu 16.15-0ubuntu0.24.04.1), server 16.14)
+starting vacuum...end.
+progress: 5.0 s, 45559.9 tps, lat 2.335 ms stddev 0.912, 0 failed
+progress: 10.0 s, 55097.2 tps, lat 2.321 ms stddev 0.830, 0 failed
+progress: 15.0 s, 55766.3 tps, lat 2.293 ms stddev 0.841, 0 failed
+progress: 20.0 s, 54952.6 tps, lat 2.327 ms stddev 0.871, 0 failed
+progress: 25.0 s, 52225.3 tps, lat 2.449 ms stddev 1.233, 0 failed
+progress: 30.0 s, 56041.2 tps, lat 2.281 ms stddev 0.846, 0 failed
+transaction type: <builtin: select only>
+scaling factor: 200
+query mode: prepared
+number of clients: 128
+number of threads: 8
+maximum number of tries: 1
+duration: 30 s
+number of transactions actually processed: 1598317
+number of failed transactions: 0 (0.000%)
+latency average = 2.333 ms
+latency stddev = 0.933 ms
+initial connection time = 824.309 ms
+tps = 54723.438837 (without initial connection time)
+statement latencies in milliseconds and failures:
+         0.001           0  \set aid random(1, 100000 * :scale)
+         2.333           0  SELECT abalance FROM pgbench_accounts WHERE aid = :aid;

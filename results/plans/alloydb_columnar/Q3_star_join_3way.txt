@@ -1,0 +1,72 @@
+Limit  (cost=435390.70..435390.76 rows=25 width=63) (actual time=971.622..995.437 rows=20 loops=1)
+  Buffers: shared hit=4103, temp read=9055 written=9124
+  I/O Timings: temp read=17.675 write=54.496
+  ->  Sort  (cost=435390.70..435390.95 rows=100 width=63) (actual time=971.620..995.433 rows=20 loops=1)
+        Sort Key: (sum((l.extended_price * ('1'::numeric - l.discount)))) DESC
+        Sort Method: quicksort  Memory: 26kB
+        Buffers: shared hit=4103, temp read=9055 written=9124
+        I/O Timings: temp read=17.675 write=54.496
+        ->  Finalize GroupAggregate  (cost=435360.29..435387.87 rows=100 width=63) (actual time=971.527..995.416 rows=20 loops=1)
+              Group Key: c.region, c.segment, o.channel
+              Buffers: shared hit=4103, temp read=9055 written=9124
+              I/O Timings: temp read=17.675 write=54.496
+              ->  Gather Merge  (cost=435360.29..435383.62 rows=200 width=63) (actual time=971.513..995.358 rows=60 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=4103, temp read=9055 written=9124
+                    I/O Timings: temp read=17.675 write=54.496
+                    ->  Sort  (cost=434360.27..434360.52 rows=100 width=63) (actual time=969.088..969.095 rows=20 loops=3)
+                          Sort Key: c.region, c.segment, o.channel
+                          Sort Method: quicksort  Memory: 27kB
+                          Buffers: shared hit=4103, temp read=9055 written=9124
+                          I/O Timings: temp read=17.675 write=54.496
+                          Worker 0:  Sort Method: quicksort  Memory: 27kB
+                          Worker 1:  Sort Method: quicksort  Memory: 27kB
+                          ->  Partial HashAggregate  (cost=434355.69..434356.94 rows=100 width=63) (actual time=969.034..969.050 rows=20 loops=3)
+                                Group Key: c.region, c.segment, o.channel
+                                Batches: 1  Memory Usage: 32kB
+                                Buffers: shared hit=4087, temp read=9055 written=9124
+                                I/O Timings: temp read=17.675 write=54.496
+                                Worker 0:  Batches: 1  Memory Usage: 32kB
+                                Worker 1:  Batches: 1  Memory Usage: 32kB
+                                ->  Parallel Hash Join  (cost=57880.04..426261.51 rows=462525 width=32) (actual time=471.229..705.261 rows=368341 loops=3)
+                                      Hash Cond: (o.customer_id = c.customer_id)
+                                      Buffers: shared hit=4087, temp read=9055 written=9124
+                                      I/O Timings: temp read=17.675 write=54.496
+                                      Columnar Check: vectorized join disabled
+                                      ->  Parallel Hash Join  (cost=51964.05..419131.36 rows=462525 width=22) (actual time=442.798..572.419 rows=368341 loops=3)
+                                            Hash Cond: (l.order_id = o.order_id)
+                                            Buffers: shared hit=24, temp read=9055 written=9124
+                                            I/O Timings: temp read=17.675 write=54.496
+                                            Columnar Check: vectorized join disabled
+                                            ->  Parallel Append  (cost=20.00..341283.29 rows=1670099 width=17) (actual time=3.056..194.288 rows=370334 loops=3)
+                                                  ->  Parallel Custom Scan (columnar scan) on order_lineitems l  (cost=20.00..35927.56 rows=1670098 width=17) (actual time=3.055..164.591 rows=370334 loops=3)
+                                                        Filter: ((ship_date >= '2024-01-01'::date) AND (ship_date < '2025-01-01'::date))
+                                                        Rows Removed by Columnar Filter: 2963000
+                                                        Rows Filtered by Bloom Filter: 0
+                                                        Dictionary Rows Filtered by Bloom Filter: 2216345
+                                                        Columnar cache search mode: native
+                                                  ->  Parallel Seq Scan on order_lineitems l  (cost=0.00..4.01 rows=1 width=17) (never executed)
+                                                        Filter: ((ship_date >= '2024-01-01'::date) AND (ship_date < '2025-01-01'::date))
+                                            ->  Parallel Hash  (cost=45841.86..45841.86 rows=332335 width=21) (actual time=139.395..139.397 rows=222222 loops=3)
+                                                  Buckets: 131072  Batches: 8  Memory Usage: 5952kB
+                                                  Build bloom filter, Memory Usage: 1024kB
+                                                  Buffers: temp written=3188
+                                                  I/O Timings: temp write=16.733
+                                                  ->  Parallel Append  (cost=20.00..45841.86 rows=332335 width=21) (actual time=0.056..59.564 rows=222222 loops=3)
+                                                        ->  Parallel Custom Scan (columnar scan) on orders o  (cost=20.00..7165.20 rows=332334 width=21) (actual time=0.055..45.293 rows=222222 loops=3)
+                                                              Filter: (order_status = 'F'::bpchar)
+                                                              Rows Removed by Columnar Filter: 444445
+                                                              Columnar cache search mode: native
+                                                        ->  Parallel Seq Scan on orders o  (cost=0.00..4.03 rows=1 width=21) (never executed)
+                                                              Filter: (order_status = 'F'::bpchar)
+                                      ->  Parallel Hash  (cost=4874.33..4874.33 rows=83333 width=18) (actual time=28.008..28.008 rows=66667 loops=3)
+                                            Buckets: 262144  Batches: 1  Memory Usage: 12768kB
+                                            Buffers: shared hit=4041
+                                            ->  Parallel Seq Scan on customers c  (cost=0.00..4874.33 rows=83333 width=18) (actual time=0.004..9.313 rows=66667 loops=3)
+                                                  Buffers: shared hit=4041
+                                                  Columnar Check: selective index scan (estimated 0.001% selectivity) is cheaper than the columnar scan
+Planning:
+  Buffers: shared hit=34
+Planning Time: 0.482 ms
+Execution Time: 995.535 ms
