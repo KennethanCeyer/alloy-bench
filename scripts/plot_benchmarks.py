@@ -25,12 +25,14 @@ def e(s: str) -> str:
 
 
 def svg_head(w: int, h: int, aria: str, rounded_frame: bool = False) -> str:
+    dw = 780
+    dh = int(round(h * (dw / w)))
     bg = (
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="16" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>\n'
         if rounded_frame
         else f'  <rect width="{w}" height="{h}" fill="#ffffff"/>\n'
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{e(aria)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{dw}" height="{dh}" viewBox="0 0 {w} {h}" role="img" aria-label="{e(aria)}">
   <defs>
     <style>
       .ptitle {{ font: 600 13.5px {FONT_SANS}; fill: {C_INK}; }}
@@ -172,18 +174,18 @@ def plot_olap_comparison(olap_csql: dict, olap_arow: dict, olap_acol: dict, out_
     q_order = ["Q1_full_scan_agg", "Q2_date_range_agg", "Q3_star_join_3way", "Q4_wide_narrow_proj", "Q5_point_lookup"]
     labels = {
         "ko": {
-            "Q1_full_scan_agg": "Q1 · 전체 스캔 집계",
-            "Q2_date_range_agg": "Q2 · 6개월 필터 집계",
-            "Q3_star_join_3way": "Q3 · 3-Way 조인",
-            "Q4_wide_narrow_proj": "Q4 · 3컬럼 프로젝션",
-            "Q5_point_lookup": "Q5 · B-Tree 단건 조회",
+            "Q1_full_scan_agg": "Q1 전체 스캔 집계",
+            "Q2_date_range_agg": "Q2 6개월 필터 집계",
+            "Q3_star_join_3way": "Q3 3-Way 조인",
+            "Q4_wide_narrow_proj": "Q4 3컬럼 프로젝션",
+            "Q5_point_lookup": "Q5 B-Tree 단건 조회",
         },
         "en": {
-            "Q1_full_scan_agg": "Q1 · Full-Scan Agg",
-            "Q2_date_range_agg": "Q2 · 6-Month Filter",
-            "Q3_star_join_3way": "Q3 · 3-Way Join",
-            "Q4_wide_narrow_proj": "Q4 · 3-Col Projection",
-            "Q5_point_lookup": "Q5 · Point Lookup",
+            "Q1_full_scan_agg": "Q1 Full-Scan Agg",
+            "Q2_date_range_agg": "Q2 6-Month Filter",
+            "Q3_star_join_3way": "Q3 3-Way Join",
+            "Q4_wide_narrow_proj": "Q4 3-Col Projection",
+            "Q5_point_lookup": "Q5 Point Lookup",
         },
     }[lang]
 

@@ -58,11 +58,11 @@ def build_architecture_svg(lang: str) -> str:
         "page": "8 KB Page Read (LSN)" if lang == "en" else "8 KB 페이지 조회 (LSN)",
         "storage": "STORAGE TIER",
         "lps": "Log Processing Service (LPS)",
-        "lps_sub": "Async WAL -> 8 KB Page Materialization" if lang == "en" else "WAL 비동기 적용 · 8 KB 페이지 구체화",
+        "lps_sub": "Async WAL -> 8 KB Page Materialization" if lang == "en" else "WAL 비동기 적용, 8 KB 페이지 구체화",
         "colossus": "Colossus Regional Storage",
-        "col_sub": "Multi-Zone Sync WAL · Auto-Scale <= 128 TiB" if lang == "en" else "다중 영역 동기 WAL · 최대 128 TiB 자동 확장",
+        "col_sub": "Multi-Zone Sync WAL, Auto-Scale <= 128 TiB" if lang == "en" else "다중 영역 동기 WAL, 최대 128 TiB 자동 확장",
     })
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="AlloyDB Architecture">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="382" viewBox="0 0 960 470" role="img" aria-label="AlloyDB Architecture">
 {STYLE}
   <rect width="960" height="470" fill="#ffffff"/>
 
@@ -123,7 +123,7 @@ def build_write_path_svg(lang: str) -> str:
         "r2": "Multi-Zone WAL Commit" if lang == "en" else "다중 영역 WAL 커밋",
         "r3": "Async Page Build (LPS)" if lang == "en" else "LPS 비동기 페이지 구체화",
     })
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" role="img" aria-label="Write Path Comparison">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="236" viewBox="0 0 960 290" role="img" aria-label="Write Path Comparison">
 {STYLE}
   <rect width="960" height="290" fill="#ffffff"/>
 
@@ -168,15 +168,15 @@ def build_columnar_svg(lang: str) -> str:
     t = esc({
         "sql": "SQL Query",
         "hook": "set_rel_pathlist_hook",
-        "row_h": "OLTP / Selective" if lang == "en" else "OLTP · 고선택도",
+        "row_h": "OLTP (Selective)" if lang == "en" else "OLTP (고선택도)",
         "row_b": "B-Tree Index / Seq Scan",
-        "col_h": "OLAP · Custom Scan (columnar scan)",
+        "col_h": "OLAP: Custom Scan (columnar scan)",
         "c1": "Min/Max Pruning",
         "c2": "SIMD + Bloom Filter",
         "c3": "Heap Delta Merge",
-        "out": "Parallel Gather · Hash Join · Aggregate",
+        "out": "Parallel Gather / Hash Join / Aggregate",
     })
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" role="img" aria-label="Columnar Engine Execution Path">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="268" viewBox="0 0 960 330" role="img" aria-label="Columnar Engine Execution Path">
 {STYLE}
   <rect width="960" height="330" fill="#ffffff"/>
 
