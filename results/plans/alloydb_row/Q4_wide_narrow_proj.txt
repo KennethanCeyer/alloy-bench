@@ -1,25 +1,25 @@
-Finalize GroupAggregate  (cost=359435.63..359436.17 rows=2 width=50) (actual time=1188.438..1188.677 rows=2 loops=1)
+Finalize GroupAggregate  (cost=359622.64..359623.18 rows=2 width=50) (actual time=1546.636..1546.711 rows=2 loops=1)
   Group Key: line_status
   Buffers: shared hit=285630
-  ->  Gather Merge  (cost=359435.63..359436.10 rows=4 width=50) (actual time=1188.424..1188.662 rows=6 loops=1)
+  ->  Gather Merge  (cost=359622.64..359623.11 rows=4 width=50) (actual time=1546.625..1546.697 rows=6 loops=1)
         Workers Planned: 2
         Workers Launched: 2
         Buffers: shared hit=285630
-        ->  Sort  (cost=358435.61..358435.61 rows=2 width=50) (actual time=1187.290..1187.291 rows=2 loops=3)
+        ->  Sort  (cost=358622.62..358622.62 rows=2 width=50) (actual time=1545.481..1545.482 rows=2 loops=3)
               Sort Key: line_status
               Sort Method: quicksort  Memory: 25kB
               Buffers: shared hit=285630
               Worker 0:  Sort Method: quicksort  Memory: 25kB
               Worker 1:  Sort Method: quicksort  Memory: 25kB
-              ->  Partial HashAggregate  (cost=358435.57..358435.60 rows=2 width=50) (actual time=1187.267..1187.269 rows=2 loops=3)
+              ->  Partial HashAggregate  (cost=358622.58..358622.61 rows=2 width=50) (actual time=1545.460..1545.461 rows=2 loops=3)
                     Group Key: line_status
                     Batches: 1  Memory Usage: 24kB
                     Buffers: shared hit=285616
                     Worker 0:  Batches: 1  Memory Usage: 24kB
                     Worker 1:  Batches: 1  Memory Usage: 24kB
-                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..337693.46 rows=2074211 width=9) (actual time=0.006..550.050 rows=1666667 loops=3)
+                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..337700.06 rows=2092252 width=9) (actual time=0.006..690.609 rows=1666667 loops=3)
                           Filter: (quantity > 25)
                           Rows Removed by Filter: 1666667
                           Buffers: shared hit=285616
-Planning Time: 0.127 ms
-Execution Time: 1188.740 ms
+Planning Time: 0.093 ms
+Execution Time: 1546.758 ms

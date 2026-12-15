@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="265" viewBox="0 0 960 326" role="img" aria-label="WAL Amplification and Checkpoint Telemetry">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap');
+      .ptitle { font: 600 14px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .ax { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a1a1aa; }
+      .tk { font: 400 10.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #71717a; }
+      .v { font: 600 9.6px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .vm { font: 500 9.6px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a1a1aa; }
+      .lg { font: 500 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .nt { font: 400 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #a1a1aa; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="324.5" rx="20" fill="#0d0d0d" stroke="#262626" stroke-width="1.5"/>
+
+  <rect x="34" y="22" width="11" height="11" rx="3" fill="#3f3f46"/>
+  <text x="52" y="32" class="lg">Vanilla PG 16</text>
+  <rect x="198" y="22" width="11" height="11" rx="3" fill="#71717a"/>
+  <text x="216" y="32" class="lg">Cloud SQL PG 16</text>
+  <rect x="362" y="22" width="11" height="11" rx="3" fill="#ffffff"/>
+  <text x="380" y="32" class="lg">AlloyDB PG 16</text>
+  <rect x="34" y="48" width="438" height="254" rx="14" fill="#161616" stroke="#27272a" stroke-width="1"/>
+  <text x="56" y="78" class="ptitle">WAL Volume per Transaction (Bytes)</text>
+  <text x="58" y="114" class="lg" style="font-size:12px">Vanilla PG 16 (9.79 GiB total)</text>
+  <rect x="58" y="123" width="115.8" height="20" rx="4.5" fill="#3f3f46"/>
+  <text x="181.8" y="137" class="vm">4,503 B/tx</text>
+  <text x="58" y="176" class="lg" style="font-size:12px">Cloud SQL PG 16 (6.44 GiB total)</text>
+  <rect x="58" y="185" width="204.3" height="20" rx="4.5" fill="#71717a"/>
+  <text x="270.3" y="199" class="vm">7,946 B/tx</text>
+  <text x="58" y="238" class="lg" style="font-size:12px">AlloyDB PG 16 (404 MiB total)</text>
+  <rect x="58" y="247" width="6.4" height="20" rx="4.5" fill="#ffffff"/>
+  <text x="72.4" y="261" class="v">249 B/tx</text>
+  <rect x="488" y="48" width="438" height="254" rx="14" fill="#161616" stroke="#27272a" stroke-width="1"/>
+  <text x="510" y="78" class="ptitle">Full Page Images (wal_fpi) Written</text>
+  <text x="512" y="114" class="lg" style="font-size:12px">Vanilla PG 16 (5 req ckpt, 1.13M pages)</text>
+  <rect x="512" y="123" width="200.0" height="20" rx="4.5" fill="#3f3f46"/>
+  <text x="720.0" y="137" class="vm">1.25M FPI</text>
+  <text x="512" y="176" class="lg" style="font-size:12px">Cloud SQL PG 16 (9 req ckpt, 773k pages)</text>
+  <rect x="512" y="185" width="133.8" height="20" rx="4.5" fill="#71717a"/>
+  <text x="653.8" y="199" class="vm">834k FPI</text>
+  <text x="512" y="238" class="lg" style="font-size:12px">AlloyDB PG 16 (0 req ckpt, 26 pages)</text>
+  <rect x="512" y="247" width="6.0" height="20" rx="4.5" fill="#ffffff"/>
+  <text x="526.0" y="261" class="v">19 FPI</text>
+</svg>

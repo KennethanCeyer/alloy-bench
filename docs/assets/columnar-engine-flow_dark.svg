@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="417" viewBox="0 0 880 470" role="img" aria-label="Columnar Engine Query Path">
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="480" viewBox="0 0 920 566" role="img" aria-label="AlloyDB Columnar Engine Internals and Execution Path">
   <defs>
     <marker id="chev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 2 1.8 L 8 5 L 2 8.2" fill="none" stroke="#d4d4d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -8,61 +8,85 @@
     </marker>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap');
-      .grp { font: 500 15px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
-      .lbl { font: 500 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
-      .sub { font: 400 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #a1a1aa; }
-      .edge { font: 400 13px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
-      .mono { font: 400 13px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .grp { font: 500 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .subgrp { font: 500 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #a1a1aa; }
+      .lbl { font: 500 13.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .lbl-sm { font: 500 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .sub { font: 400 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #a1a1aa; }
+      .edge { font: 400 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .mono { font: 500 12.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .mono-sm { font: 400 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a1a1aa; }
       .frame { fill: none; stroke: #d4d4d8; stroke-width: 1.4; }
-      .node { fill: #171717; stroke: #52525b; stroke-width: 1.3; }
-      .node-soft { fill: #171717; stroke: none; }
-      .ln { fill: none; stroke: #d4d4d8; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev); }
-      .ln-m { fill: none; stroke: #71717a; stroke-width: 1.35; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev-m); }
+      .frame-in { fill: none; stroke: #52525b; stroke-width: 1.15; stroke-dasharray: 4 3; }
+      .node { fill: #171717; stroke: #71717a; stroke-width: 1.25; }
+      .ln { fill: none; stroke: #d4d4d8; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev); }
+      .ln-m { fill: none; stroke: #71717a; stroke-width: 1.3; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev-m); }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="878.5" height="468.5" rx="20" fill="#0d0d0d" stroke="#262626" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="918.5" height="564.5" rx="20" fill="#0d0d0d" stroke="#262626" stroke-width="1.5"/>
 
-  <!-- Top Query Entry -->
-  <rect x="350" y="32" width="180" height="44" rx="9" class="node"/>
-  <text x="440" y="59" text-anchor="middle" class="lbl">SQL Query</text>
+  <!-- Top Tier: Columnar Population & Storage Layout -->
+  <rect x="44" y="42" width="832" height="134" rx="14" class="frame"/>
+  <rect x="252.0" y="31" width="416" height="22" rx="4" fill="#0d0d0d"/>
+  <text x="460.0" y="46.5" text-anchor="middle" class="grp">In-Memory Column Store Organization (Columnar Units)</text>
+  <rect x="68" y="76" width="166" height="74" rx="9" class="node"/>
+  <text x="151" y="106" text-anchor="middle" class="lbl-sm">8 KB Heap Pages</text>
+  <text x="151" y="126" text-anchor="middle" class="sub">Row Store Source</text>
 
-  <path d="M 440 76 L 440 110" class="ln"/>
+  <path d="M 234 113 L 274 113" class="ln"/>
 
-  <rect x="320" y="114" width="240" height="44" rx="9" class="node"/>
-  <text x="440" y="141" text-anchor="middle" class="lbl">Cost-Based Planner</text>
+  <rect x="278" y="76" width="194" height="74" rx="9" class="node"/>
+  <text x="375" y="106" text-anchor="middle" class="lbl-sm">Auto-Columnarizer</text>
+  <text x="375" y="126" text-anchor="middle" class="sub">Blocks Grouped into CUs</text>
 
-  <!-- Smooth Curved Branches landing cleanly above titled frames -->
-  <path d="M 440 158 C 440 190, 198 176, 198 220" class="ln-m"/>
-  <path d="M 440 158 C 440 190, 608 176, 608 220" class="ln"/>
+  <path d="M 472 113 L 512 113" class="ln"/>
+
+  <rect x="516" y="76" width="336" height="74" rx="9" class="node"/>
+  <text x="684" y="102" text-anchor="middle" class="lbl-sm">Columnar Unit (g_columnar_units)</text>
+  <text x="684" y="122" text-anchor="middle" class="mono-sm">Dictionary Encoding + Min/Max Zone Maps</text>
+  <text x="684" y="139" text-anchor="middle" class="sub">Invalidation Bitmap tracks dirty DML blocks</text>
+
+  <!-- Query Execution Flow -->
+  <rect x="370" y="198" width="180" height="40" rx="9" class="node"/>
+  <text x="460" y="223" text-anchor="middle" class="lbl">SQL Query</text>
+
+  <path d="M 460 238 L 460 268" class="ln"/>
+
+  <rect x="282" y="272" width="356" height="42" rx="9" class="node"/>
+  <text x="460" y="298" text-anchor="middle" class="mono">set_rel_pathlist_hook (Cost Model)</text>
+
+  <!-- Curved Branches -->
+  <path d="M 460 314 C 460 342, 186 330, 186 364" class="ln-m"/>
+  <path d="M 460 314 C 460 342, 614 330, 614 364" class="ln"/>
 
   <!-- Row Path -->
-  <rect x="56" y="240" width="284" height="114" rx="14" class="frame"/>
-  <rect x="122.0" y="228" width="152" height="24" rx="4" fill="#0d0d0d"/>
-  <text x="198.0" y="245" text-anchor="middle" class="grp">Row Path (OLTP)</text>
-  <rect x="86" y="278" width="224" height="48" rx="9" class="node"/>
-  <text x="198" y="307" text-anchor="middle" class="lbl">B-Tree / Seq Scan</text>
+  <rect x="44" y="382" width="284" height="96" rx="14" class="frame"/>
+  <rect x="84.0" y="371" width="204" height="22" rx="4" fill="#0d0d0d"/>
+  <text x="186.0" y="386.5" text-anchor="middle" class="grp">Row Path (High Selectivity)</text>
+  <rect x="70" y="414" width="232" height="44" rx="9" class="node"/>
+  <text x="186" y="441" text-anchor="middle" class="lbl-sm">B-Tree Index / Seq Scan</text>
 
   <!-- Columnar Path -->
-  <rect x="368" y="240" width="456" height="114" rx="14" class="frame"/>
-  <rect x="504.0" y="228" width="184" height="24" rx="4" fill="#0d0d0d"/>
-  <text x="596.0" y="245" text-anchor="middle" class="grp">Columnar Path (OLAP)</text>
-  <rect x="394" y="278" width="120" height="48" rx="9" class="node"/>
-  <text x="454" y="307" text-anchor="middle" class="lbl">SIMD Filter</text>
+  <rect x="354" y="382" width="522" height="96" rx="14" class="frame"/>
+  <rect x="503.0" y="371" width="224" height="22" rx="4" fill="#0d0d0d"/>
+  <text x="615.0" y="386.5" text-anchor="middle" class="grp">Custom Scan (columnar scan)</text>
+  <rect x="374" y="414" width="144" height="44" rx="9" class="node"/>
+  <text x="446" y="441" text-anchor="middle" class="lbl-sm">Zone Map Prune</text>
 
-  <path d="M 514 302 L 538 302" class="ln"/>
+  <path d="M 518 436 L 540 436" class="ln"/>
 
-  <rect x="542" y="278" width="120" height="48" rx="9" class="node"/>
-  <text x="602" y="307" text-anchor="middle" class="lbl">Bloom Filter</text>
+  <rect x="544" y="414" width="146" height="44" rx="9" class="node"/>
+  <text x="617" y="441" text-anchor="middle" class="lbl-sm">SIMD + Bloom Filter</text>
 
-  <path d="M 662 302 L 686 302" class="ln"/>
+  <path d="M 690 436 L 712 436" class="ln"/>
 
-  <rect x="690" y="278" width="110" height="48" rx="9" class="node"/>
-  <text x="745" y="307" text-anchor="middle" class="lbl">Delta Merge</text>
+  <rect x="716" y="414" width="140" height="44" rx="9" class="node"/>
+  <text x="786" y="441" text-anchor="middle" class="lbl-sm">Heap Delta Merge</text>
 
-  <!-- Merge to Output -->
-  <path d="M 198 354 C 198 382, 440 368, 440 396" class="ln-m"/>
-  <path d="M 608 354 C 608 382, 440 368, 440 396" class="ln"/>
+  <!-- Merge -->
+  <path d="M 186 478 C 186 498, 460 488, 460 502" class="ln-m"/>
+  <path d="M 614 478 C 614 498, 460 488, 460 502" class="ln"/>
 
-  <rect x="310" y="400" width="260" height="44" rx="9" class="node"/>
-  <text x="440" y="427" text-anchor="middle" class="lbl">Join &amp; Aggregation</text>
+  <rect x="250" y="506" width="420" height="40" rx="9" class="node"/>
+  <text x="460" y="531" text-anchor="middle" class="lbl">Parallel Append -> Hash Join / Aggregate</text>
 </svg>

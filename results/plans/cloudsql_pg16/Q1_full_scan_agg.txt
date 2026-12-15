@@ -1,27 +1,27 @@
-Finalize GroupAggregate  (cost=491592.11..491605.80 rows=42 width=185) (actual time=8088.734..8092.887 rows=42 loops=1)
+Finalize GroupAggregate  (cost=491050.71..491064.40 rows=42 width=185) (actual time=8273.827..8277.499 rows=42 loops=1)
   Group Key: return_flag, line_status, ship_mode
   Buffers: shared hit=285609
-  ->  Gather Merge  (cost=491592.11..491601.91 rows=84 width=185) (actual time=8088.688..8092.150 rows=126 loops=1)
+  ->  Gather Merge  (cost=491050.71..491060.51 rows=84 width=185) (actual time=8273.794..8277.223 rows=126 loops=1)
         Workers Planned: 2
         Workers Launched: 2
         Buffers: shared hit=285609
-        ->  Sort  (cost=490592.09..490592.19 rows=42 width=185) (actual time=8082.807..8082.813 rows=42 loops=3)
+        ->  Sort  (cost=490050.69..490050.79 rows=42 width=185) (actual time=8266.684..8266.689 rows=42 loops=3)
               Sort Key: return_flag, line_status, ship_mode
               Sort Method: quicksort  Memory: 40kB
               Buffers: shared hit=285609
               Worker 0:  Sort Method: quicksort  Memory: 40kB
               Worker 1:  Sort Method: quicksort  Memory: 40kB
-              ->  Partial HashAggregate  (cost=490590.12..490590.96 rows=42 width=185) (actual time=8082.504..8082.594 rows=42 loops=3)
+              ->  Partial HashAggregate  (cost=490048.72..490049.56 rows=42 width=185) (actual time=8266.379..8266.462 rows=42 loops=3)
                     Group Key: return_flag, line_status, ship_mode
                     Batches: 1  Memory Usage: 144kB
                     Buffers: shared hit=285579
                     Worker 0:  Batches: 1  Memory Usage: 144kB
                     Worker 1:  Batches: 1  Memory Usage: 144kB
-                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..337659.64 rows=3823262 width=24) (actual time=0.010..1236.302 rows=3056318 loops=3)
+                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..337661.92 rows=3809670 width=24) (actual time=0.010..1260.636 rows=3056318 loops=3)
                           Filter: (ship_date <= '2025-09-30'::date)
                           Rows Removed by Filter: 277015
                           Buffers: shared hit=285579
 Planning:
   Buffers: shared hit=2
-Planning Time: 0.209 ms
-Execution Time: 8092.981 ms
+Planning Time: 0.300 ms
+Execution Time: 8277.592 ms

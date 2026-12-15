@@ -74,6 +74,43 @@ def main():
                 entry["ro"][str(clients)] = parse_summary(text)
             elif name == "write_stress_150s":
                 entry["write_stress"] = parse_summary(text)
+
+        # Parse WAL and bgwriter deltas around write_stress if captured
+        before_p = target_dir / "stats_before_write_stress.json"
+        after_p = target_dir / "stats_after_write_stress.json"
+        if before_p.exists() and after_p.exists():
+            try:
+                b = json.loads(before_p.read_text(encoding="utf-8"))
+                a = json.loads(after_p.read_text(encoding="utf-8"))
+                bw, aw = (b.get("wal") or {}), (a.get("wal") or {})
+                bb, ab = (b.get("bgwriter") or {}), (a.get("bgwriter") or {})
+                wal_delta = {}
+                for k in ("wal_records", "wal_fpi", "wal_bytes", "wal_buffers_full"):
+                    if k in bw and k in aw and bw[k] is not None and aw[k] is not None:
+                        wal_delta[k] = int(aw[k]) - int(bw[k])
+                tx_cnt = entry.get("write_stress", {}).get("transactions") or 0
+                if tx_cnt > 0 and "wal_bytes" in wal_delta:
+                    wal_delta["wal_bytes_per_tx"] = round(wal_delta["wal_bytes"] / tx_cnt, 1)
+                bg_delta = {}
+                for k in ("checkpoints_timed", "checkpoints_req", "buffers_checkpoint", "buffers_clean", "buffers_backend"):
+                    if k in bb and k in ab and bb[k] is not None and ab[k] is not None:
+                        bg_delta[k] = int(ab[k]) - int(bb[k])
+                entry["write_stress_telemetry"] = {
+                    "wal_delta": wal_delta,
+                    "bgwriter_delta": bg_delta,
+                    "settings": a.get("settings") or {},
+                }
+            except Exception as exc:
+                entry["write_stress_telemetry"] = {"error": str(exc)}
+
+        # Capture init.log elapsed seconds if available
+        init_p = target_dir / "init.log"
+        if init_p.exists():
+            init_txt = init_p.read_text(encoding="utf-8", errors="replace")
+            m = re.search(r"done in\s+([0-9.]+)\s+s", init_txt)
+            if m:
+                entry["init_sec"] = round(float(m.group(1)), 2)
+
         summary[label] = entry
 
     out_path = Path(args.results_dir) / "oltp_summary.json"

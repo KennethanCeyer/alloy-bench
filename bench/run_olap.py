@@ -132,6 +132,9 @@ def run_benchmark(args):
         "max_parallel_workers",
         "max_parallel_workers_per_gather",
         "effective_cache_size",
+        "max_wal_size",
+        "full_page_writes",
+        "checkpoint_timeout",
     ]
     pg_settings = {}
     for s in settings_to_read:
@@ -293,7 +296,7 @@ if __name__ == "__main__":
     parser.add_argument("--user", default="postgres")
     parser.add_argument("--password", required=True)
     parser.add_argument("--sslmode", default="require")
-    parser.add_argument("--mode", required=True, choices=["cloudsql_pg16", "alloydb_row", "alloydb_columnar"])
+    parser.add_argument("--mode", required=True, choices=["vanilla_pg16", "cloudsql_pg16", "alloydb_row", "alloydb_columnar"])
     parser.add_argument("--warmup", type=int, default=1)
     parser.add_argument("--iterations", type=int, default=5)
     parser.add_argument("--output-dir", default="results")

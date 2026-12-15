@@ -1,0 +1,25 @@
+psql:sql/schema_olap.sql:5: NOTICE:  table "order_lineitems" does not exist, skipping
+DROP TABLE
+psql:sql/schema_olap.sql:6: NOTICE:  table "orders" does not exist, skipping
+DROP TABLE
+psql:sql/schema_olap.sql:7: NOTICE:  table "customers" does not exist, skipping
+DROP TABLE
+psql:sql/schema_olap.sql:8: NOTICE:  table "products" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 200000
+INSERT 0 50000
+INSERT 0 2000000
+INSERT 0 10000000
+ALTER TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+VACUUM
+VACUUM
+VACUUM
+VACUUM

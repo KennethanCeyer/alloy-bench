@@ -1,29 +1,29 @@
-Finalize GroupAggregate  (cost=304676.12..304689.81 rows=42 width=185) (actual time=6182.590..6182.852 rows=42 loops=1)
+Finalize GroupAggregate  (cost=305482.63..305496.31 rows=42 width=185) (actual time=6071.435..6071.738 rows=42 loops=1)
   Group Key: return_flag, line_status, ship_mode
   Buffers: shared hit=30
-  ->  Gather Merge  (cost=304676.12..304685.92 rows=84 width=185) (actual time=6182.573..6182.688 rows=126 loops=1)
+  ->  Gather Merge  (cost=305482.63..305492.43 rows=84 width=185) (actual time=6071.406..6071.548 rows=126 loops=1)
         Workers Planned: 2
         Workers Launched: 2
         Buffers: shared hit=30
-        ->  Sort  (cost=303676.10..303676.20 rows=42 width=185) (actual time=6121.879..6121.882 rows=42 loops=3)
+        ->  Sort  (cost=304482.60..304482.71 rows=42 width=185) (actual time=6006.394..6006.398 rows=42 loops=3)
               Sort Key: return_flag, line_status, ship_mode
               Sort Method: quicksort  Memory: 40kB
               Buffers: shared hit=30
               Worker 0:  Sort Method: quicksort  Memory: 40kB
               Worker 1:  Sort Method: quicksort  Memory: 40kB
-              ->  Partial HashAggregate  (cost=303674.13..303674.97 rows=42 width=185) (actual time=6121.783..6121.812 rows=42 loops=3)
+              ->  Partial HashAggregate  (cost=304480.63..304481.47 rows=42 width=185) (actual time=6006.277..6006.318 rows=42 loops=3)
                     Group Key: return_flag, line_status, ship_mode
                     Batches: 1  Memory Usage: 144kB
                     Worker 0:  Batches: 1  Memory Usage: 144kB
                     Worker 1:  Batches: 1  Memory Usage: 144kB
-                    ->  Parallel Append  (cost=20.00..120476.57 rows=4579939 width=24) (actual time=0.056..1338.390 rows=3056318 loops=3)
-                          ->  Parallel Custom Scan (columnar scan) on order_lineitems  (cost=20.00..120472.56 rows=4579938 width=24) (actual time=0.055..1129.002 rows=3056318 loops=3)
+                    ->  Parallel Append  (cost=20.00..120796.59 rows=4592101 width=24) (actual time=0.077..1392.744 rows=3056318 loops=3)
+                          ->  Parallel Custom Scan (columnar scan) on order_lineitems  (cost=20.00..120791.86 rows=4592079 width=24) (actual time=0.076..1184.150 rows=3056318 loops=3)
                                 Filter: (ship_date <= '2025-09-30'::date)
                                 Rows Removed by Columnar Filter: 277015
                                 Columnar cache search mode: native
-                          ->  Parallel Seq Scan on order_lineitems  (cost=0.00..4.01 rows=1 width=24) (never executed)
+                          ->  Parallel Seq Scan on order_lineitems  (cost=0.00..4.73 rows=22 width=24) (never executed)
                                 Filter: (ship_date <= '2025-09-30'::date)
 Planning:
   Buffers: shared hit=2
-Planning Time: 0.184 ms
-Execution Time: 6182.934 ms
+Planning Time: 0.264 ms
+Execution Time: 6071.841 ms

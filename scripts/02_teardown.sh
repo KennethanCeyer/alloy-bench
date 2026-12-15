@@ -22,6 +22,11 @@ echo "Deleting Cloud SQL instance..."
 gcloud --quiet sql instances delete alloy-bench-cloudsql \
   --project="${GCP_PROJECT}" || true
 
+echo "Deleting Self-Managed PostgreSQL 16 VM..."
+gcloud --quiet compute instances delete alloy-bench-pg16 \
+  --zone="${GCP_ZONE}" \
+  --project="${GCP_PROJECT}" || true
+
 echo "Deleting Compute Engine runner VM..."
 gcloud --quiet compute instances delete alloy-bench-runner \
   --zone="${GCP_ZONE}" \

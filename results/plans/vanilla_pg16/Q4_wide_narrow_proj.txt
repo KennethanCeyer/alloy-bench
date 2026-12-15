@@ -1,0 +1,29 @@
+Finalize GroupAggregate  (cost=359642.72..359643.26 rows=2 width=50) (actual time=940.802..958.420 rows=2 loops=1)
+  Group Key: line_status
+  Buffers: shared hit=285593
+  ->  Gather Merge  (cost=359642.72..359643.18 rows=4 width=50) (actual time=940.782..958.398 rows=6 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=285593
+        ->  Sort  (cost=358642.69..358642.70 rows=2 width=50) (actual time=928.717..928.718 rows=2 loops=3)
+              Sort Key: line_status
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=285593
+              Worker 0:  Sort Method: quicksort  Memory: 25kB
+              Worker 1:  Sort Method: quicksort  Memory: 25kB
+              ->  Partial HashAggregate  (cost=358642.66..358642.68 rows=2 width=50) (actual time=928.696..928.697 rows=2 loops=3)
+                    Group Key: line_status
+                    Batches: 1  Memory Usage: 24kB
+                    Buffers: shared hit=285579
+                    Worker 0:  Batches: 1  Memory Usage: 24kB
+                    Worker 1:  Batches: 1  Memory Usage: 24kB
+                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..337662.17 rows=2098049 width=9) (actual time=9.142..408.934 rows=1666667 loops=3)
+                          Filter: (quantity > 25)
+                          Rows Removed by Filter: 1666667
+                          Buffers: shared hit=285579
+Planning Time: 0.091 ms
+JIT:
+  Functions: 27
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 2.234 ms, Inlining 0.000 ms, Optimization 1.077 ms, Emission 26.381 ms, Total 29.691 ms
+Execution Time: 959.299 ms

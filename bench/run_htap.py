@@ -67,7 +67,7 @@ def main():
     parser.add_argument("--user", default="postgres")
     parser.add_argument("--password", required=True)
     parser.add_argument("--sslmode", default="require")
-    parser.add_argument("--mode", required=True, choices=["cloudsql_pg16", "alloydb_row", "alloydb_columnar"])
+    parser.add_argument("--mode", required=True, choices=["vanilla_pg16", "cloudsql_pg16", "alloydb_row", "alloydb_columnar"])
     parser.add_argument("--clients", type=int, default=32)
     parser.add_argument("--duration", type=int, default=60)
     parser.add_argument("--output-dir", default="results")

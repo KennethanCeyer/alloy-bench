@@ -1,0 +1,31 @@
+Finalize GroupAggregate  (cost=491659.52..491673.21 rows=42 width=185) (actual time=5051.181..5068.636 rows=42 loops=1)
+  Group Key: return_flag, line_status, ship_mode
+  Buffers: shared hit=285609
+  ->  Gather Merge  (cost=491659.52..491669.32 rows=84 width=185) (actual time=5051.144..5068.309 rows=126 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=285609
+        ->  Sort  (cost=490659.50..490659.60 rows=42 width=185) (actual time=5038.717..5038.721 rows=42 loops=3)
+              Sort Key: return_flag, line_status, ship_mode
+              Sort Method: quicksort  Memory: 40kB
+              Buffers: shared hit=285609
+              Worker 0:  Sort Method: quicksort  Memory: 40kB
+              Worker 1:  Sort Method: quicksort  Memory: 40kB
+              ->  Partial HashAggregate  (cost=490657.53..490658.37 rows=42 width=185) (actual time=5038.599..5038.644 rows=42 loops=3)
+                    Group Key: return_flag, line_status, ship_mode
+                    Batches: 1  Memory Usage: 144kB
+                    Buffers: shared hit=285579
+                    Worker 0:  Batches: 1  Memory Usage: 144kB
+                    Worker 1:  Batches: 1  Memory Usage: 144kB
+                    ->  Parallel Seq Scan on order_lineitems  (cost=0.00..337662.17 rows=3824884 width=24) (actual time=14.412..671.107 rows=3056318 loops=3)
+                          Filter: (ship_date <= '2025-09-30'::date)
+                          Rows Removed by Filter: 277015
+                          Buffers: shared hit=285579
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.156 ms
+JIT:
+  Functions: 27
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 3.630 ms, Inlining 0.000 ms, Optimization 1.470 ms, Emission 41.820 ms, Total 46.919 ms
+Execution Time: 5069.936 ms

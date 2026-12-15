@@ -45,7 +45,7 @@ for CLIENTS in 16 32 64 128; do
 done
 
 # 3. Sustained Write-Heavy WAL Stress (150s with 1-second progress intervals)
-# Captures checkpoint-induced throughput jitter on standard PG vs AlloyDB Log Processing Service
+# Captures checkpoint-induced throughput jitter AND pg_stat_wal / pg_stat_bgwriter deltas
 cat > /tmp/write_stress.sql <<'EOF'
 \set aid random(1, 100000 * :scale)
 \set bid random(1, 1 * :scale)
@@ -57,10 +57,35 @@ INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :a
 END;
 EOF
 
+capture_stats() {
+  local tag="$1"
+  psql -h "${HOST}" -U "${PGUSER}" -d "${DBNAME}" -t -A -c "
+    SELECT json_build_object(
+      'tag', '${tag}',
+      'ts', now(),
+      'wal', (SELECT row_to_json(w) FROM pg_stat_wal w),
+      'bgwriter', (SELECT row_to_json(b) FROM pg_stat_bgwriter b),
+      'settings', (
+        SELECT json_object_agg(name, setting || COALESCE(' ' || unit, ''))
+        FROM pg_settings
+        WHERE name IN (
+          'shared_buffers','effective_cache_size','work_mem',
+          'max_parallel_workers','max_parallel_workers_per_gather',
+          'max_wal_size','checkpoint_timeout','full_page_writes','wal_compression'
+        )
+      )
+    );
+  " > "${OUT_DIR}/oltp/${LABEL}/stats_${tag}.json" || true
+}
+
+capture_stats "before_write_stress"
+
 echo "=== [${LABEL}] Sustained Write-Heavy WAL Stress (c=64, j=8, T=150s, 1s progress) ==="
 pgbench -h "${HOST}" -U "${PGUSER}" \
   -f /tmp/write_stress.sql -D scale="${SCALE}" \
   -c 64 -j 8 -T 150 -M prepared -P 1 -r "${DBNAME}" \
   2>&1 | tee "${OUT_DIR}/oltp/${LABEL}/write_stress_150s.log"
+
+capture_stats "after_write_stress"
 
 echo "=== [${LABEL}] OLTP benchmark suite complete ==="

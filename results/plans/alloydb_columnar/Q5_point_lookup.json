@@ -6,8 +6,8 @@
       "Async Capable": false,
       "Join Type": "Inner",
       "Startup Cost": 1.28,
-      "Total Cost": 27.32,
-      "Plan Rows": 36,
+      "Total Cost": 27.38,
+      "Plan Rows": 38,
       "Plan Width": 37,
       "Actual Startup Time": 0.012,
       "Actual Total Time": 0.014,
@@ -39,7 +39,7 @@
           "Total Cost": 16.88,
           "Plan Rows": 1,
           "Plan Width": 18,
-          "Actual Startup Time": 0.008,
+          "Actual Startup Time": 0.009,
           "Actual Total Time": 0.009,
           "Actual Rows": 1,
           "Actual Loops": 1,
@@ -106,7 +106,7 @@
               "Total Cost": 8.44,
               "Plan Rows": 1,
               "Plan Width": 10,
-              "Actual Startup Time": 0.003,
+              "Actual Startup Time": 0.002,
               "Actual Total Time": 0.003,
               "Actual Rows": 1,
               "Actual Loops": 1,
@@ -139,8 +139,8 @@
           "Relation Name": "order_lineitems",
           "Alias": "l",
           "Startup Cost": 0.43,
-          "Total Cost": 10.07,
-          "Plan Rows": 36,
+          "Total Cost": 10.12,
+          "Plan Rows": 38,
           "Plan Width": 27,
           "Actual Startup Time": 0.003,
           "Actual Total Time": 0.004,
@@ -181,8 +181,8 @@
       "Temp I/O Read Time": 0.0,
       "Temp I/O Write Time": 0.0
     },
-    "Planning Time": 0.149,
+    "Planning Time": 0.173,
     "Triggers": [],
-    "Execution Time": 0.03
+    "Execution Time": 0.029
   }
 ]

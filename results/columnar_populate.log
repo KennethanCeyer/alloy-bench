@@ -1,0 +1,22 @@
+ google_columnar_engine_add 
+----------------------------
+                        165
+(1 row)
+
+ google_columnar_engine_add 
+----------------------------
+                         50
+(1 row)
+
+ google_columnar_engine_add 
+----------------------------
+                          3
+(1 row)
+
+ database_name | schema_name |  relation_name  | status | columnar_size | block_count_in_cc | total_block_count | invalid_block_count 
+---------------+-------------+-----------------+--------+---------------+-------------------+-------------------+---------------------
+ benchdb       | public      | order_lineitems | Usable | 164 MB        |            285616 |            285616 |                   0
+ benchdb       | public      | orders          | Usable | 50 MB         |             36460 |             36460 |                   0
+ benchdb       | public      | customers       | Usable | 2168 kB       |              4041 |              4041 |                   0
+(3 rows)
+
