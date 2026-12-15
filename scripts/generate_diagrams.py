@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Minimal, diagram-first architecture SVGs for blog.sungmin.me.
-No slide headers, no paragraphs, no pill clutter. Clean monotone geometry and short labels only.
+Generate minimal, airy architecture SVGs matching the blog.sungmin.me diagram style.
+Soft rounded canvas, crisp hairline group frames with top-edge titles, clean white inner
+nodes, smooth curved connectors with open chevron tips, and short approachable labels.
+Supports both Light and Dark themes for GitHub README adaptation and high-DPI PNG export.
 """
 
 from pathlib import Path
@@ -11,217 +13,212 @@ import html
 FONT_SANS = "'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif"
 FONT_MONO = "'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 
-STYLE = f"""
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#101216"/>
+
+def palette(theme: str) -> dict:
+    if theme == "dark":
+        return {
+            "canvas": "#0d0d0d",
+            "canvas_stroke": "#262626",
+            "frame_stroke": "#d4d4d8",
+            "node_fill": "#171717",
+            "node_stroke": "#52525b",
+            "node_accent_stroke": "#e4e4e7",
+            "ink": "#ffffff",
+            "sub": "#a1a1aa",
+            "line": "#d4d4d8",
+            "line_muted": "#71717a",
+        }
+    return {
+        "canvas": "#f4f4f4",
+        "canvas_stroke": "none",
+        "frame_stroke": "#101216",
+        "node_fill": "#ffffff",
+        "node_stroke": "#101216",
+        "node_accent_stroke": "#101216",
+        "ink": "#101216",
+        "sub": "#52525b",
+        "line": "#101216",
+        "line_muted": "#71717a",
+    }
+
+
+def defs_block(p: dict) -> str:
+    return f"""  <defs>
+    <marker id="chev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 2 1.8 L 8 5 L 2 8.2" fill="none" stroke="{p['line']}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
-    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8b92a1"/>
+    <marker id="chev-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 2 1.8 L 8 5 L 2 8.2" fill="none" stroke="{p['line_muted']}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <style>
-      .zone {{ font: 600 11px {FONT_MONO}; fill: #6b7280; letter-spacing: 0.08em; }}
-      .lbl {{ font: 600 14px {FONT_SANS}; fill: #101216; }}
-      .sub {{ font: 400 12px {FONT_SANS}; fill: #525866; }}
-      .mono {{ font: 500 12px {FONT_MONO}; fill: #101216; }}
-      .lbl-w {{ font: 600 14px {FONT_SANS}; fill: #ffffff; }}
-      .sub-w {{ font: 400 12px {FONT_SANS}; fill: #d1d5db; }}
-      .mono-w {{ font: 500 12px {FONT_MONO}; fill: #ffffff; }}
-      .edge {{ font: 500 11.5px {FONT_MONO}; fill: #374151; }}
-      .surf {{ fill: #f6f7f9; }}
-      .surf2 {{ fill: #eceff3; }}
-      .card {{ fill: #ffffff; }}
-      .dark {{ fill: #101216; }}
-      .ln {{ fill: none; stroke: #101216; stroke-width: 1.6; marker-end: url(#arr); }}
-      .ln-m {{ fill: none; stroke: #8b92a1; stroke-width: 1.4; stroke-dasharray: 5 4; marker-end: url(#arr-m); }}
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap');
+      .grp {{ font: 500 15px {FONT_SANS}; fill: {p['ink']}; }}
+      .lbl {{ font: 500 14.5px {FONT_SANS}; fill: {p['ink']}; }}
+      .sub {{ font: 400 12.5px {FONT_SANS}; fill: {p['sub']}; }}
+      .edge {{ font: 400 13px {FONT_SANS}; fill: {p['ink']}; }}
+      .mono {{ font: 400 13px {FONT_MONO}; fill: {p['ink']}; }}
+      .frame {{ fill: none; stroke: {p['frame_stroke']}; stroke-width: 1.4; }}
+      .node {{ fill: {p['node_fill']}; stroke: {p['node_stroke']}; stroke-width: 1.3; }}
+      .node-soft {{ fill: {p['node_fill']}; stroke: none; }}
+      .ln {{ fill: none; stroke: {p['line']}; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev); }}
+      .ln-m {{ fill: none; stroke: {p['line_muted']}; stroke-width: 1.35; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev-m); }}
     </style>
-  </defs>
-"""
+  </defs>"""
 
 
-def esc(d: dict) -> dict:
-    return {k: html.escape(v, quote=False) for k, v in d.items()}
+def canvas_rect(w: int, h: int, p: dict) -> str:
+    if p["canvas_stroke"] == "none":
+        return f'  <rect width="{w}" height="{h}" rx="20" fill="{p["canvas"]}"/>'
+    return f'  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="20" fill="{p["canvas"]}" stroke="{p["canvas_stroke"]}" stroke-width="1.5"/>'
 
 
-def build_architecture_svg(lang: str) -> str:
-    t = esc({
-        "compute": "COMPUTE TIER",
-        "primary": "Primary",
-        "readpool": "Read Pool (<= 20)",
-        "pg_exec": "PostgreSQL 16 + Buffer Pool",
-        "nvme": "NVMe Ultra-Fast Cache",
-        "col": "Columnar Engine (SIMD)",
-        "r_pg": "Shared Volume Read",
-        "r_inv": "WAL Buffer Invalidation",
-        "r_col": "Isolated Columnar Engine",
-        "wal": "WAL Delta Only" if lang == "en" else "WAL 델타 전송",
-        "page": "8 KB Page Read (LSN)" if lang == "en" else "8 KB 페이지 조회 (LSN)",
-        "storage": "STORAGE TIER",
-        "lps": "Log Processing Service (LPS)",
-        "lps_sub": "Async WAL -> 8 KB Page Materialization" if lang == "en" else "WAL 비동기 적용, 8 KB 페이지 구체화",
-        "colossus": "Colossus Regional Storage",
-        "col_sub": "Multi-Zone Sync WAL, Auto-Scale <= 128 TiB" if lang == "en" else "다중 영역 동기 WAL, 최대 128 TiB 자동 확장",
-    })
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="382" viewBox="0 0 960 470" role="img" aria-label="AlloyDB Architecture">
-{STYLE}
-  <rect width="960" height="470" fill="#ffffff"/>
+def titled_frame(x: int, y: int, w: int, h: int, title: str, title_w: int, p: dict) -> str:
+    cx = x + w / 2
+    tx = cx - title_w / 2
+    return "\n".join([
+        f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" class="frame"/>',
+        f'  <rect x="{tx:.1f}" y="{y - 12}" width="{title_w}" height="24" rx="4" fill="{p["canvas"]}"/>',
+        f'  <text x="{cx:.1f}" y="{y + 5}" text-anchor="middle" class="grp">{html.escape(title)}</text>',
+    ])
 
-  <!-- Compute Tier -->
-  <rect x="32" y="24" width="896" height="202" rx="16" class="surf"/>
-  <text x="54" y="50" class="zone">{t['compute']}</text>
 
-  <rect x="54" y="64" width="408" height="144" rx="12" class="card"/>
-  <text x="74" y="90" class="lbl">{t['primary']}</text>
-  <rect x="74" y="102" width="368" height="26" rx="6" class="surf"/>
-  <text x="86" y="119" class="mono">{t['pg_exec']}</text>
-  <rect x="74" y="134" width="368" height="26" rx="6" class="surf"/>
-  <text x="86" y="151" class="mono">{t['nvme']}</text>
-  <rect x="74" y="166" width="368" height="26" rx="6" class="dark"/>
-  <text x="86" y="183" class="mono-w">{t['col']}</text>
+def build_architecture_svg(theme: str) -> str:
+    p = palette(theme)
+    w, h = 880, 490
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{round(h * 780 / w)}" viewBox="0 0 {w} {h}" role="img" aria-label="AlloyDB Compute and Storage Architecture">
+{defs_block(p)}
+{canvas_rect(w, h, p)}
 
-  <rect x="498" y="64" width="408" height="144" rx="12" class="card"/>
-  <text x="518" y="90" class="lbl">{t['readpool']}</text>
-  <rect x="518" y="102" width="368" height="26" rx="6" class="surf"/>
-  <text x="530" y="119" class="mono">{t['r_pg']}</text>
-  <rect x="518" y="134" width="368" height="26" rx="6" class="surf"/>
-  <text x="530" y="151" class="mono">{t['r_inv']}</text>
-  <rect x="518" y="166" width="368" height="26" rx="6" class="surf2"/>
-  <text x="530" y="183" class="mono">{t['r_col']}</text>
+  <!-- Primary Compute Node -->
+{titled_frame(64, 48, 344, 210, "Primary", 88, p)}
+  <rect x="94" y="80" width="284" height="42" rx="9" class="node"/>
+  <text x="236" y="106" text-anchor="middle" class="lbl">PostgreSQL 16</text>
 
-  <!-- Arrows -->
-  <line x1="258" y1="226" x2="258" y2="274" class="ln"/>
-  <rect x="172" y="238" width="172" height="22" rx="6" class="card"/>
-  <text x="258" y="253" text-anchor="middle" class="edge">{t['wal']}</text>
+  <rect x="94" y="136" width="284" height="42" rx="9" class="node"/>
+  <text x="236" y="162" text-anchor="middle" class="lbl">NVMe Cache</text>
 
-  <line x1="702" y1="274" x2="702" y2="226" class="ln-m"/>
-  <rect x="604" y="238" width="196" height="22" rx="6" class="card"/>
-  <text x="702" y="253" text-anchor="middle" class="edge">{t['page']}</text>
+  <rect x="94" y="192" width="284" height="42" rx="9" class="node"/>
+  <text x="236" y="218" text-anchor="middle" class="lbl">Columnar Engine</text>
+
+  <!-- Read Pool Compute Node -->
+{titled_frame(472, 48, 344, 210, "Read Pool", 104, p)}
+  <rect x="502" y="80" width="284" height="42" rx="9" class="node"/>
+  <text x="644" y="106" text-anchor="middle" class="lbl">Shared Storage Read</text>
+
+  <rect x="502" y="136" width="284" height="42" rx="9" class="node"/>
+  <text x="644" y="162" text-anchor="middle" class="lbl">Buffer Invalidation</text>
+
+  <rect x="502" y="192" width="284" height="42" rx="9" class="node"/>
+  <text x="644" y="218" text-anchor="middle" class="lbl">Columnar Engine</text>
+
+  <!-- Compute <-> Storage Flow -->
+  <path d="M 236 258 L 236 334" class="ln"/>
+  <rect x="176" y="282" width="120" height="24" rx="4" fill="{p['canvas']}"/>
+  <text x="236" y="299" text-anchor="middle" class="edge">WAL Delta</text>
+
+  <path d="M 644 334 L 644 261" class="ln-m"/>
+  <rect x="580" y="282" width="128" height="24" rx="4" fill="{p['canvas']}"/>
+  <text x="644" y="299" text-anchor="middle" class="edge">8 KB Page</text>
 
   <!-- Storage Tier -->
-  <rect x="32" y="278" width="896" height="168" rx="16" class="surf"/>
-  <text x="54" y="304" class="zone">{t['storage']}</text>
+{titled_frame(64, 338, 752, 112, "Storage", 90, p)}
+  <rect x="94" y="374" width="320" height="48" rx="9" class="node"/>
+  <text x="254" y="403" text-anchor="middle" class="lbl">Log Processing Service</text>
 
-  <rect x="54" y="318" width="852" height="52" rx="10" class="card"/>
-  <text x="74" y="341" class="lbl">{t['lps']}</text>
-  <text x="74" y="359" class="sub">{t['lps_sub']}</text>
+  <path d="M 414 398 L 462 398" class="ln"/>
 
-  <rect x="54" y="380" width="852" height="52" rx="10" class="dark"/>
-  <text x="74" y="403" class="lbl-w">{t['colossus']}</text>
-  <text x="74" y="421" class="sub-w">{t['col_sub']}</text>
+  <rect x="466" y="374" width="320" height="48" rx="9" class="node"/>
+  <text x="626" y="403" text-anchor="middle" class="lbl">Colossus Regional Storage</text>
 </svg>
 """
 
 
-def build_write_path_svg(lang: str) -> str:
-    t = esc({
-        "l_hdr": "Standard PostgreSQL (Cloud SQL)" if lang == "en" else "표준 PostgreSQL (Cloud SQL)",
-        "l1": "XLogInsert() + 8 KB FPI",
-        "l2": "BufferSync() Dirty Flush",
-        "l3": "PD-SSD IOPS Contention" if lang == "en" else "PD-SSD 디스크 경합",
-        "r_hdr": "AlloyDB for PostgreSQL",
-        "r1": "WAL Delta Stream Only" if lang == "en" else "WAL 델타만 전송",
-        "r2": "Multi-Zone WAL Commit" if lang == "en" else "다중 영역 WAL 커밋",
-        "r3": "Async Page Build (LPS)" if lang == "en" else "LPS 비동기 페이지 구체화",
-    })
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="236" viewBox="0 0 960 290" role="img" aria-label="Write Path Comparison">
-{STYLE}
-  <rect width="960" height="290" fill="#ffffff"/>
+def build_write_path_svg(theme: str) -> str:
+    p = palette(theme)
+    w, h = 880, 356
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{round(h * 780 / w)}" viewBox="0 0 {w} {h}" role="img" aria-label="Write Path Comparison">
+{defs_block(p)}
+{canvas_rect(w, h, p)}
 
-  <!-- Top Row: Standard PG -->
-  <rect x="32" y="24" width="896" height="110" rx="16" class="surf"/>
-  <text x="54" y="50" class="zone">{t['l_hdr']}</text>
+  <!-- Standard PostgreSQL / Cloud SQL -->
+{titled_frame(56, 48, 768, 116, "Cloud SQL (Standard PG)", 212, p)}
+  <rect x="86" y="84" width="204" height="50" rx="9" class="node"/>
+  <text x="188" y="114" text-anchor="middle" class="lbl">WAL + 8 KB Page</text>
 
-  <rect x="54" y="64" width="248" height="50" rx="10" class="card"/>
-  <text x="178" y="94" text-anchor="middle" class="mono">{t['l1']}</text>
+  <path d="M 290 109 L 334 109" class="ln-m"/>
 
-  <line x1="302" y1="89" x2="352" y2="89" class="ln-m"/>
+  <rect x="338" y="84" width="204" height="50" rx="9" class="node"/>
+  <text x="440" y="114" text-anchor="middle" class="lbl">Checkpoint Flush</text>
 
-  <rect x="356" y="64" width="248" height="50" rx="10" class="card"/>
-  <text x="480" y="94" text-anchor="middle" class="mono">{t['l2']}</text>
+  <path d="M 542 109 L 586 109" class="ln-m"/>
 
-  <line x1="604" y1="89" x2="654" y2="89" class="ln-m"/>
+  <rect x="590" y="84" width="204" height="50" rx="9" class="node"/>
+  <text x="692" y="114" text-anchor="middle" class="lbl">PD-SSD Disk I/O</text>
 
-  <rect x="658" y="64" width="248" height="50" rx="10" class="surf2"/>
-  <text x="782" y="94" text-anchor="middle" class="lbl">{t['l3']}</text>
+  <!-- AlloyDB -->
+{titled_frame(56, 198, 768, 116, "AlloyDB for PostgreSQL", 206, p)}
+  <rect x="86" y="234" width="204" height="50" rx="9" class="node"/>
+  <text x="188" y="264" text-anchor="middle" class="lbl">WAL Delta Only</text>
 
-  <!-- Bottom Row: AlloyDB -->
-  <rect x="32" y="154" width="896" height="110" rx="16" class="surf"/>
-  <text x="54" y="180" class="zone">{t['r_hdr']}</text>
+  <path d="M 290 259 L 334 259" class="ln"/>
 
-  <rect x="54" y="194" width="248" height="50" rx="10" class="card"/>
-  <text x="178" y="224" text-anchor="middle" class="mono">{t['r1']}</text>
+  <rect x="338" y="234" width="204" height="50" rx="9" class="node"/>
+  <text x="440" y="264" text-anchor="middle" class="lbl">Multi-Zone Commit</text>
 
-  <line x1="302" y1="219" x2="352" y2="219" class="ln"/>
+  <path d="M 542 259 L 586 259" class="ln"/>
 
-  <rect x="356" y="194" width="248" height="50" rx="10" class="card"/>
-  <text x="480" y="224" text-anchor="middle" class="mono">{t['r2']}</text>
-
-  <line x1="604" y1="219" x2="654" y2="219" class="ln"/>
-
-  <rect x="658" y="194" width="248" height="50" rx="10" class="dark"/>
-  <text x="782" y="224" text-anchor="middle" class="lbl-w">{t['r3']}</text>
+  <rect x="590" y="234" width="204" height="50" rx="9" class="node"/>
+  <text x="692" y="264" text-anchor="middle" class="lbl">Async Page Build</text>
 </svg>
 """
 
 
-def build_columnar_svg(lang: str) -> str:
-    t = esc({
-        "sql": "SQL Query",
-        "hook": "set_rel_pathlist_hook",
-        "row_h": "OLTP (Selective)" if lang == "en" else "OLTP (고선택도)",
-        "row_b": "B-Tree Index / Seq Scan",
-        "col_h": "OLAP: Custom Scan (columnar scan)",
-        "c1": "Min/Max Pruning",
-        "c2": "SIMD + Bloom Filter",
-        "c3": "Heap Delta Merge",
-        "out": "Parallel Gather / Hash Join / Aggregate",
-    })
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="268" viewBox="0 0 960 330" role="img" aria-label="Columnar Engine Execution Path">
-{STYLE}
-  <rect width="960" height="330" fill="#ffffff"/>
+def build_columnar_svg(theme: str) -> str:
+    p = palette(theme)
+    w, h = 880, 470
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{round(h * 780 / w)}" viewBox="0 0 {w} {h}" role="img" aria-label="Columnar Engine Query Path">
+{defs_block(p)}
+{canvas_rect(w, h, p)}
 
-  <!-- Entry -->
-  <rect x="32" y="24" width="180" height="54" rx="12" class="surf"/>
-  <text x="122" y="56" text-anchor="middle" class="lbl">{t['sql']}</text>
+  <!-- Top Query Entry -->
+  <rect x="350" y="32" width="180" height="44" rx="9" class="node"/>
+  <text x="440" y="59" text-anchor="middle" class="lbl">SQL Query</text>
 
-  <line x1="212" y1="51" x2="262" y2="51" class="ln"/>
+  <path d="M 440 76 L 440 110" class="ln"/>
 
-  <rect x="266" y="24" width="662" height="54" rx="12" class="surf2"/>
-  <text x="597" y="56" text-anchor="middle" class="mono" style="font-size:13.5px;font-weight:600">{t['hook']}</text>
+  <rect x="320" y="114" width="240" height="44" rx="9" class="node"/>
+  <text x="440" y="141" text-anchor="middle" class="lbl">Cost-Based Planner</text>
 
-  <!-- Branches -->
-  <path d="M 410 78 V 98 H 186 V 116" class="ln-m"/>
-  <path d="M 650 78 V 116" class="ln"/>
+  <!-- Smooth Curved Branches landing cleanly above titled frames -->
+  <path d="M 440 158 C 440 190, 198 176, 198 220" class="ln-m"/>
+  <path d="M 440 158 C 440 190, 608 176, 608 220" class="ln"/>
 
   <!-- Row Path -->
-  <rect x="32" y="120" width="308" height="114" rx="14" class="surf"/>
-  <text x="54" y="148" class="zone">{t['row_h']}</text>
-  <rect x="54" y="164" width="264" height="48" rx="9" class="card"/>
-  <text x="186" y="193" text-anchor="middle" class="mono">{t['row_b']}</text>
+{titled_frame(56, 240, 284, 114, "Row Path (OLTP)", 152, p)}
+  <rect x="86" y="278" width="224" height="48" rx="9" class="node"/>
+  <text x="198" y="307" text-anchor="middle" class="lbl">B-Tree / Seq Scan</text>
 
   <!-- Columnar Path -->
-  <rect x="364" y="120" width="564" height="114" rx="14" class="surf"/>
-  <text x="386" y="148" class="zone">{t['col_h']}</text>
+{titled_frame(368, 240, 456, 114, "Columnar Path (OLAP)", 184, p)}
+  <rect x="394" y="278" width="120" height="48" rx="9" class="node"/>
+  <text x="454" y="307" text-anchor="middle" class="lbl">SIMD Filter</text>
 
-  <rect x="386" y="164" width="166" height="48" rx="9" class="card"/>
-  <text x="469" y="192" text-anchor="middle" class="mono" style="font-size:11px">{t['c1']}</text>
+  <path d="M 514 302 L 538 302" class="ln"/>
 
-  <line x1="552" y1="188" x2="568" y2="188" class="ln"/>
+  <rect x="542" y="278" width="120" height="48" rx="9" class="node"/>
+  <text x="602" y="307" text-anchor="middle" class="lbl">Bloom Filter</text>
 
-  <rect x="572" y="164" width="174" height="48" rx="9" class="dark"/>
-  <text x="659" y="192" text-anchor="middle" class="mono-w" style="font-size:11px">{t['c2']}</text>
+  <path d="M 662 302 L 686 302" class="ln"/>
 
-  <line x1="746" y1="188" x2="762" y2="188" class="ln"/>
+  <rect x="690" y="278" width="110" height="48" rx="9" class="node"/>
+  <text x="745" y="307" text-anchor="middle" class="lbl">Delta Merge</text>
 
-  <rect x="766" y="164" width="142" height="48" rx="9" class="card"/>
-  <text x="837" y="192" text-anchor="middle" class="mono" style="font-size:10.5px">{t['c3']}</text>
+  <!-- Merge to Output -->
+  <path d="M 198 354 C 198 382, 440 368, 440 396" class="ln-m"/>
+  <path d="M 608 354 C 608 382, 440 368, 440 396" class="ln"/>
 
-  <!-- Merge -->
-  <line x1="186" y1="234" x2="186" y2="262" class="ln-m"/>
-  <line x1="650" y1="234" x2="650" y2="262" class="ln"/>
-
-  <rect x="32" y="266" width="896" height="42" rx="10" class="dark"/>
-  <text x="480" y="292" text-anchor="middle" class="mono-w">{t['out']}</text>
+  <rect x="310" y="400" width="260" height="44" rx="9" class="node"/>
+  <text x="440" y="427" text-anchor="middle" class="lbl">Join &amp; Aggregation</text>
 </svg>
 """
 
@@ -229,14 +226,24 @@ def build_columnar_svg(lang: str) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", required=True)
+    parser.add_argument("--themes", nargs="+", default=["light", "dark"], choices=["light", "dark"])
     args = parser.parse_args()
+
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    for lang in ("ko", "en"):
-        (out / f"alloydb-architecture-{lang}.svg").write_text(build_architecture_svg(lang), encoding="utf-8")
-        (out / f"write-path-comparison-{lang}.svg").write_text(build_write_path_svg(lang), encoding="utf-8")
-        (out / f"columnar-engine-flow-{lang}.svg").write_text(build_columnar_svg(lang), encoding="utf-8")
-    print(f"Generated 6 minimal architecture SVGs in {out}")
+
+    builders = {
+        "alloydb-architecture": build_architecture_svg,
+        "write-path-comparison": build_write_path_svg,
+        "columnar-engine-flow": build_columnar_svg,
+    }
+
+    count = 0
+    for name, fn in builders.items():
+        for theme in args.themes:
+            (out / f"{name}_{theme}.svg").write_text(fn(theme), encoding="utf-8")
+            count += 1
+    print(f"Generated {count} minimal architecture SVGs in {out}")
 
 
 if __name__ == "__main__":

@@ -1,48 +1,70 @@
-<h1 align="center">AlloyDB for PostgreSQL Benchmark Suite</h1>
 <p align="center">
-  <img width="110" src="./assets/alloydb-logo.svg" alt="AlloyDB for PostgreSQL" />
+  <img src="./docs/assets/logo_dark.svg#gh-dark-mode-only" width="440" alt="alloy-bench logo" />
+  <img src="./docs/assets/logo_light.svg#gh-light-mode-only" width="440" alt="alloy-bench logo" />
 </p>
 
 <p align="center">
-  <b>Reproducible GCP Benchmark: AlloyDB for PostgreSQL 16 vs Cloud SQL for PostgreSQL 16</b><br/>
-  OLTP Concurrency Scaling + 150s Sustained Write Stress + 10M-Row OLAP Query Plans + Concurrent HTAP
+  Reproducible GCP benchmark suite comparing AlloyDB for PostgreSQL 16 against Cloud SQL for PostgreSQL 16 across OLTP, sustained writes, OLAP query plans, and concurrent HTAP workloads.
 </p>
 
----
+`alloy-bench` packages the provisioning scripts, SQL schemas, workload runners, raw `pgbench` logs, and `EXPLAIN (ANALYZE, BUFFERS, COLUMNAR_ENGINE)` plans needed to evaluate AlloyDB for PostgreSQL against standard PostgreSQL on matched 4 vCPU GCP hardware. You can inspect every recorded run directly under `results/` without spending cloud credits, or launch an identical testbed in your own GCP project and tear it down when finished.
 
-This repository contains the provisioning scripts, workloads, raw `pgbench` logs, and `EXPLAIN (ANALYZE, BUFFERS, COLUMNAR_ENGINE)` plans used to evaluate **AlloyDB for PostgreSQL 16** (row mode and built-in columnar engine) against **Cloud SQL for PostgreSQL 16** (Enterprise, PD-SSD) on matched 4 vCPU hardware in GCP `us-central1`.
+## Quick Start
 
----
+If you want to review the measured numbers and execution plans right away, clone the repository and inspect the saved artifacts under `results/`:
+
+```bash
+git clone https://github.com/KennethanCeyer/alloy-bench.git
+cd alloy-bench
+cat results/plans/alloydb_columnar/Q3_star_join_3way.txt
+```
+
+To reproduce the full benchmark on Google Cloud, export your project settings and run the provisioning script. The script enables the required APIs, configures Private Service Access on the `default` VPC, and creates the AlloyDB instance, the Cloud SQL instance, and an `n2-standard-8` runner VM in `us-central1`:
+
+```bash
+export GCP_PROJECT="your-gcp-project"
+export GCP_REGION="us-central1"
+export GCP_ZONE="us-central1-a"
+export BENCH_PASSWORD="strong-random-password"
+
+# 1. Provision AlloyDB, Cloud SQL, and the Compute Engine runner VM
+./scripts/01_provision.sh
+
+# 2. SSH into alloy-bench-runner and run OLTP, OLAP, and HTAP workloads
+#    bench/run_oltp.sh, bench/run_olap.py, bench/run_htap.py
+
+# 3. Delete all cloud resources as soon as collection finishes
+./scripts/02_teardown.sh
+```
+
+Always run `./scripts/02_teardown.sh` after collecting results so AlloyDB, Cloud SQL, and Compute Engine billing stops immediately.
 
 ## Testbed Architecture
 
-All targets run inside the same `us-central1` VPC (`default`) over Private Service Access. A dedicated `n2-standard-8` (8 vCPU / 32 GB RAM) Compute Engine VM runs every timed workload sequentially against 1 database at a time to avoid client-side contention.
+Both database targets run in `us-central1` on the same VPC over Private Service Access, and a dedicated `n2-standard-8` (8 vCPU, 32 GB RAM) runner executes every timed workload against one database at a time to eliminate client-side contention.
 
-```mermaid
-flowchart LR
-    Client["Compute Engine Runner\nn2-standard-8 (8 vCPU / 32 GB)\npgbench 16.15 + psycopg2"]
+<p align="center">
+  <img src="./docs/assets/alloydb-architecture_dark.svg#gh-dark-mode-only" width="760" alt="AlloyDB compute and storage architecture" />
+  <img src="./docs/assets/alloydb-architecture_light.svg#gh-light-mode-only" width="760" alt="AlloyDB compute and storage architecture" />
+</p>
 
-    subgraph VPC["GCP us-central1 · default VPC (Private Service Access)"]
-        Alloy["AlloyDB for PostgreSQL 16.14\n4 vCPU / 32 GB RAM\nshared_buffers 17.1 GB + Columnar 8 GB\nColossus + Log Processing Service"]
-        CSQL["Cloud SQL for PostgreSQL 16.15\ndb-custom-4-26624 (4 vCPU / 26 GB)\nshared_buffers 8.5 GB\n250 GB PD-SSD"]
-    end
+| Component | Configuration | Memory and Storage |
+| :--- | :--- | :--- |
+| Runner VM | `n2-standard-8` (Ubuntu 24.04) | 8 vCPU, 32 GB RAM, `pgbench` 16 and `psycopg2` |
+| AlloyDB for PostgreSQL 16.14 | 4 vCPU, Zonal primary | 32 GB RAM (`shared_buffers` 17.1 GB, Columnar 8 GB), Colossus + LPS |
+| Cloud SQL for PostgreSQL 16.15 | `db-custom-4-26624`, Enterprise, Zonal | 26 GB RAM (`shared_buffers` 8.5 GB), 250 GB PD-SSD |
 
-    Client -- "SSL Private IP" --> Alloy
-    Client -- "SSL Private IP" --> CSQL
-```
-
-> Memory parity note: Cloud SQL Enterprise caps RAM at 6.5 GiB/vCPU (26 GB on 4 vCPU). Reserving 8 GB of AlloyDB's 32 GB for `google_columnar_engine` leaves 24 GB for row buffers and OS cache, keeping both the `pgbench` scale 200 dataset (about 3 GB) and the OLAP schema (about 2.5 GB) fully RAM-resident on both engines.
-
----
+Cloud SQL Enterprise caps memory at 6.5 GiB per vCPU (26 GB on 4 vCPU). Reserving 8 GB of AlloyDB's 32 GB for `google_columnar_engine` leaves 24 GB for row buffers and OS cache, keeping both the `pgbench` scale 200 dataset (about 3 GB) and the 12.25M-row OLAP schema (about 2.5 GB) resident in RAM on both systems. With the testbed aligned, the sections below walk through the four benchmark suites in order: OLTP concurrency scaling, sustained write stress, OLAP analytical plans, and concurrent HTAP contention.
 
 ## Measured Results
 
-### OLTP Scaling (`pgbench` scale 200, 30s steady-state runs)
+### OLTP Concurrency Scaling
+
+Each run uses `pgbench` scale 200 with prepared statements (`-M prepared`) for 30 seconds after a 20-second warmup across 16, 32, 64, and 128 concurrent clients.
 
 <p align="center">
-  <img src="./assets/oltp-scaling-en.svg" width="780" alt="OLTP Concurrency Scaling" />
-  <br/>
-  <i><b>OLTP Concurrency Scaling:</b> Cloud SQL leads at 16 clients due to local-zone PD-SSD commit RTT, while AlloyDB scales past 32 clients to reach 1.54x Read-Write (5,144 TPS) and 2.01x Read-Only (54,723 TPS) at 128 clients.</i>
+  <img src="./docs/assets/oltp-scaling_dark.svg#gh-dark-mode-only" width="760" alt="OLTP concurrency scaling chart" />
+  <img src="./docs/assets/oltp-scaling_light.svg#gh-light-mode-only" width="760" alt="OLTP concurrency scaling chart" />
 </p>
 
 | Workload | Clients | Cloud SQL TPS (Avg Latency) | AlloyDB TPS (Avg Latency) | Ratio (AlloyDB / Cloud SQL) |
@@ -56,86 +78,95 @@ flowchart LR
 | Read-Only | 64 | 33,571.2 (1.90 ms) | 49,780.8 (1.28 ms) | 1.48x |
 | Read-Only | 128 | 27,181.0 (4.70 ms) | 54,723.4 (2.33 ms) | 2.01x |
 
----
+At 16 clients, Cloud SQL leads because local-zone network and commit round-trip time dominates per-transaction latency. Above 32 clients, Cloud SQL throughput plateaus and then declines under lock and buffer contention, whereas AlloyDB scales to 1.54x Read-Write throughput (5,144 TPS) and 2.01x Read-Only throughput (54,723 TPS) at 128 clients. To isolate write durability and checkpoint pressure from mixed transactions, the next test runs a write-heavy workload for 150 seconds.
 
-### Sustained Write Stress (150s, 64 clients, 1s sampling)
+### Sustained Write Stability
 
-<p align="center">
-  <img src="./assets/write-stability-en.svg" width="780" alt="150s Sustained Write Stability" />
-  <br/>
-  <i><b>Sustained Write Stability:</b> Offloading 8 KB full-page writes and checkpoint dirty-buffer flushes to the Log Processing Service lets AlloyDB sustain 11,330 TPS (5.65 ms avg latency, 1.63x vs Cloud SQL's 6,943 TPS).</i>
-</p>
-
-Bulk loading 12.25M rows (10M `order_lineitems`, 2M `orders`, 200K `customers`, 50K `products`), building 5 indexes, and running `VACUUM ANALYZE` took **69.7 seconds** on AlloyDB versus **116.9 seconds** on Cloud SQL (1.68x faster).
-
----
-
-### OLAP Queries & Execution Plans (10M-Row Fact Table)
+Standard PostgreSQL writes full 8 KB pages after checkpoints and flushes dirty buffers directly to attached block storage. AlloyDB streams WAL deltas to the distributed Log Processing Service, which builds 8 KB data pages asynchronously on regional Colossus storage.
 
 <p align="center">
-  <img src="./assets/olap-latency-en.svg" width="780" alt="OLAP Query Latency Comparison" />
-  <br/>
-  <i><b>Analytical Query Latency (median of 5 runs):</b> Columnar SIMD filtering (Q2, 4.43x, 0 buffer hits) and Bloom filter pushdown (Q3, 2.97x; 3.31x with Vectorized Hash Join) accelerate selective analytics, while Q1 exposes tuple-materialization overhead on low-selectivity NUMERIC scans.</i>
+  <img src="./docs/assets/write-path-comparison_dark.svg#gh-dark-mode-only" width="760" alt="Write path comparison between Cloud SQL and AlloyDB" />
+  <img src="./docs/assets/write-path-comparison_light.svg#gh-light-mode-only" width="760" alt="Write path comparison between Cloud SQL and AlloyDB" />
 </p>
 
-| Query | Cloud SQL PG 16 | AlloyDB (Row) | AlloyDB (Columnar) | Shared Buffer Hits (Cloud SQL -> Columnar) |
+Under 64 concurrent writers for 150 seconds with 1-second sampling (`bench/run_oltp.sh`), AlloyDB sustains 11,330 TPS (5.65 ms average latency, 1,694,706 transactions) compared to 6,943 TPS (9.21 ms average latency, 1,039,014 transactions) on Cloud SQL, a 1.63x throughput gain.
+
+<p align="center">
+  <img src="./docs/assets/write-stability_dark.svg#gh-dark-mode-only" width="760" alt="150-second sustained write throughput chart" />
+  <img src="./docs/assets/write-stability_light.svg#gh-light-mode-only" width="760" alt="150-second sustained write throughput chart" />
+</p>
+
+The same write-path advantage appears during bulk initialization: initializing the `pgbench` scale 200 dataset (20M accounts, primary keys, and vacuum) finished in 25.30 seconds on AlloyDB versus 41.59 seconds on Cloud SQL (1.64x faster). Having measured transactional and write-heavy workloads, the next suite tests analytical queries over a wide star schema.
+
+### OLAP Queries and Columnar Engine Plans
+
+The OLAP suite (`sql/schema_olap.sql` and `bench/run_olap.py`) loads 12.25M rows across `customers` (200K), `products` (50K), `orders` (2M), and a 16-column `order_lineitems` fact table (10M rows, 2,231 MB heap). AlloyDB's columnar engine compresses the populated columns of `order_lineitems` into 164.2 MB in memory and hooks into PostgreSQL's cost-based planner to choose between row and columnar scans per query.
+
+<p align="center">
+  <img src="./docs/assets/columnar-engine-flow_dark.svg#gh-dark-mode-only" width="760" alt="AlloyDB columnar engine query execution flow" />
+  <img src="./docs/assets/columnar-engine-flow_light.svg#gh-light-mode-only" width="760" alt="AlloyDB columnar engine query execution flow" />
+</p>
+
+Every query runs 1 warmup pass followed by 5 measured executions using `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`.
+
+<p align="center">
+  <img src="./docs/assets/olap-latency_dark.svg#gh-dark-mode-only" width="760" alt="OLAP query latency comparison chart" />
+  <img src="./docs/assets/olap-latency_light.svg#gh-light-mode-only" width="760" alt="OLAP query latency comparison chart" />
+</p>
+
+| Query | Cloud SQL PG 16 | AlloyDB (Row) | AlloyDB (Columnar) | Shared Buffer Hits (Cloud SQL to Columnar) |
 | :--- | :---: | :---: | :---: | :---: |
-| Q1: Full-scan `NUMERIC` multi-agg | 8,031.9 ms | 5,433.2 ms | 6,176.4 ms | 285,609 -> 30 |
-| Q2: 6-month selective filter | 1,364.6 ms | 806.7 ms | 307.7 ms (4.43x) | 285,611 -> 0 |
-| Q3: 3-way star join (10M x 2M x 200K) | 2,954.2 ms | 1,684.8 ms | 995.1 ms (2.97x) | 326,024 -> 4,103 |
-| Q4: Wide-table 3-column projection | 1,634.6 ms | 1,051.3 ms | 1,022.3 ms (1.60x) | 285,593 -> 14 |
-| Q5: B-tree point lookup (control) | 0.067 ms | 0.030 ms | 0.031 ms | 12 -> 12 |
+| Q1: Full-scan `NUMERIC` multi-agg | 8,031.9 ms | 5,433.2 ms | 6,176.4 ms | 285,609 to 30 |
+| Q2: 6-month selective filter | 1,364.6 ms | 806.7 ms | 307.7 ms (4.43x) | 285,611 to 0 |
+| Q3: 3-way star join (10M x 2M x 200K) | 2,954.2 ms | 1,684.8 ms | 995.1 ms (2.97x) | 326,024 to 4,103 |
+| Q4: Wide-table 3-column scan | 1,634.6 ms | 1,051.3 ms | 1,022.3 ms (1.60x) | 285,593 to 14 |
+| Q5: B-tree point lookup (control) | 0.067 ms | 0.030 ms | 0.031 ms | 12 to 12 |
 
----
+Selective analytical queries benefit the most: Q2 achieves 4.43x lower latency with zero shared buffer hits via native SIMD columnar filtering, and Q3 runs 2.97x faster as AlloyDB builds a 1,024 KB Bloom filter on `orders` and prunes 2,216,345 dictionary rows during the `order_lineitems` scan. Q1 shows an important boundary condition: when 91% of rows pass the date filter and multiple arbitrary-precision `NUMERIC` expressions dominate CPU time, AlloyDB Row (5,433.2 ms) edges out Columnar (6,176.4 ms), even though both remain faster than Cloud SQL (8,031.9 ms). On Q5, the planner recognizes the selective index path (`0.000%` estimated selectivity) and stays on B-tree index scans in 0.031 ms.
 
-### Concurrent HTAP Contention (32 OLTP Writers + Continuous OLAP Loop, 45s)
+### Concurrent HTAP Contention
+
+To measure how analytical scans affect live transactions on a single 4 vCPU primary, `bench/run_htap.py` establishes a 30-second OLTP baseline (32 `pgbench` clients) and then runs the same 32 OLTP writers alongside a continuous analytical aggregation loop for 45 seconds.
 
 <p align="center">
-  <img src="./assets/htap-impact-en.svg" width="780" alt="HTAP Interference Comparison" />
-  <br/>
-  <i><b>HTAP Interference:</b> On a single 4 vCPU primary, both engines see a 21-23% OLTP drop from CPU sharing, while AlloyDB Columnar cuts concurrent analytical latency by 2.19x (5,436 ms vs 11,923 ms) and avoids evicting hot OLTP heap pages.</i>
+  <img src="./docs/assets/htap-impact_dark.svg#gh-dark-mode-only" width="760" alt="Concurrent HTAP interference chart" />
+  <img src="./docs/assets/htap-impact_light.svg#gh-light-mode-only" width="760" alt="Concurrent HTAP interference chart" />
 </p>
 
----
+On a single 4 vCPU primary, CPU sharing causes a comparable OLTP dip on both engines (21.2% on AlloyDB from 3,906 to 3,077 TPS; 23.2% on Cloud SQL from 4,108 to 3,155 TPS). The separation shows up on the analytical side: AlloyDB Columnar completes 9 queries at a 5,436 ms median versus 4 queries at an 11,923 ms median on Cloud SQL (2.19x faster) while avoiding shared buffer eviction of hot OLTP heap pages. For strict OLTP latency isolation in production, analytical traffic should be routed to an AlloyDB Read Pool node with its own columnar cache.
 
-## Repository Structure
+## Repository Layout
+
+All scripts, schemas, raw measurements, and asset generators are organized by stage so you can inspect or re-run any part independently:
 
 ```text
 alloy-bench/
 ├── README.md
 ├── scripts/
-│   ├── 01_provision.sh        # Provision PSA, AlloyDB, Cloud SQL, and GCE runner VM
+│   ├── 01_provision.sh        # Provision VPC peering, AlloyDB, Cloud SQL, and GCE runner VM
 │   ├── 02_teardown.sh         # Delete all GCP benchmark resources immediately
-│   ├── generate_diagrams.py   # Architecture and write/columnar path SVG generators
-│   └── plot_benchmarks.py     # Generate monotone SVG charts from JSON benchmark outputs
+│   ├── generate_logo.py       # Generate Light and Dark half-block SVG logos
+│   ├── generate_diagrams.py   # Generate Light and Dark architecture SVGs
+│   └── plot_benchmarks.py     # Generate Light and Dark benchmark chart SVGs from JSON
 ├── sql/
-│   ├── schema_olap.sql        # 12.25M-row HTAP/OLAP star schema (10M wide lineitems)
+│   ├── schema_olap.sql        # 12.25M-row HTAP/OLAP star schema
 │   └── populate_columnar.sql  # Populate AlloyDB columnar units and inspect g_columnar_relations
 ├── bench/
-│   ├── run_oltp.sh            # pgbench scale 200 (RW, RO, 150s sustained write stress)
-│   ├── run_olap.py            # Q1-Q5 latency + EXPLAIN (ANALYZE, BUFFERS, COLUMNAR_ENGINE)
-│   ├── run_htap.py            # Concurrent OLTP (32 clients) + OLAP aggregation loop
-│   └── parse_oltp.py          # Parse pgbench summaries and 1-second TPS time series
-├── results/                   # Raw JSON outputs, pgbench logs, and EXPLAIN plans
-└── assets/                    # Official AlloyDB logo and generated SVG charts
+│   ├── run_oltp.sh            # pgbench scale 200 (RW, RO, and 150s sustained write stress)
+│   ├── run_olap.py            # Q1-Q5 latency and EXPLAIN (ANALYZE, BUFFERS, COLUMNAR_ENGINE)
+│   ├── run_htap.py            # Concurrent 32-client OLTP + continuous OLAP loop
+│   └── parse_oltp.py          # Parse pgbench logs and 1-second TPS series into JSON
+├── results/                   # Saved JSON summaries, raw pgbench logs, and EXPLAIN plans
+└── docs/
+    └── assets/                # Light and Dark SVG logos, diagrams, and benchmark charts
 ```
 
----
+## Regenerating Visual Assets
 
-## Quick Start
+Every SVG embedded in this README is generated programmatically from the scripts under `scripts/` and the measured JSON files under `results/`. After collecting new results, regenerate all Light and Dark SVGs with:
 
 ```bash
-export GCP_PROJECT="your-gcp-project"
-export GCP_REGION="us-central1"
-export GCP_ZONE="us-central1-a"
-export BENCH_PASSWORD="strong-random-password"
-
-# 1. Provision AlloyDB, Cloud SQL, and Compute Engine runner VM
-./scripts/01_provision.sh
-
-# 2. Run OLAP, OLTP, and HTAP benchmarks from alloy-bench-runner
-#    (see bench/run_olap.py, bench/run_oltp.sh, bench/run_htap.py)
-
-# 3. Always delete all resources after collecting results
-./scripts/02_teardown.sh
+python3 scripts/generate_logo.py --out-dir docs/assets
+python3 scripts/generate_diagrams.py --out-dir docs/assets
+python3 scripts/plot_benchmarks.py --results-dir results --out-dir docs/assets
 ```

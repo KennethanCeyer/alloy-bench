@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="343" viewBox="0 0 920 404" role="img" aria-label="OLAP Query Latency Comparison">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap');
+      .ptitle { font: 600 14px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .ax { font: 500 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a1a1aa; }
+      .tk { font: 400 11px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #71717a; }
+      .v { font: 600 10.2px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .vm { font: 500 10.2px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a1a1aa; }
+      .lg { font: 500 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .nt { font: 400 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #a1a1aa; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="918.5" height="402.5" rx="20" fill="#0d0d0d" stroke="#262626" stroke-width="1.5"/>
+
+  <rect x="34" y="22" width="11" height="11" rx="3" fill="#3f3f46"/>
+  <text x="52" y="32" class="lg">Cloud SQL PG 16</text>
+  <rect x="196" y="22" width="11" height="11" rx="3" fill="#a1a1aa"/>
+  <text x="214" y="32" class="lg">AlloyDB (Row)</text>
+  <rect x="340" y="22" width="11" height="11" rx="3" fill="#ffffff"/>
+  <text x="358" y="32" class="lg">AlloyDB (Columnar)</text>
+  <rect x="34" y="48" width="852" height="330" rx="14" fill="#161616" stroke="#27272a" stroke-width="1"/>
+  <text x="56" y="94" class="ptitle" style="font-size:13px">Q1 Full Scan</text>
+  <rect x="212" y="70" width="443.5" height="12" rx="3.5" fill="#3f3f46"/>
+  <text x="664.5" y="80.0" class="vm">8,032 ms</text>
+  <rect x="212" y="86" width="300.0" height="12" rx="3.5" fill="#a1a1aa"/>
+  <text x="521.0" y="96.0" class="vm">5,433 ms</text>
+  <rect x="212" y="102" width="341.0" height="12" rx="3.5" fill="#ffffff"/>
+  <text x="562.0" y="112.0" class="v">6,176 ms (1.30x)</text>
+  <line x1="56" y1="121" x2="864" y2="121" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="156" class="ptitle" style="font-size:13px">Q2 6-Month Filter</text>
+  <rect x="212" y="132" width="75.3" height="12" rx="3.5" fill="#3f3f46"/>
+  <text x="296.3" y="142.0" class="vm">1,365 ms</text>
+  <rect x="212" y="148" width="44.5" height="12" rx="3.5" fill="#a1a1aa"/>
+  <text x="265.5" y="158.0" class="vm">807 ms</text>
+  <rect x="212" y="164" width="17.0" height="12" rx="3.5" fill="#ffffff"/>
+  <text x="238.0" y="174.0" class="v">308 ms (4.43x)</text>
+  <line x1="56" y1="183" x2="864" y2="183" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="218" class="ptitle" style="font-size:13px">Q3 3-Way Join</text>
+  <rect x="212" y="194" width="163.1" height="12" rx="3.5" fill="#3f3f46"/>
+  <text x="384.1" y="204.0" class="vm">2,954 ms</text>
+  <rect x="212" y="210" width="93.0" height="12" rx="3.5" fill="#a1a1aa"/>
+  <text x="314.0" y="220.0" class="vm">1,685 ms</text>
+  <rect x="212" y="226" width="54.9" height="12" rx="3.5" fill="#ffffff"/>
+  <text x="275.9" y="236.0" class="v">995 ms (2.97x)</text>
+  <line x1="56" y1="245" x2="864" y2="245" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="280" class="ptitle" style="font-size:13px">Q4 3-Col Scan</text>
+  <rect x="212" y="256" width="90.3" height="12" rx="3.5" fill="#3f3f46"/>
+  <text x="311.3" y="266.0" class="vm">1,635 ms</text>
+  <rect x="212" y="272" width="58.0" height="12" rx="3.5" fill="#a1a1aa"/>
+  <text x="279.0" y="282.0" class="vm">1,051 ms</text>
+  <rect x="212" y="288" width="56.4" height="12" rx="3.5" fill="#ffffff"/>
+  <text x="277.4" y="298.0" class="v">1,022 ms (1.60x)</text>
+  <line x1="56" y1="307" x2="864" y2="307" stroke="#262626" stroke-width="1"/>
+  <text x="56" y="342" class="ptitle" style="font-size:13px">Q5 Point Lookup</text>
+  <rect x="212" y="318" width="4.0" height="12" rx="3.5" fill="#3f3f46"/>
+  <text x="225.0" y="328.0" class="vm">0.067 ms</text>
+  <rect x="212" y="334" width="4.0" height="12" rx="3.5" fill="#a1a1aa"/>
+  <text x="225.0" y="344.0" class="vm">0.030 ms</text>
+  <rect x="212" y="350" width="4.0" height="12" rx="3.5" fill="#ffffff"/>
+  <text x="225.0" y="360.0" class="v">0.031 ms</text>
+</svg>
