@@ -434,6 +434,152 @@ def build_testbed_topology_svg(theme: str) -> str:
 """
 
 
+def build_checkpoint_feedback_svg(theme: str) -> str:
+    p = palette(theme)
+    w, h = 940, 444
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{round(h * 780 / w)}" viewBox="0 0 {w} {h}" role="img" aria-label="Checkpoint FPI Feedback Loop vs AlloyDB Flat WAL Stream">
+{defs_block(p)}
+{canvas_rect(w, h, p)}
+
+  <!-- Left: Standard PG / Cloud SQL Positive Feedback Loop -->
+{titled_frame(36, 44, 444, 366, "Block Storage: FPI Checkpoint Feedback Loop", 342, p)}
+
+  <rect x="76" y="78" width="364" height="48" rx="10" class="node"/>
+  <text x="258" y="99" text-anchor="middle" class="lbl-sm">1. Cumulative WAL Hits max_wal_size</text>
+  <text x="258" y="116" text-anchor="middle" class="mono-sm">Cloud SQL: 1,504 MB | Vanilla PG: 4,096 MB</text>
+
+  <path d="M 258 126 L 258 152" class="ln"/>
+
+  <rect x="76" y="156" width="364" height="48" rx="10" class="node"/>
+  <text x="258" y="177" text-anchor="middle" class="lbl-sm">2. Forced Checkpoint Flushes Dirty Pages</text>
+  <text x="258" y="194" text-anchor="middle" class="mono-sm">CheckPointBuffers -> PD-SSD (773k - 1.13M pages)</text>
+
+  <path d="M 258 204 L 258 230" class="ln"/>
+
+  <rect x="76" y="234" width="364" height="48" rx="10" class="node"/>
+  <text x="258" y="255" text-anchor="middle" class="lbl-sm">3. FPI Protection Window Resets Globally</text>
+  <text x="258" y="272" text-anchor="middle" class="mono-sm">full_page_writes = on (Guards Torn 8 KB Pages)</text>
+
+  <path d="M 258 282 L 258 308" class="ln"/>
+
+  <rect x="76" y="312" width="364" height="52" rx="10" class="node"/>
+  <text x="258" y="334" text-anchor="middle" class="lbl-sm">4. Every First Page Touch Emits 8 KB FPI</text>
+  <text x="258" y="352" text-anchor="middle" class="mono-sm">4,503 - 7,946 B/tx -> Next Checkpoint in 16-31s</text>
+
+  <!-- Feedback return arrow on left margin -->
+  <path d="M 76 338 C 46 338, 46 102, 72 102" class="ln"/>
+  <text x="258" y="392" text-anchor="middle" class="sub">Measured: 9 req ckpt (Cloud SQL) / 5 req ckpt (Vanilla PG)</text>
+
+  <!-- Right: AlloyDB Flat WAL Stream -->
+{titled_frame(504, 44, 400, 366, "AlloyDB: Decoupled WAL Delta Stream", 290, p)}
+
+  <rect x="536" y="78" width="336" height="48" rx="10" class="node"/>
+  <text x="704" y="99" text-anchor="middle" class="lbl-sm">1. Transaction Modifies Heap Buffer</text>
+  <text x="704" y="116" text-anchor="middle" class="mono-sm">full_page_writes = off (No Block Disk Writes)</text>
+
+  <path d="M 704 126 L 704 152" class="ln"/>
+
+  <rect x="536" y="156" width="336" height="48" rx="10" class="node"/>
+  <text x="704" y="177" text-anchor="middle" class="lbl-sm">2. Compact WAL Delta Only (249 B/tx)</text>
+  <text x="704" y="194" text-anchor="middle" class="mono-sm">18.1x Less vs Vanilla PG | 31.9x Less vs CSQL</text>
+
+  <path d="M 704 204 L 704 230" class="ln"/>
+
+  <rect x="536" y="234" width="336" height="48" rx="10" class="node"/>
+  <text x="704" y="255" text-anchor="middle" class="lbl-sm">3. Multi-Zone Sync Commit on Colossus</text>
+  <text x="704" y="272" text-anchor="middle" class="mono-sm">synchronous_commit = on -> Client ACK</text>
+
+  <path d="M 704 282 L 704 308" class="ln-m"/>
+
+  <rect x="536" y="312" width="336" height="52" rx="10" class="node"/>
+  <text x="704" y="334" text-anchor="middle" class="lbl-sm">4. Async LPS Builds 8 KB Pages Off-Path</text>
+  <text x="704" y="352" text-anchor="middle" class="mono-sm">0 Forced Checkpoints | 19 FPIs | 26 Flushed</text>
+
+  <text x="704" y="392" text-anchor="middle" class="sub">No FPI Burst -> No Checkpoint Feedback Loop</text>
+</svg>
+"""
+
+
+def build_heap_vs_columnar_svg(theme: str) -> str:
+    p = palette(theme)
+    w, h = 940, 444
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{round(h * 780 / w)}" viewBox="0 0 {w} {h}" role="img" aria-label="PostgreSQL 8 KB Heap Page vs AlloyDB 1 MB Columnar Unit">
+{defs_block(p)}
+{canvas_rect(w, h, p)}
+
+  <!-- Left: 8 KB Row Heap Page -->
+{titled_frame(36, 44, 424, 366, "PostgreSQL 8 KB Heap Page (NSM)", 268, p)}
+
+  <rect x="60" y="76" width="376" height="36" rx="8" class="node"/>
+  <text x="248" y="99" text-anchor="middle" class="mono-sm">PageHeaderData (24 B) + ItemIdData Pointers</text>
+
+  <rect x="60" y="124" width="376" height="52" rx="8" class="node"/>
+  <text x="248" y="145" text-anchor="middle" class="lbl-sm">Row 1 (23 B Header + All 16 Columns)</text>
+  <text x="248" y="164" text-anchor="middle" class="mono-sm">id | ord | ship_dt | qty | disc | price | +10 cols</text>
+
+  <rect x="60" y="186" width="376" height="52" rx="8" class="node"/>
+  <text x="248" y="207" text-anchor="middle" class="lbl-sm">Row 2 (23 B Header + All 16 Columns)</text>
+  <text x="248" y="226" text-anchor="middle" class="mono-sm">id | ord | ship_dt | qty | disc | price | +10 cols</text>
+
+  <rect x="60" y="248" width="376" height="52" rx="8" class="node"/>
+  <text x="248" y="269" text-anchor="middle" class="lbl-sm">Row N (10M Rows -> 285,616 Pages)</text>
+  <text x="248" y="288" text-anchor="middle" class="mono-sm">Total Heap Footprint: 2,231 MB in RAM/Disk</text>
+
+  <rect x="60" y="318" width="376" height="68" rx="10" class="frame-in"/>
+  <text x="248" y="344" text-anchor="middle" class="lbl-sm">Q2 / Q4 Analytical Read Cost</text>
+  <text x="248" y="363" text-anchor="middle" class="sub">Reads all 16 columns to filter 3 columns</text>
+  <text x="248" y="378" text-anchor="middle" class="mono-sm">285,611 shared buffer hits (2.23 GB scanned)</text>
+
+  <!-- Right: AlloyDB Columnar Unit -->
+{titled_frame(484, 44, 420, 366, "AlloyDB Columnar Unit (1 MB CU)", 264, p)}
+
+  <rect x="508" y="76" width="180" height="44" rx="8" class="node"/>
+  <text x="598" y="95" text-anchor="middle" class="lbl-sm">Zone Map</text>
+  <text x="598" y="112" text-anchor="middle" class="mono-sm">Min/Max Block Skip</text>
+
+  <rect x="700" y="76" width="180" height="44" rx="8" class="node"/>
+  <text x="790" y="95" text-anchor="middle" class="lbl-sm">Invalidation Bitmap</text>
+  <text x="790" y="112" text-anchor="middle" class="mono-sm">Dirty Heap Blocks</text>
+
+  <!-- 4 vertical column vectors -->
+  <rect x="508" y="136" width="84" height="164" rx="8" class="node"/>
+  <text x="550" y="160" text-anchor="middle" class="mono-sm">ship_dt</text>
+  <text x="550" y="186" text-anchor="middle" class="sub">Dict ID</text>
+  <text x="550" y="208" text-anchor="middle" class="mono-sm">2024-07</text>
+  <text x="550" y="230" text-anchor="middle" class="mono-sm">2024-08</text>
+  <text x="550" y="252" text-anchor="middle" class="mono-sm">...</text>
+  <text x="550" y="282" text-anchor="middle" class="sub">SIMD Scan</text>
+
+  <rect x="604" y="136" width="84" height="164" rx="8" class="node"/>
+  <text x="646" y="160" text-anchor="middle" class="mono-sm">quantity</text>
+  <text x="646" y="186" text-anchor="middle" class="sub">Packed</text>
+  <text x="646" y="208" text-anchor="middle" class="mono-sm">24</text>
+  <text x="646" y="230" text-anchor="middle" class="mono-sm">31</text>
+  <text x="646" y="252" text-anchor="middle" class="mono-sm">...</text>
+  <text x="646" y="282" text-anchor="middle" class="sub">SIMD Scan</text>
+
+  <rect x="700" y="136" width="84" height="164" rx="8" class="node"/>
+  <text x="742" y="160" text-anchor="middle" class="mono-sm">discount</text>
+  <text x="742" y="186" text-anchor="middle" class="sub">Dict ID</text>
+  <text x="742" y="208" text-anchor="middle" class="mono-sm">0.04</text>
+  <text x="742" y="230" text-anchor="middle" class="mono-sm">0.06</text>
+  <text x="742" y="252" text-anchor="middle" class="mono-sm">...</text>
+  <text x="742" y="282" text-anchor="middle" class="sub">SIMD Scan</text>
+
+  <rect x="796" y="136" width="84" height="164" rx="8" class="frame-in"/>
+  <text x="838" y="160" text-anchor="middle" class="mono-sm">13 cols</text>
+  <text x="838" y="210" text-anchor="middle" class="sub">Not Read</text>
+  <text x="838" y="230" text-anchor="middle" class="sub">Skipped</text>
+  <text x="838" y="250" text-anchor="middle" class="sub">Zero I/O</text>
+
+  <rect x="508" y="318" width="372" height="68" rx="10" class="node"/>
+  <text x="694" y="344" text-anchor="middle" class="lbl-sm">Measured Columnar Compression: 13.6x</text>
+  <text x="694" y="363" text-anchor="middle" class="sub">order_lineitems: 2,231 MB -> 164 MB in CU RAM</text>
+  <text x="694" y="378" text-anchor="middle" class="mono-sm">Q2: 0 shared buffer hits | 9.34M rows pruned</text>
+</svg>
+"""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", required=True)
@@ -446,6 +592,8 @@ def main():
     builders = {
         "alloydb-architecture": build_architecture_svg,
         "write-path-comparison": build_write_path_svg,
+        "checkpoint-feedback-loop": build_checkpoint_feedback_svg,
+        "heap-vs-columnar-memory": build_heap_vs_columnar_svg,
         "columnar-engine-flow": build_columnar_svg,
         "engine-comparison": build_engine_comparison_svg,
         "testbed-topology": build_testbed_topology_svg,

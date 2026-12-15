@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="368" viewBox="0 0 940 444" role="img" aria-label="PostgreSQL 8 KB Heap Page vs AlloyDB 1 MB Columnar Unit">
+  <defs>
+    <marker id="chev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 2 1.8 L 8 5 L 2 8.2" fill="none" stroke="#d4d4d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="chev-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 2 1.8 L 8 5 L 2 8.2" fill="none" stroke="#71717a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap');
+      .grp { font: 500 14.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .subgrp { font: 500 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #a1a1aa; }
+      .lbl { font: 500 13.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .lbl-sm { font: 500 12.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #ffffff; }
+      .sub { font: 400 11.5px 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; fill: #a1a1aa; }
+      .edge { font: 400 12px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .mono { font: 500 12.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; }
+      .mono-sm { font: 400 11.5px 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a1a1aa; }
+      .frame { fill: none; stroke: #d4d4d8; stroke-width: 1.4; }
+      .frame-in { fill: none; stroke: #52525b; stroke-width: 1.15; stroke-dasharray: 4 3; }
+      .node { fill: #171717; stroke: #71717a; stroke-width: 1.25; }
+      .ln { fill: none; stroke: #d4d4d8; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev); }
+      .ln-m { fill: none; stroke: #71717a; stroke-width: 1.3; stroke-dasharray: 4 4; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#chev-m); }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="938.5" height="442.5" rx="20" fill="#0d0d0d" stroke="#262626" stroke-width="1.5"/>
+
+  <!-- Left: 8 KB Row Heap Page -->
+  <rect x="36" y="44" width="424" height="366" rx="14" class="frame"/>
+  <rect x="114.0" y="33" width="268" height="22" rx="4" fill="#0d0d0d"/>
+  <text x="248.0" y="48.5" text-anchor="middle" class="grp">PostgreSQL 8 KB Heap Page (NSM)</text>
+
+  <rect x="60" y="76" width="376" height="36" rx="8" class="node"/>
+  <text x="248" y="99" text-anchor="middle" class="mono-sm">PageHeaderData (24 B) + ItemIdData Pointers</text>
+
+  <rect x="60" y="124" width="376" height="52" rx="8" class="node"/>
+  <text x="248" y="145" text-anchor="middle" class="lbl-sm">Row 1 (23 B Header + All 16 Columns)</text>
+  <text x="248" y="164" text-anchor="middle" class="mono-sm">id | ord | ship_dt | qty | disc | price | +10 cols</text>
+
+  <rect x="60" y="186" width="376" height="52" rx="8" class="node"/>
+  <text x="248" y="207" text-anchor="middle" class="lbl-sm">Row 2 (23 B Header + All 16 Columns)</text>
+  <text x="248" y="226" text-anchor="middle" class="mono-sm">id | ord | ship_dt | qty | disc | price | +10 cols</text>
+
+  <rect x="60" y="248" width="376" height="52" rx="8" class="node"/>
+  <text x="248" y="269" text-anchor="middle" class="lbl-sm">Row N (10M Rows -> 285,616 Pages)</text>
+  <text x="248" y="288" text-anchor="middle" class="mono-sm">Total Heap Footprint: 2,231 MB in RAM/Disk</text>
+
+  <rect x="60" y="318" width="376" height="68" rx="10" class="frame-in"/>
+  <text x="248" y="344" text-anchor="middle" class="lbl-sm">Q2 / Q4 Analytical Read Cost</text>
+  <text x="248" y="363" text-anchor="middle" class="sub">Reads all 16 columns to filter 3 columns</text>
+  <text x="248" y="378" text-anchor="middle" class="mono-sm">285,611 shared buffer hits (2.23 GB scanned)</text>
+
+  <!-- Right: AlloyDB Columnar Unit -->
+  <rect x="484" y="44" width="420" height="366" rx="14" class="frame"/>
+  <rect x="562.0" y="33" width="264" height="22" rx="4" fill="#0d0d0d"/>
+  <text x="694.0" y="48.5" text-anchor="middle" class="grp">AlloyDB Columnar Unit (1 MB CU)</text>
+
+  <rect x="508" y="76" width="180" height="44" rx="8" class="node"/>
+  <text x="598" y="95" text-anchor="middle" class="lbl-sm">Zone Map</text>
+  <text x="598" y="112" text-anchor="middle" class="mono-sm">Min/Max Block Skip</text>
+
+  <rect x="700" y="76" width="180" height="44" rx="8" class="node"/>
+  <text x="790" y="95" text-anchor="middle" class="lbl-sm">Invalidation Bitmap</text>
+  <text x="790" y="112" text-anchor="middle" class="mono-sm">Dirty Heap Blocks</text>
+
+  <!-- 4 vertical column vectors -->
+  <rect x="508" y="136" width="84" height="164" rx="8" class="node"/>
+  <text x="550" y="160" text-anchor="middle" class="mono-sm">ship_dt</text>
+  <text x="550" y="186" text-anchor="middle" class="sub">Dict ID</text>
+  <text x="550" y="208" text-anchor="middle" class="mono-sm">2024-07</text>
+  <text x="550" y="230" text-anchor="middle" class="mono-sm">2024-08</text>
+  <text x="550" y="252" text-anchor="middle" class="mono-sm">...</text>
+  <text x="550" y="282" text-anchor="middle" class="sub">SIMD Scan</text>
+
+  <rect x="604" y="136" width="84" height="164" rx="8" class="node"/>
+  <text x="646" y="160" text-anchor="middle" class="mono-sm">quantity</text>
+  <text x="646" y="186" text-anchor="middle" class="sub">Packed</text>
+  <text x="646" y="208" text-anchor="middle" class="mono-sm">24</text>
+  <text x="646" y="230" text-anchor="middle" class="mono-sm">31</text>
+  <text x="646" y="252" text-anchor="middle" class="mono-sm">...</text>
+  <text x="646" y="282" text-anchor="middle" class="sub">SIMD Scan</text>
+
+  <rect x="700" y="136" width="84" height="164" rx="8" class="node"/>
+  <text x="742" y="160" text-anchor="middle" class="mono-sm">discount</text>
+  <text x="742" y="186" text-anchor="middle" class="sub">Dict ID</text>
+  <text x="742" y="208" text-anchor="middle" class="mono-sm">0.04</text>
+  <text x="742" y="230" text-anchor="middle" class="mono-sm">0.06</text>
+  <text x="742" y="252" text-anchor="middle" class="mono-sm">...</text>
+  <text x="742" y="282" text-anchor="middle" class="sub">SIMD Scan</text>
+
+  <rect x="796" y="136" width="84" height="164" rx="8" class="frame-in"/>
+  <text x="838" y="160" text-anchor="middle" class="mono-sm">13 cols</text>
+  <text x="838" y="210" text-anchor="middle" class="sub">Not Read</text>
+  <text x="838" y="230" text-anchor="middle" class="sub">Skipped</text>
+  <text x="838" y="250" text-anchor="middle" class="sub">Zero I/O</text>
+
+  <rect x="508" y="318" width="372" height="68" rx="10" class="node"/>
+  <text x="694" y="344" text-anchor="middle" class="lbl-sm">Measured Columnar Compression: 13.6x</text>
+  <text x="694" y="363" text-anchor="middle" class="sub">order_lineitems: 2,231 MB -> 164 MB in CU RAM</text>
+  <text x="694" y="378" text-anchor="middle" class="mono-sm">Q2: 0 shared buffer hits | 9.34M rows pruned</text>
+</svg>

@@ -100,6 +100,11 @@ Standard PostgreSQL writes 8 KB Full Page Images (FPI) to WAL after checkpoints 
   <img src="./docs/assets/write-path-comparison_light.svg#gh-light-mode-only" width="760" alt="Write path comparison between standard PostgreSQL and AlloyDB" />
 </p>
 
+<p align="center">
+  <img src="./docs/assets/checkpoint-feedback-loop_dark.svg#gh-dark-mode-only" width="760" alt="Block storage FPI checkpoint thrashing loop vs AlloyDB flat WAL delta stream" />
+  <img src="./docs/assets/checkpoint-feedback-loop_light.svg#gh-light-mode-only" width="760" alt="Block storage FPI checkpoint thrashing loop vs AlloyDB flat WAL delta stream" />
+</p>
+
 Under 64 concurrent writers for 150 seconds with 1-second TPS sampling (`bench/run_oltp.sh`), Vanilla PG 16 averaged 15,581 TPS (4.10 ms), AlloyDB averaged 11,353 TPS (5.63 ms, 1.95x Cloud SQL), and Cloud SQL averaged 5,814 TPS (11.00 ms). Notice the five ~22% sawtooth dips occurring roughly every 31 seconds on Vanilla PG 16 as it hits `max_wal_size = 4GB` and triggers forced checkpoints.
 
 <p align="center">
@@ -127,6 +132,11 @@ Capturing `pg_stat_wal` and `pg_stat_bgwriter` before and after the 150-second r
 ### OLAP Queries and Columnar Engine Plans
 
 The OLAP suite (`sql/schema_olap.sql` and `bench/run_olap.py`) loads 12.25M rows across `customers` (200K), `products` (50K), `orders` (2M), and a 16-column `order_lineitems` fact table (10M rows, 2,231 MB heap). Schema load times were 57.36s on Vanilla PG 16, 66.38s on AlloyDB, and 117.04s on Cloud SQL. AlloyDB's columnar engine compresses `order_lineitems` into 164 MB (`orders` 50 MB, `customers` 2.1 MB, 0 invalid blocks) and registers a Custom Scan path in PostgreSQL's cost-based planner.
+
+<p align="center">
+  <img src="./docs/assets/heap-vs-columnar-memory_dark.svg#gh-dark-mode-only" width="760" alt="PostgreSQL 8 KB heap page vs AlloyDB 1 MB columnar unit memory layout" />
+  <img src="./docs/assets/heap-vs-columnar-memory_light.svg#gh-light-mode-only" width="760" alt="PostgreSQL 8 KB heap page vs AlloyDB 1 MB columnar unit memory layout" />
+</p>
 
 <p align="center">
   <img src="./docs/assets/columnar-engine-flow_dark.svg#gh-dark-mode-only" width="760" alt="AlloyDB columnar engine query execution flow" />
