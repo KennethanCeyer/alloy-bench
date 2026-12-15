@@ -223,6 +223,70 @@ def build_columnar_svg(theme: str) -> str:
 """
 
 
+def build_engine_comparison_svg(theme: str) -> str:
+    p = palette(theme)
+    w, h = 920, 412
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="{round(h * 780 / w)}" viewBox="0 0 {w} {h}" role="img" aria-label="Architecture Comparison: Cloud SQL, AWS Aurora, and AlloyDB">
+{defs_block(p)}
+{canvas_rect(w, h, p)}
+
+  <!-- Column 1: Cloud SQL (Standard PG) -->
+{titled_frame(36, 48, 260, 326, "Cloud SQL (Standard PG)", 210, p)}
+  <rect x="60" y="84" width="212" height="44" rx="9" class="node"/>
+  <text x="166" y="111" text-anchor="middle" class="lbl">PostgreSQL Compute</text>
+
+  <rect x="60" y="142" width="212" height="44" rx="9" class="node"/>
+  <text x="166" y="169" text-anchor="middle" class="lbl">Row Buffer Pool</text>
+
+  <path d="M 166 186 L 166 238" class="ln-m"/>
+  <rect x="104" y="198" width="124" height="22" rx="4" fill="{p['canvas']}"/>
+  <text x="166" y="213" text-anchor="middle" class="edge">WAL + 8 KB Page</text>
+
+  <rect x="60" y="242" width="212" height="44" rx="9" class="node"/>
+  <text x="166" y="269" text-anchor="middle" class="lbl">PD-SSD Block Disk</text>
+
+  <text x="166" y="324" text-anchor="middle" class="sub">Row-oriented OLTP</text>
+  <text x="166" y="346" text-anchor="middle" class="sub">External ETL for OLAP</text>
+
+  <!-- Column 2: AWS Aurora PostgreSQL -->
+{titled_frame(330, 48, 260, 326, "AWS Aurora PG", 150, p)}
+  <rect x="354" y="84" width="212" height="44" rx="9" class="node"/>
+  <text x="460" y="111" text-anchor="middle" class="lbl">PostgreSQL Compute</text>
+
+  <rect x="354" y="142" width="212" height="44" rx="9" class="node"/>
+  <text x="460" y="169" text-anchor="middle" class="lbl">Row Buffer Pool</text>
+
+  <path d="M 460 186 L 460 238" class="ln"/>
+  <rect x="408" y="198" width="104" height="22" rx="4" fill="{p['canvas']}"/>
+  <text x="460" y="213" text-anchor="middle" class="edge">WAL Delta</text>
+
+  <rect x="354" y="242" width="212" height="44" rx="9" class="node"/>
+  <text x="460" y="269" text-anchor="middle" class="lbl">Quorum Storage</text>
+
+  <text x="460" y="324" text-anchor="middle" class="sub">Row-oriented OLTP</text>
+  <text x="460" y="346" text-anchor="middle" class="sub">Zero-ETL to Redshift</text>
+
+  <!-- Column 3: AlloyDB for PostgreSQL -->
+{titled_frame(624, 48, 260, 326, "AlloyDB for PG", 148, p)}
+  <rect x="648" y="84" width="212" height="44" rx="9" class="node"/>
+  <text x="754" y="111" text-anchor="middle" class="lbl">PostgreSQL + NVMe</text>
+
+  <rect x="648" y="142" width="212" height="44" rx="9" class="node"/>
+  <text x="754" y="169" text-anchor="middle" class="lbl">Row + Columnar Engine</text>
+
+  <path d="M 754 186 L 754 238" class="ln"/>
+  <rect x="702" y="198" width="104" height="22" rx="4" fill="{p['canvas']}"/>
+  <text x="754" y="213" text-anchor="middle" class="edge">WAL Delta</text>
+
+  <rect x="648" y="242" width="212" height="44" rx="9" class="node"/>
+  <text x="754" y="269" text-anchor="middle" class="lbl">LPS + Colossus</text>
+
+  <text x="754" y="324" text-anchor="middle" class="sub">Built-in HTAP Columnar</text>
+  <text x="754" y="346" text-anchor="middle" class="sub">AlloyDB Omni Portable</text>
+</svg>
+"""
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", required=True)
@@ -236,6 +300,7 @@ def main():
         "alloydb-architecture": build_architecture_svg,
         "write-path-comparison": build_write_path_svg,
         "columnar-engine-flow": build_columnar_svg,
+        "engine-comparison": build_engine_comparison_svg,
     }
 
     count = 0

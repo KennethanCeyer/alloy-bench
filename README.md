@@ -9,6 +9,8 @@
 
 `alloy-bench` packages the provisioning scripts, SQL schemas, workload runners, raw `pgbench` logs, and `EXPLAIN (ANALYZE, BUFFERS, COLUMNAR_ENGINE)` plans needed to evaluate AlloyDB for PostgreSQL against standard PostgreSQL on matched 4 vCPU GCP hardware. You can inspect every recorded run directly under `results/` without spending cloud credits, or launch an identical testbed in your own GCP project and tear it down when finished.
 
+Companion architectural deep-dive articles: [English](https://blog.sungmin.me/en/posts/alloydb-for-postgresql-architecture-and-benchmark) and [Korean](https://blog.sungmin.me/ko/posts/alloydb-for-postgresql-architecture-and-benchmark).
+
 ## Quick Start
 
 If you want to review the measured numbers and execution plans right away, clone the repository and inspect the saved artifacts under `results/`:
@@ -134,6 +136,23 @@ To measure how analytical scans affect live transactions on a single 4 vCPU prim
 </p>
 
 On a single 4 vCPU primary, CPU sharing causes a comparable OLTP dip on both engines (21.2% on AlloyDB from 3,906 to 3,077 TPS; 23.2% on Cloud SQL from 4,108 to 3,155 TPS). The separation shows up on the analytical side: AlloyDB Columnar completes 9 queries at a 5,436 ms median versus 4 queries at an 11,923 ms median on Cloud SQL (2.19x faster) while avoiding shared buffer eviction of hot OLTP heap pages. For strict OLTP latency isolation in production, analytical traffic should be routed to an AlloyDB Read Pool node with its own columnar cache.
+
+## Architectural Comparison
+
+While live measurements in this repository benchmark AlloyDB against Cloud SQL for PostgreSQL 16 on GCP, the diagram and summary below compare the architectural layers of Cloud SQL (standard PostgreSQL), AWS Aurora PostgreSQL, and AlloyDB for PostgreSQL side by side.
+
+<p align="center">
+  <img src="./docs/assets/engine-comparison_dark.svg#gh-dark-mode-only" width="760" alt="Architecture comparison across Cloud SQL, AWS Aurora, and AlloyDB" />
+  <img src="./docs/assets/engine-comparison_light.svg#gh-light-mode-only" width="760" alt="Architecture comparison across Cloud SQL, AWS Aurora, and AlloyDB" />
+</p>
+
+| Dimension | Cloud SQL (Standard PG) | AWS Aurora PostgreSQL | AlloyDB for PostgreSQL |
+| :--- | :--- | :--- | :--- |
+| Storage Layer | Attached PD-SSD block disk | 6-way quorum distributed storage | Multi-zone Colossus + Log Processing Service |
+| Write Path | WAL + 8 KB FPI and checkpoint flushes | WAL delta materialized in storage | WAL delta materialized asynchronously by LPS |
+| Built-in HTAP Analytics | Row scans only | Row scans (Redshift Zero-ETL for OLAP) | Built-in in-memory columnar engine (SIMD, Bloom Filter) |
+| Read Scaling | Disk-replicated Read Replicas | Shared-storage Read Replicas (up to 15) | Shared-storage Read Pools (up to 20 per pool) |
+| Portability | Standard PostgreSQL | AWS cloud only | Standard PostgreSQL 16 + AlloyDB Omni containers |
 
 ## Repository Layout
 
