@@ -16,17 +16,18 @@ import psycopg2
 
 OLAP_HTAP_SQL = """
 SELECT
-    return_flag,
-    line_status,
+    date_trunc('month', ship_date) AS ship_month,
     ship_mode,
-    SUM(quantity) AS sum_qty,
+    COUNT(*) AS line_cnt,
     SUM(extended_price * (1 - discount)) AS net_revenue,
-    COUNT(*) AS cnt
+    AVG(extended_price) AS avg_price
 FROM order_lineitems
-WHERE ship_date >= DATE '2024-01-01'
-  AND ship_date <  DATE '2025-07-01'
-GROUP BY return_flag, line_status, ship_mode
-ORDER BY net_revenue DESC;
+WHERE ship_date >= DATE '2024-07-01'
+  AND ship_date <  DATE '2025-01-01'
+  AND discount BETWEEN 0.02 AND 0.08
+  AND quantity >= 20
+GROUP BY 1, 2
+ORDER BY 1, 2;
 """
 
 

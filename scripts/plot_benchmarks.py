@@ -127,19 +127,19 @@ def plot_oltp_scaling(oltp: dict, out_dir: Path, theme: str):
     alloy = oltp.get("alloydb_pg16", {})
 
     series_defs = [
-        ("Vanilla PG 16", van, p["bar_van_fill"], p["bar_van_stroke"], True, False),
-        ("Cloud SQL PG 16", csql, p["bar_csql_fill"], p["bar_csql_stroke"], False, False),
+        ("Vanilla PG 16 (Sync HA)", van, p["bar_van_fill"], p["bar_van_stroke"], True, False),
+        ("Cloud SQL PG 16 (HA)", csql, p["bar_csql_fill"], p["bar_csql_stroke"], False, False),
         ("AlloyDB PG 16", alloy, p["bar_alloy_fill"], p["bar_alloy_stroke"], False, True),
     ]
 
     w, h = 960, 386
-    parts = [svg_head(w, h, "OLTP Concurrency Scaling", p)]
+    parts = [svg_head(w, h, "OLTP Concurrency Scaling (Fair Multi-Zone Sync HA)", p)]
 
     lx = 40
     for name, _, fill, stroke, hatched, _ in series_defs:
         parts.extend(legend_swatch(lx, 20, fill, stroke, hatched))
         parts.append(f'  <text x="{lx + 19}" y="31" class="lg">{e(name)}</text>')
-        lx += 168
+        lx += 218 if len(name) > 18 else 196
 
     def panel(px, py, pw, ph, title, title_w, mode_key):
         parts.extend(chart_frame(px, py, pw, ph, title, title_w, p))
@@ -209,15 +209,15 @@ def plot_write_stability(oltp: dict, out_dir: Path, theme: str):
     lx = 40
     parts.append(f'  <line x1="{lx}" y1="26" x2="{lx + 24}" y2="26" stroke="{p["line_alloy"]}" stroke-width="2.4" stroke-linecap="round"/>')
     parts.append(f'  <text x="{lx + 32}" y="31" class="lg">AlloyDB ({ca.get("tps", 0):,.0f} TPS)</text>')
-    lx += 236
+    lx += 238
 
     parts.append(f'  <line x1="{lx}" y1="26" x2="{lx + 24}" y2="26" stroke="{p["line_csql"]}" stroke-width="1.9" stroke-dasharray="6 3" stroke-linecap="round"/>')
-    parts.append(f'  <text x="{lx + 32}" y="31" class="lg" style="fill:{p["sub"]}">Cloud SQL ({cc.get("tps", 0):,.0f} TPS)</text>')
-    lx += 248
+    parts.append(f'  <text x="{lx + 32}" y="31" class="lg" style="fill:{p["sub"]}">Cloud SQL HA ({cc.get("tps", 0):,.0f} TPS)</text>')
+    lx += 264
 
     if sv:
         parts.append(f'  <line x1="{lx}" y1="26" x2="{lx + 24}" y2="26" stroke="{p["line_van"]}" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round"/>')
-        parts.append(f'  <text x="{lx + 32}" y="31" class="lg" style="fill:{p["sub"]}">Vanilla PG 16 ({cv.get("tps", 0):,.0f} TPS)</text>')
+        parts.append(f'  <text x="{lx + 32}" y="31" class="lg" style="fill:{p["sub"]}">Vanilla Sync HA ({cv.get("tps", 0):,.0f} TPS)</text>')
 
     parts.extend(chart_frame(36, 56, 888, 254, "150-Second Sustained Write Throughput (64 Writers, 1s Samples)", 460, p))
 
@@ -343,8 +343,8 @@ def plot_olap_comparison(olap_van: dict | None, olap_csql: dict, olap_arow: dict
     }
 
     series = [
-        ("Vanilla PG 16", olap_van, p["bar_van_fill"], p["bar_van_stroke"], True, False),
-        ("Cloud SQL PG 16", olap_csql, p["bar_csql_fill"], p["bar_csql_stroke"], False, False),
+        ("Vanilla PG 16 (Sync HA)", olap_van, p["bar_van_fill"], p["bar_van_stroke"], True, False),
+        ("Cloud SQL PG 16 (HA)", olap_csql, p["bar_csql_fill"], p["bar_csql_stroke"], False, False),
         ("AlloyDB (Row)", olap_arow, p["bar_arow_fill"], p["bar_arow_stroke"], False, False),
         ("AlloyDB (Columnar)", olap_acol, p["bar_alloy_fill"], p["bar_alloy_stroke"], False, True),
     ]
@@ -357,7 +357,7 @@ def plot_olap_comparison(olap_van: dict | None, olap_csql: dict, olap_arow: dict
     for name, _, fill, stroke, hatched, _ in series:
         parts.extend(legend_swatch(lx, 20, fill, stroke, hatched))
         parts.append(f'  <text x="{lx + 19}" y="31" class="lg">{e(name)}</text>')
-        lx += 164 if len(name) < 16 else 188
+        lx += 216 if len(name) > 20 else (196 if len(name) > 16 else 164)
 
     parts.extend(chart_frame(36, 56, 888, h - 82, "12.25M-Row OLAP Median Latency (Lower Is Faster)", 384, p))
 
@@ -398,8 +398,8 @@ def plot_htap_impact(htap_van: dict | None, htap_csql: dict, htap_alloy: dict, o
     p = palette(theme)
 
     engines = [
-        ("Vanilla PG 16", htap_van, p["bar_van_fill"], p["bar_van_stroke"], True, "vm"),
-        ("Cloud SQL", htap_csql, p["bar_csql_fill"], p["bar_csql_stroke"], False, "vm"),
+        ("Vanilla Sync HA", htap_van, p["bar_van_fill"], p["bar_van_stroke"], True, "vm"),
+        ("Cloud SQL HA", htap_csql, p["bar_csql_fill"], p["bar_csql_stroke"], False, "vm"),
         ("AlloyDB", htap_alloy, p["bar_alloy_fill"], p["bar_alloy_stroke"], False, "v"),
     ]
 
@@ -409,7 +409,7 @@ def plot_htap_impact(htap_van: dict | None, htap_csql: dict, htap_alloy: dict, o
     parts.extend(legend_swatch(40, 20, p["bar_van_fill"], p["bar_van_stroke"], True))
     parts.append('  <text x="59" y="31" class="lg">OLTP Only (Baseline)</text>')
     parts.extend(legend_swatch(222, 20, p["bar_alloy_fill"], p["bar_alloy_stroke"], False))
-    parts.append('  <text x="241" y="31" class="lg">OLTP + Concurrent Q1 OLAP</text>')
+    parts.append('  <text x="241" y="31" class="lg">OLTP + Concurrent Q2 OLAP</text>')
 
     # Left panel: OLTP TPS
     p1x, p1y, p1w, p1h = 36, 56, 434, 256
@@ -446,7 +446,7 @@ def plot_htap_impact(htap_van: dict | None, htap_csql: dict, htap_alloy: dict, o
 
     # Right panel: Concurrent OLAP latency
     p2x, p2y, p2w, p2h = 490, 56, 434, 256
-    parts.extend(chart_frame(p2x, p2y, p2w, p2h, "Concurrent Q1 OLAP Median (ms)", 246, p))
+    parts.extend(chart_frame(p2x, p2y, p2w, p2h, "Concurrent Q2 OLAP Median (ms)", 246, p))
 
     lats = [d.get("olap_median_ms") or 0 for _, d, _, _, _, _ in engines if d]
     max_lat = max(lats + [1]) * 1.36

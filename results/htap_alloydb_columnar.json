@@ -3,16 +3,16 @@
   "oltp_clients": 32,
   "duration_sec": 45,
   "oltp_only": {
-    "tps": 5006.412128,
-    "latency_avg_ms": 6.392
+    "tps": 5004.478634,
+    "latency_avg_ms": 6.394
   },
   "oltp_concurrent": {
-    "tps": 3921.198882,
-    "latency_avg_ms": 8.154
+    "tps": 3823.667369,
+    "latency_avg_ms": 8.362
   },
-  "oltp_tps_drop_pct": 21.68,
-  "olap_queries_completed": 5,
-  "olap_median_ms": 8879.61,
-  "olap_p95_ms": 9296.27,
+  "oltp_tps_drop_pct": 23.6,
+  "olap_queries_completed": 38,
+  "olap_median_ms": 1148.6,
+  "olap_p95_ms": 1711.29,
   "olap_errors": []
 }

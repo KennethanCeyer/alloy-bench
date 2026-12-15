@@ -1,11 +1,11 @@
 pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1), server 16.15)
 starting vacuum...end.
-progress: 5.0 s, 4557.3 tps, lat 6.732 ms stddev 2.886, 0 failed
-progress: 10.0 s, 4832.4 tps, lat 6.620 ms stddev 2.670, 0 failed
-progress: 15.0 s, 5001.2 tps, lat 6.398 ms stddev 2.392, 0 failed
-progress: 20.0 s, 4850.2 tps, lat 6.594 ms stddev 2.500, 0 failed
-progress: 25.0 s, 4879.0 tps, lat 6.553 ms stddev 3.156, 0 failed
-progress: 30.0 s, 4105.0 tps, lat 7.800 ms stddev 4.370, 0 failed
+progress: 5.0 s, 4620.5 tps, lat 6.644 ms stddev 2.445, 0 failed
+progress: 10.0 s, 4865.2 tps, lat 6.576 ms stddev 2.327, 0 failed
+progress: 15.0 s, 4896.4 tps, lat 6.533 ms stddev 2.246, 0 failed
+progress: 20.0 s, 4732.8 tps, lat 6.760 ms stddev 2.642, 0 failed
+progress: 25.0 s, 4527.2 tps, lat 7.064 ms stddev 3.805, 0 failed
+progress: 30.0 s, 4170.4 tps, lat 7.675 ms stddev 3.864, 0 failed
 transaction type: <builtin: TPC-B (sort of)>
 scaling factor: 200
 query mode: prepared
@@ -13,21 +13,21 @@ number of clients: 32
 number of threads: 8
 maximum number of tries: 1
 duration: 30 s
-number of transactions actually processed: 141155
+number of transactions actually processed: 139095
 number of failed transactions: 0 (0.000%)
-latency average = 6.756 ms
-latency stddev = 3.061 ms
-initial connection time = 200.573 ms
-tps = 4731.908575 (without initial connection time)
+latency average = 6.856 ms
+latency stddev = 2.960 ms
+initial connection time = 197.696 ms
+tps = 4664.330818 (without initial connection time)
 statement latencies in milliseconds and failures:
          0.001           0  \set aid random(1, 100000 * :scale)
          0.000           0  \set bid random(1, 1 * :scale)
          0.000           0  \set tid random(1, 10 * :scale)
          0.000           0  \set delta random(-5000, 5000)
-         0.464           0  BEGIN;
-         0.684           0  UPDATE pgbench_accounts SET abalance = abalance + :delta WHERE aid = :aid;
-         0.846           0  SELECT abalance FROM pgbench_accounts WHERE aid = :aid;
-         0.742           0  UPDATE pgbench_tellers SET tbalance = tbalance + :delta WHERE tid = :tid;
-         0.999           0  UPDATE pgbench_branches SET bbalance = bbalance + :delta WHERE bid = :bid;
-         0.721           0  INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
-         2.299           0  END;
+         0.443           0  BEGIN;
+         0.667           0  UPDATE pgbench_accounts SET abalance = abalance + :delta WHERE aid = :aid;
+         0.815           0  SELECT abalance FROM pgbench_accounts WHERE aid = :aid;
+         0.697           0  UPDATE pgbench_tellers SET tbalance = tbalance + :delta WHERE tid = :tid;
+         0.952           0  UPDATE pgbench_branches SET bbalance = bbalance + :delta WHERE bid = :bid;
+         0.646           0  INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
+         2.633           0  END;

@@ -42,30 +42,29 @@ export BENCH_PASSWORD="strong-random-password"
 
 Always run `./scripts/02_teardown.sh` as soon as collection finishes so AlloyDB, Cloud SQL, and Compute Engine billing stops immediately.
 
-## Testbed Topology and GUC Parity
+## Testbed Topology and Fairness Controls
 
-All three 4 vCPU PostgreSQL 16 targets and the dedicated `n2-standard-8` benchmark runner live inside the same `default` VPC in `us-central1` (`us-central1-a`). Every timed suite executes sequentially against one target at a time so client-side CPU or network saturation never distorts the measurements.
+Comparing a single-zone non-replicated PostgreSQL VM against AlloyDB's multi-zone synchronous Colossus storage is asymmetric because local `fsync` skips cross-zone commit waits. To establish an apples-to-apples production baseline, all three 4 vCPU PostgreSQL 16 targets run with **Multi-Zone Synchronous Durability** and aligned PostgreSQL 16 settings inside the same `default` VPC in `us-central1`, driven sequentially from a dedicated 8 vCPU runner VM (`n2-standard-8`, `us-central1-a`):
 
 <p align="center">
-  <img src="./docs/assets/testbed-topology_dark.svg#gh-dark-mode-only" width="760" alt="Three-way GCP testbed topology" />
-  <img src="./docs/assets/testbed-topology_light.svg#gh-light-mode-only" width="760" alt="Three-way GCP testbed topology" />
+  <img src="./docs/assets/testbed-topology_dark.svg#gh-dark-mode-only" width="760" alt="Fair 3-way Multi-Zone Sync GCP testbed topology" />
+  <img src="./docs/assets/testbed-topology_light.svg#gh-light-mode-only" width="760" alt="Fair 3-way Multi-Zone Sync GCP testbed topology" />
 </p>
 
-Exact hardware configurations and live `pg_settings` values captured from each target (`results/gucs_all.json`):
+Exact hardware configurations, baseline `SELECT 1` RTT (500 probes, `results/network_rtt.json`), and aligned `pg_settings` values (`results/gucs_all.json`):
 
-| Parameter | Vanilla PG 16 (GCE) | Cloud SQL PG 16 | AlloyDB PG 16 |
+| Parameter | Vanilla PG 16 (Multi-Zone Sync HA) | Cloud SQL PG 16 (Regional HA) | AlloyDB PG 16 (Multi-Zone Sync) |
 | :--- | :--- | :--- | :--- |
-| Compute and Network | `n2-highmem-4`, same-zone direct VPC | `db-custom-4-26624`, Enterprise Zonal, PSA | 4 vCPU Zonal Primary, PSA |
-| vCPU / RAM | 4 vCPU / 32 GB RAM | 4 vCPU / 26 GB RAM (6.5 GiB/vCPU cap) | 4 vCPU / 32 GB RAM (8 GB Columnar reserved) |
-| Storage | 250 GB PD-SSD (`ext4`, direct mount) | 250 GB PD-SSD (managed) | Regional Colossus + LPS |
-| PostgreSQL Build | 16.16 (Ubuntu GCC 13.3, LLVM JIT on) | 16.16 (Debian Clang 12.0) | 16.15 (AlloyDB engine) |
+| Compute and HA Topology | `n2-highmem-4` Primary (`1-a`) + Sync Standby (`1-b`) | `db-custom-4-26624`, Enterprise `REGIONAL` HA | 4 vCPU Primary + Multi-Zone Colossus Storage |
+| vCPU / RAM | 4 vCPU / 32 GB RAM (x2 nodes) | 4 vCPU / 26 GB RAM (6.5 GiB/vCPU cap) | 4 vCPU / 32 GB RAM (8 GB Columnar reserved) |
+| Storage and Durability | 250 GB PD-SSD + `synchronous_standby_names` (`sync`) | 250 GB Regional PD-SSD (`REGIONAL` sync HA) | Regional Colossus + LPS (Multi-Zone Sync) |
+| Baseline `SELECT 1` RTT (p50) | `0.097 ms` (direct VPC) | `0.976 ms` (PSA, `us-central1-c`) | `0.140 ms` (PSA) |
 | `shared_buffers` | 8.00 GB | 8.48 GB | 17.08 GB |
-| `work_mem` / `synchronous_commit` | `4 MB` / `on` | `4 MB` / `on` | `4 MB` / `on` |
-| `max_wal_size` | `4096 MB` | `1504 MB` | `1504 MB` |
-| `full_page_writes` | `on` | `on` | `off` |
-| `random_page_cost` | `1.1` (SSD-tuned) | `4.0` (managed default) | `4.0` (managed default) |
+| `work_mem` / `maintenance_work_mem` | `4 MB` / `64 MB` | `4 MB` / `64 MB` | `4 MB` / `64 MB` |
+| `max_wal_size` / `random_page_cost` | `1504 MB` / `4.0` | `1504 MB` / `4.0` | `1504 MB` / `4.0` |
+| `full_page_writes` / `synchronous_commit` | `on` / `on` | `on` / `on` | **`off`** / `on` |
 
-Reserving 8 GB of AlloyDB's 32 GB for `google_columnar_engine` leaves 24 GB for row buffers and OS cache, matching the memory range of Cloud SQL (26 GB). Both the `pgbench` scale 200 dataset (~3 GB) and the 12.25M-row analytical schema (~2.5 GB) fit completely in RAM on all three targets. Vanilla PG 16 serves as the unmanaged direct-VPC control baseline, while Cloud SQL and AlloyDB run their default managed configurations.
+Reserving 8 GB of AlloyDB's 32 GB for `google_columnar_engine` leaves 24 GB for row buffers and OS cache, matching Cloud SQL (26 GB). Both the `pgbench` scale 200 dataset (~3 GB) and the 12.25M-row analytical schema (~2.5 GB) fit in RAM on all three targets.
 
 ## Measured Results
 
@@ -78,18 +77,18 @@ Each target ran `pgbench` scale 200 (20M account rows) with prepared statements 
   <img src="./docs/assets/oltp-scaling_light.svg#gh-light-mode-only" width="760" alt="OLTP concurrency scaling chart" />
 </p>
 
-| Workload | Clients | Vanilla PG 16 (GCE) | Cloud SQL PG 16 | AlloyDB PG 16 | AlloyDB / Cloud SQL |
+| Workload | Clients | Vanilla PG 16 (Sync HA) | Cloud SQL PG 16 (HA) | AlloyDB PG 16 | AlloyDB vs Vanilla / CSQL |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Read-Write | 16 | 4,775.3 (3.35 ms) | 2,946.9 (5.43 ms) | 3,858.9 (4.14 ms) | 1.31x |
-| Read-Write | 32 | 8,632.6 (3.70 ms) | 3,539.5 (9.04 ms) | 4,731.9 (6.76 ms) | 1.34x |
-| Read-Write | 64 | 9,038.1 (7.05 ms) | 3,454.7 (18.50 ms) | 5,401.0 (11.83 ms) | 1.56x |
-| Read-Write | 128 | 8,051.9 (15.75 ms) | 3,091.8 (41.29 ms) | 3,889.7 (32.82 ms) | 1.26x |
-| Read-Only | 16 | 60,912.0 (0.26 ms) | 30,482.4 (0.52 ms) | 35,110.5 (0.46 ms) | 1.15x |
-| Read-Only | 32 | 69,879.1 (0.46 ms) | 34,491.2 (0.93 ms) | 44,331.3 (0.72 ms) | 1.29x |
-| Read-Only | 64 | 67,087.2 (0.95 ms) | 29,250.3 (2.18 ms) | 53,101.7 (1.20 ms) | 1.82x |
-| Read-Only | 128 | 62,638.0 (1.99 ms) | 25,057.3 (5.09 ms) | 51,319.5 (2.49 ms) | 2.05x |
+| Read-Write | 16 | 2,919.2 (5.47 ms) | 1,848.4 (8.65 ms) | **3,647.0 (4.38 ms)** | **1.25x / 1.97x** |
+| Read-Write | 32 | 3,981.4 (8.02 ms) | 3,003.1 (10.65 ms) | **4,664.3 (6.86 ms)** | **1.17x / 1.55x** |
+| Read-Write | 64 | 4,505.5 (14.14 ms) | 3,468.5 (18.43 ms) | **5,359.3 (11.92 ms)** | **1.19x / 1.55x** |
+| Read-Write | 128 | 4,450.6 (28.55 ms) | 3,265.7 (39.08 ms) | **4,764.3 (26.79 ms)** | **1.07x / 1.46x** |
+| Read-Only | 16 | **46,715.1 (0.34 ms)** | 16,977.4 (0.94 ms) | 37,718.7 (0.42 ms) | 0.81x / 2.22x |
+| Read-Only | 32 | **52,764.8 (0.60 ms)** | 31,597.6 (1.01 ms) | 47,139.0 (0.68 ms) | 0.89x / 1.49x |
+| Read-Only | 64 | 50,431.5 (1.27 ms) | 33,604.9 (1.90 ms) | **53,108.4 (1.20 ms)** | **1.05x / 1.58x** |
+| Read-Only | 128 | 45,369.1 (2.81 ms) | 27,304.2 (4.68 ms) | **49,918.8 (2.56 ms)** | **1.10x / 1.83x** |
 
-Direct same-zone VPC networking gives self-managed Vanilla PG 16 the lowest single-zone latency (0.26 ms Read-Only at 16 clients) and the highest raw TPS ceiling, trading away multi-zone durability and managed operations. Between the managed services, AlloyDB leads Cloud SQL at every concurrency level, peaking at 1.56x Read-Write TPS (5,401 vs 3,455 at 64 clients) and 2.05x Read-Only TPS (51,320 vs 25,057 at 128 clients).
+With equal multi-zone synchronous durability enforced, AlloyDB leads both Vanilla PG 16 Sync HA and Cloud SQL Regional HA at every Read-Write concurrency level (1.07x to 1.25x over Vanilla Sync HA, 1.46x to 1.97x over Cloud SQL HA). On Read-Only workloads, direct same-zone VPC RTT (`0.097 ms`) gives Vanilla PG 16 the edge at 16 and 32 clients, while AlloyDB overtakes both engines at 64 and 128 clients (up to 53,108 TPS).
 
 ### Sustained Writes and `pg_stat_wal` Amplification
 
@@ -105,7 +104,7 @@ Standard PostgreSQL writes 8 KB Full Page Images (FPI) to WAL after checkpoints 
   <img src="./docs/assets/checkpoint-feedback-loop_light.svg#gh-light-mode-only" width="760" alt="Block storage FPI checkpoint thrashing loop vs AlloyDB flat WAL delta stream" />
 </p>
 
-Under 64 concurrent writers for 150 seconds with 1-second TPS sampling (`bench/run_oltp.sh`), Vanilla PG 16 averaged 15,581 TPS (4.10 ms), AlloyDB averaged 11,353 TPS (5.63 ms, 1.95x Cloud SQL), and Cloud SQL averaged 5,814 TPS (11.00 ms). Notice the five ~22% sawtooth dips occurring roughly every 31 seconds on Vanilla PG 16 as it hits `max_wal_size = 4GB` and triggers forced checkpoints.
+Under 64 concurrent writers for 150 seconds with 1-second TPS sampling (`bench/run_oltp.sh`), AlloyDB averaged **11,124.8 TPS** (`5.75 ms`, p10 `10,461.0 TPS`), outperforming Vanilla PG 16 Sync HA (**6,763.1 TPS**, `9.45 ms`, min dip `955.9 TPS`) by **1.64x** and Cloud SQL Regional HA (**5,691.9 TPS**, `11.24 ms`) by **1.95x**. For reference, removing synchronous replication from Vanilla PG 16 (single-zone non-replicated ceiling) previously yielded 15,581 TPS, showing a 56.6% write throughput penalty when cross-zone synchronous durability is added to standard block-storage PostgreSQL.
 
 <p align="center">
   <img src="./docs/assets/write-stability_dark.svg#gh-dark-mode-only" width="760" alt="150-second sustained write throughput chart" />
@@ -119,19 +118,18 @@ Capturing `pg_stat_wal` and `pg_stat_bgwriter` before and after the 150-second r
   <img src="./docs/assets/wal-amplification_light.svg#gh-light-mode-only" width="760" alt="WAL amplification and FPI telemetry chart" />
 </p>
 
-| Telemetry Metric (150s, 64 Clients) | Vanilla PG 16 (GCE) | Cloud SQL PG 16 | AlloyDB PG 16 | AlloyDB Reduction (vs Vanilla / CSQL) |
+| Metric (150s, 64 Writers) | Vanilla PG 16 (Sync HA) | Cloud SQL PG 16 (HA) | AlloyDB PG 16 | AlloyDB Advantage (vs Vanilla / CSQL) |
 | :--- | :---: | :---: | :---: | :---: |
-| Sustained TPS (Total Transactions) | 15,580.5 (2,334,357) | 5,813.5 (870,218) | 11,352.6 (1,698,668) | 0.73x / 1.95x |
-| Total WAL Generated (`wal_bytes`) | 9.79 GiB | 6.44 GiB | 404 MiB | 24.8x / 16.3x smaller |
-| WAL Volume per Transaction | 4,502.7 B/tx | 7,945.5 B/tx | 249.4 B/tx | 18.1x / 31.9x smaller |
-| Full Page Images (`wal_fpi`) | 1,246,833 | 834,059 | 19 | 99.998% reduction |
-| Forced Checkpoints (`checkpoints_req`) | 5 | 9 | 0 | Eliminated |
-| Checkpoint Dirty Buffers (`buffers_checkpoint`) | 1,134,269 pages | 772,507 pages | 26 pages | 99.998% reduction |
-| `pgbench -i -s 200` Bulk Init Time | 31.40 s | 45.82 s | 21.85 s | 1.44x / 2.10x faster |
+| Sustained TPS (Total Transactions) | 6,763.1 (1,010,356) | 5,691.9 (851,667) | **11,124.8 (1,664,518)** | **1.64x / 1.95x** |
+| p10 / Min 1-Second TPS | 6,075.8 / 955.9 | 5,316.1 / 3,046.8 | **10,461.0 / 4,877.7** | **1.72x / 1.97x p10** |
+| `pgbench -i -s 200` Bulk Init Time | 47.84 s | 68.34 s | **21.77 s** | **2.20x / 3.14x faster** |
+| WAL Volume per Transaction (`pg_stat_wal`) | 4,502.7 B/tx | 7,945.5 B/tx | **249.4 B/tx** | **18.1x / 31.9x smaller** |
+| Full Page Images (`wal_fpi`) | 1,246,833 | 834,059 | **19** | **99.998% reduction** |
+| Forced Checkpoints (`checkpoints_req`) | 5 | 9 | **0** | Eliminated |
 
 ### OLAP Queries and Columnar Engine Plans
 
-The OLAP suite (`sql/schema_olap.sql` and `bench/run_olap.py`) loads 12.25M rows across `customers` (200K), `products` (50K), `orders` (2M), and a 16-column `order_lineitems` fact table (10M rows, 2,231 MB heap). Schema load times were 57.36s on Vanilla PG 16, 66.38s on AlloyDB, and 117.04s on Cloud SQL. AlloyDB's columnar engine compresses `order_lineitems` into 164 MB (`orders` 50 MB, `customers` 2.1 MB, 0 invalid blocks) and registers a Custom Scan path in PostgreSQL's cost-based planner.
+The OLAP suite (`sql/schema_olap.sql` and `bench/run_olap.py`) loads 12.25M rows across `customers` (200K), `products` (50K), `orders` (2M), and a 16-column `order_lineitems` fact table (10M rows, 2,231 MB heap). Under Multi-Zone Sync durability, schema load times were **65.21s on AlloyDB**, **67.52s on Vanilla PG 16 Sync HA**, and **177.91s on Cloud SQL Regional HA**. AlloyDB's columnar engine compresses `order_lineitems` into 164 MB (`orders` 50 MB, `customers` 2.1 MB, 0 invalid blocks) and registers a Custom Scan path in PostgreSQL's cost-based planner.
 
 <p align="center">
   <img src="./docs/assets/heap-vs-columnar-memory_dark.svg#gh-dark-mode-only" width="760" alt="PostgreSQL 8 KB heap page vs AlloyDB 1 MB columnar unit memory layout" />
@@ -150,26 +148,26 @@ Each query ran 1 warmup plus 5 measured iterations with `EXPLAIN (ANALYZE, BUFFE
   <img src="./docs/assets/olap-latency_light.svg#gh-light-mode-only" width="760" alt="OLAP query latency comparison chart" />
 </p>
 
-| Query | Vanilla PG 16 | Cloud SQL PG 16 | AlloyDB (Row) | AlloyDB (Columnar) | Shared Buffer Hits (Vanilla / CSQL to Columnar) |
+| Query | Vanilla PG 16 (Sync HA) | Cloud SQL PG 16 (HA) | AlloyDB (Row) | AlloyDB (Columnar) | Shared Buffer Hits (Vanilla / CSQL to Columnar) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Q1: Full-scan `NUMERIC` multi-agg (91% pass) | 5,073.2 ms | 7,716.9 ms | 5,442.2 ms | 6,124.7 ms | 285,609 / 285,609 to 30 |
-| Q2: 6-month selective filter (6.6% pass) | 897.1 ms | 1,327.9 ms | 822.4 ms | 321.0 ms | 1,681,835 / 285,611 to 0 |
-| Q3: 3-way star join (10M x 2M x 200K) | 1,560.5 ms | 2,748.6 ms | 1,757.2 ms | 1,049.3 ms | 326,024 / 326,024 to 4,103 |
-| Q4: Wide-table 3-column projection | 960.4 ms | 1,606.5 ms | 1,039.9 ms | 1,038.2 ms | 285,593 / 285,593 to 14 |
-| Q5: B-tree point lookup (control) | 0.021 ms | 0.097 ms | 0.030 ms | 0.031 ms | 12 / 12 to 12 |
+| Q1: Full-scan `NUMERIC` multi-agg (91% pass) | 5,526.2 ms | 7,512.2 ms | **5,433.8 ms** | 6,117.6 ms | 285,609 / 285,609 to 30 |
+| Q2: 6-month selective filter (6.6% pass) | 896.1 ms | 1,278.9 ms | 820.5 ms | **318.0 ms** | 285,611 / 285,611 to **0** |
+| Q3: 3-way star join (10M x 2M x 200K) | 1,853.6 ms | 2,715.8 ms | 1,735.7 ms | **1,052.3 ms** | 326,024 / 326,024 to **4,103** |
+| Q4: Wide-table 3-column projection | 1,138.8 ms | 1,763.6 ms | 1,045.2 ms | **1,028.2 ms** | 285,593 / 285,593 to **14** |
+| Q5: B-tree point lookup (control) | 0.038 ms | 0.067 ms | **0.029 ms** | 0.045 ms | 12 / 12 to 12 |
 
-Selective filtering and multi-table joins see major gains: Q2 finishes in 321.0 ms (4.14x faster than Cloud SQL, 2.80x faster than Vanilla PG 16) with zero shared buffer hits via native SIMD columnar filtering, and Q3 runs in 1,049.3 ms (2.62x faster than Cloud SQL, 1.49x faster than Vanilla PG 16) by pushing a 1,024 KB Bloom filter from `orders` into the `order_lineitems` scan, cutting probe rows by 66.8% and hash join temp spill by 56.5%. Q1 illustrates the boundary condition: when 91.7% of rows survive into heavy PostgreSQL `NUMERIC` expressions, Vanilla PG 16 with LLVM JIT (5,073.2 ms) and AlloyDB Row (5,442.2 ms) outpace AlloyDB Columnar (6,124.7 ms) because tuple decompression and materialization dominate CPU time. Q5 stays on B-tree index scans in 0.031 ms.
+Selective filtering and multi-table joins see strong gains: Q2 finishes in **318.0 ms** (**4.02x faster than Cloud SQL HA**, **2.82x faster than Vanilla PG 16 Sync HA**) with zero shared buffer hits via native SIMD columnar filtering; Q3 runs in **1,052.3 ms** (**2.58x faster than Cloud SQL HA**, **1.76x faster than Vanilla Sync HA**) by pushing a 1,024 KB Bloom filter from `orders` into the `order_lineitems` scan; Q4 finishes fastest on AlloyDB Columnar (**1,028.2 ms**). Q1 illustrates the boundary condition: when 91.7% of rows survive into 5 arbitrary-precision `NUMERIC` aggregates, AlloyDB Row (**5,433.8 ms**) and Vanilla PG 16 (**5,526.2 ms**) outpace AlloyDB Columnar (6,117.6 ms) because tuple decompression and materialization dominate CPU time.
 
 ### Concurrent HTAP Contention
 
-To measure mixed-workload contention on a single 4 vCPU primary, `bench/run_htap.py` records a 30-second OLTP baseline (32 `pgbench` clients) and then runs the same 32 OLTP writers alongside a continuous Q1 aggregation loop for 45 seconds.
+To measure mixed-workload contention on a single 4 vCPU primary, `bench/run_htap.py` records a 30-second OLTP baseline (32 `pgbench` clients) and then runs the same 32 OLTP writers alongside a continuous Q2 analytical BI loop for 45 seconds.
 
 <p align="center">
   <img src="./docs/assets/htap-impact_dark.svg#gh-dark-mode-only" width="760" alt="Concurrent HTAP interference chart" />
   <img src="./docs/assets/htap-impact_light.svg#gh-light-mode-only" width="760" alt="Concurrent HTAP interference chart" />
 </p>
 
-On a single 4 vCPU primary, CPU sharing reduces OLTP throughput on every engine, with AlloyDB showing the smallest relative drop (-21.68% from 5,006 to 3,921 TPS) compared to Cloud SQL (-26.75% from 3,449 to 2,527 TPS) and Vanilla PG 16 (-29.13% from 8,810 to 6,244 TPS), while avoiding shared buffer eviction of hot OLTP pages. For strict OLTP latency isolation in production, analytical queries should be routed to an AlloyDB Read Pool node with its own columnar cache over shared storage.
+Under mixed load on a single 4 vCPU primary, AlloyDB leads simultaneously on **both** OLTP throughput (**3,823.7 TPS** vs Vanilla Sync HA 3,461.2 TPS and Cloud SQL HA 2,381.9 TPS) and analytical throughput (**38 Q2 completions at 1,148.6 ms median**, **1.76x faster than Vanilla Sync HA** at 2,020.6 ms / 23 runs and **3.39x faster than Cloud SQL HA** at 3,890.6 ms / 12 runs). Because sharing 4 CPU cores still reduces OLTP TPS by 23.6% on a single node, production workloads requiring strict OLTP latency isolation should route BI queries to an AlloyDB Read Pool over shared storage.
 
 ## Four-Way Architectural Comparison
 

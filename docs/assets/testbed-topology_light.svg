@@ -44,19 +44,19 @@
 
   <!-- Target 1: Vanilla PG 16 -->
   <rect x="412" y="80" width="444" height="80" rx="10" class="node"/>
-  <text x="434" y="108" class="lbl">1. Vanilla PostgreSQL 16 (Self-Managed GCE)</text>
-  <text x="434" y="130" class="mono-sm">n2-highmem-4 (4 vCPU, 32 GB RAM) + 250 GB PD-SSD</text>
-  <text x="434" y="148" class="sub">shared_buffers 8 GB, work_mem 4 MB, max_wal_size 4 GB</text>
+  <text x="434" y="108" class="lbl">1. Vanilla PostgreSQL 16 (Multi-Zone Sync HA)</text>
+  <text x="434" y="130" class="mono-sm">n2-highmem-4 Primary (1-a) + Sync Standby (1-b)</text>
+  <text x="434" y="148" class="sub">synchronous_standby_names, max_wal_size 1,504 MB, RTT 0.10 ms</text>
 
   <!-- Target 2: Cloud SQL PG 16 -->
   <rect x="412" y="170" width="444" height="80" rx="10" class="node"/>
-  <text x="434" y="198" class="lbl">2. Cloud SQL for PostgreSQL 16 (Enterprise)</text>
-  <text x="434" y="220" class="mono-sm">db-custom-4-26624 (4 vCPU, 26 GB RAM) + 250 GB PD-SSD</text>
-  <text x="434" y="238" class="sub">shared_buffers 8.5 GB, work_mem 4 MB, Zonal Private IP</text>
+  <text x="434" y="198" class="lbl">2. Cloud SQL for PostgreSQL 16 (Regional HA)</text>
+  <text x="434" y="220" class="mono-sm">db-custom-4-26624 (4 vCPU, 26 GB) + 250 GB Regional PD-SSD</text>
+  <text x="434" y="238" class="sub">availability-type=REGIONAL, max_wal_size 1,504 MB, RTT 0.98 ms</text>
 
   <!-- Target 3: AlloyDB PG 16 -->
   <rect x="412" y="260" width="444" height="80" rx="10" class="node"/>
-  <text x="434" y="288" class="lbl">3. AlloyDB for PostgreSQL 16 (Row &amp; Columnar)</text>
-  <text x="434" y="310" class="mono-sm">4 vCPU, 32 GB RAM + Colossus &amp; Log Processing Service</text>
-  <text x="434" y="328" class="sub">Columnar Engine 8 GB, Row/OS 24 GB, Zonal Private IP</text>
+  <text x="434" y="288" class="lbl">3. AlloyDB for PostgreSQL 16 (Multi-Zone Sync)</text>
+  <text x="434" y="310" class="mono-sm">4 vCPU, 32 GB RAM + Colossus Multi-Zone Sync Storage</text>
+  <text x="434" y="328" class="sub">Columnar Engine 8 GB, max_wal_size 1,504 MB, RTT 0.14 ms</text>
 </svg>

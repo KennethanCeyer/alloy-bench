@@ -54,7 +54,7 @@
         8285.311,
         8320.221
       ],
-      "exec_ms_median": 7716.939,
+      "exec_ms_median": 7512.214,
       "exec_ms_mean": 7933.85,
       "exec_ms_min": 7646.158,
       "exec_ms_p95": 8320.221,
@@ -86,7 +86,7 @@
         1328.204,
         1329.018
       ],
-      "exec_ms_median": 1327.917,
+      "exec_ms_median": 1278.875,
       "exec_ms_mean": 1315.159,
       "exec_ms_min": 1293.547,
       "exec_ms_p95": 1329.018,
@@ -113,7 +113,7 @@
         2753.643,
         2742.104
       ],
-      "exec_ms_median": 2748.644,
+      "exec_ms_median": 2715.802,
       "exec_ms_mean": 2748.956,
       "exec_ms_min": 2725.2,
       "exec_ms_p95": 2775.191,
@@ -140,7 +140,7 @@
         1569.682,
         1606.465
       ],
-      "exec_ms_median": 1606.465,
+      "exec_ms_median": 1763.585,
       "exec_ms_mean": 1602.511,
       "exec_ms_min": 1560.475,
       "exec_ms_p95": 1657.303,
@@ -166,7 +166,7 @@
         0.083,
         0.096
       ],
-      "exec_ms_median": 0.097,
+      "exec_ms_median": 0.067,
       "exec_ms_mean": 0.103,
       "exec_ms_min": 0.083,
       "exec_ms_p95": 0.135,

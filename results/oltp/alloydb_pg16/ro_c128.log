@@ -1,11 +1,11 @@
 pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1), server 16.15)
 starting vacuum...end.
-progress: 5.0 s, 43807.0 tps, lat 2.452 ms stddev 1.089, 0 failed
-progress: 10.0 s, 53064.8 tps, lat 2.410 ms stddev 0.906, 0 failed
-progress: 15.0 s, 53122.7 tps, lat 2.407 ms stddev 0.955, 0 failed
-progress: 20.0 s, 49209.7 tps, lat 2.599 ms stddev 1.159, 0 failed
-progress: 25.0 s, 49364.6 tps, lat 2.590 ms stddev 1.380, 0 failed
-progress: 30.0 s, 51495.5 tps, lat 2.484 ms stddev 1.345, 0 failed
+progress: 5.0 s, 42813.5 tps, lat 2.542 ms stddev 1.164, 0 failed
+progress: 10.0 s, 50134.3 tps, lat 2.551 ms stddev 0.964, 0 failed
+progress: 15.0 s, 51270.9 tps, lat 2.495 ms stddev 0.982, 0 failed
+progress: 20.0 s, 51626.5 tps, lat 2.477 ms stddev 1.163, 0 failed
+progress: 25.0 s, 48141.6 tps, lat 2.656 ms stddev 1.473, 0 failed
+progress: 30.0 s, 48329.3 tps, lat 2.648 ms stddev 1.202, 0 failed
 transaction type: <builtin: select only>
 scaling factor: 200
 query mode: prepared
@@ -13,12 +13,12 @@ number of clients: 128
 number of threads: 8
 maximum number of tries: 1
 duration: 30 s
-number of transactions actually processed: 1500429
+number of transactions actually processed: 1461688
 number of failed transactions: 0 (0.000%)
-latency average = 2.489 ms
-latency stddev = 1.153 ms
-initial connection time = 783.356 ms
-tps = 51319.491521 (without initial connection time)
+latency average = 2.560 ms
+latency stddev = 1.169 ms
+initial connection time = 730.097 ms
+tps = 49918.792929 (without initial connection time)
 statement latencies in milliseconds and failures:
          0.001           0  \set aid random(1, 100000 * :scale)
-         2.489           0  SELECT abalance FROM pgbench_accounts WHERE aid = :aid;
+         2.560           0  SELECT abalance FROM pgbench_accounts WHERE aid = :aid;

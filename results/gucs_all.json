@@ -4,19 +4,20 @@
     "checkpoint_timeout": "300 s",
     "effective_cache_size": "3145728 8kB",
     "full_page_writes": "on",
-    "maintenance_work_mem": "1048576 kB",
-    "max_connections": "300",
+    "maintenance_work_mem": "65536 kB",
+    "max_connections": "500",
     "max_parallel_workers": "8",
     "max_parallel_workers_per_gather": "2",
-    "max_wal_size": "4096 MB",
+    "max_wal_size": "1504 MB",
     "max_worker_processes": "8",
-    "min_wal_size": "1024 MB",
-    "random_page_cost": "1.1",
+    "min_wal_size": "80 MB",
+    "random_page_cost": "4",
     "server_version": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
     "shared_buffers": "1048576 8kB",
     "synchronous_commit": "on",
     "wal_compression": "off",
-    "work_mem": "4096 kB"
+    "work_mem": "4096 kB",
+    "synchronous_standby_names": "FIRST 1 (pg16_standby)"
   },
   "cloudsql_pg16": {
     "checkpoint_completion_target": "0.9",
@@ -35,7 +36,8 @@
     "shared_buffers": "1111552 8kB",
     "synchronous_commit": "on",
     "wal_compression": "off",
-    "work_mem": "4096 kB"
+    "work_mem": "4096 kB",
+    "availability_type": "REGIONAL"
   },
   "alloydb_pg16": {
     "checkpoint_completion_target": "0.9",
@@ -57,6 +59,7 @@
     "shared_buffers": "2238720 8kB",
     "synchronous_commit": "on",
     "wal_compression": "off",
-    "work_mem": "4096 kB"
+    "work_mem": "4096 kB",
+    "storage_durability": "Multi-Zone Colossus Synchronous"
   }
 }

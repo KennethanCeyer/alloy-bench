@@ -1,155 +1,155 @@
 pgbench (16.16 (Ubuntu 16.16-0ubuntu0.24.04.1))
 starting vacuum...end.
-progress: 1.0 s, 3419.7 tps, lat 11.568 ms stddev 4.852, 0 failed
-progress: 2.0 s, 5779.2 tps, lat 11.082 ms stddev 3.383, 0 failed
-progress: 3.0 s, 6107.8 tps, lat 10.461 ms stddev 2.887, 0 failed
-progress: 4.0 s, 6316.2 tps, lat 10.143 ms stddev 2.775, 0 failed
-progress: 5.0 s, 6046.8 tps, lat 10.496 ms stddev 3.717, 0 failed
-progress: 6.0 s, 5586.0 tps, lat 11.534 ms stddev 4.370, 0 failed
-progress: 7.0 s, 6394.0 tps, lat 10.033 ms stddev 3.297, 0 failed
-progress: 8.0 s, 6414.0 tps, lat 9.980 ms stddev 2.861, 0 failed
-progress: 9.0 s, 6335.9 tps, lat 10.074 ms stddev 2.958, 0 failed
-progress: 10.0 s, 5827.5 tps, lat 10.965 ms stddev 3.285, 0 failed
-progress: 11.0 s, 6002.7 tps, lat 10.651 ms stddev 3.354, 0 failed
-progress: 12.0 s, 5992.4 tps, lat 10.702 ms stddev 3.654, 0 failed
-progress: 13.0 s, 5378.4 tps, lat 11.923 ms stddev 4.367, 0 failed
-progress: 14.0 s, 5926.2 tps, lat 10.784 ms stddev 3.577, 0 failed
-progress: 15.0 s, 6038.9 tps, lat 10.598 ms stddev 3.139, 0 failed
-progress: 16.0 s, 5659.4 tps, lat 11.301 ms stddev 3.894, 0 failed
-progress: 17.0 s, 6058.7 tps, lat 10.534 ms stddev 3.136, 0 failed
-progress: 18.0 s, 6197.0 tps, lat 10.341 ms stddev 3.333, 0 failed
-progress: 19.0 s, 5993.9 tps, lat 10.669 ms stddev 3.386, 0 failed
-progress: 20.0 s, 6220.1 tps, lat 10.295 ms stddev 3.398, 0 failed
-progress: 21.0 s, 6428.1 tps, lat 9.953 ms stddev 2.940, 0 failed
-progress: 22.0 s, 6389.3 tps, lat 10.012 ms stddev 3.037, 0 failed
-progress: 23.0 s, 6595.6 tps, lat 9.704 ms stddev 3.143, 0 failed
-progress: 24.0 s, 6731.9 tps, lat 9.510 ms stddev 2.486, 0 failed
-progress: 25.0 s, 6246.1 tps, lat 10.250 ms stddev 2.891, 0 failed
-progress: 26.0 s, 5969.0 tps, lat 10.678 ms stddev 3.369, 0 failed
-progress: 27.0 s, 5601.1 tps, lat 11.404 ms stddev 4.682, 0 failed
-progress: 28.0 s, 5302.3 tps, lat 12.130 ms stddev 4.669, 0 failed
-progress: 29.0 s, 4754.7 tps, lat 13.453 ms stddev 5.590, 0 failed
-progress: 30.0 s, 6312.9 tps, lat 10.123 ms stddev 2.793, 0 failed
-progress: 31.0 s, 6288.0 tps, lat 10.193 ms stddev 2.979, 0 failed
-progress: 32.0 s, 5718.9 tps, lat 11.191 ms stddev 3.536, 0 failed
-progress: 33.0 s, 6448.2 tps, lat 9.941 ms stddev 2.821, 0 failed
-progress: 34.0 s, 5954.9 tps, lat 10.752 ms stddev 3.405, 0 failed
-progress: 35.0 s, 6498.0 tps, lat 9.851 ms stddev 2.897, 0 failed
-progress: 36.0 s, 6362.9 tps, lat 10.003 ms stddev 2.755, 0 failed
-progress: 37.0 s, 5803.0 tps, lat 10.991 ms stddev 3.671, 0 failed
-progress: 38.0 s, 5482.0 tps, lat 11.758 ms stddev 4.065, 0 failed
-progress: 39.0 s, 5921.0 tps, lat 10.782 ms stddev 3.502, 0 failed
-progress: 40.0 s, 6682.2 tps, lat 9.588 ms stddev 2.643, 0 failed
-progress: 41.0 s, 6187.0 tps, lat 10.358 ms stddev 3.166, 0 failed
-progress: 42.0 s, 5707.7 tps, lat 11.184 ms stddev 3.720, 0 failed
-progress: 43.0 s, 5935.1 tps, lat 10.790 ms stddev 3.211, 0 failed
-progress: 44.0 s, 5574.1 tps, lat 11.464 ms stddev 3.624, 0 failed
-progress: 45.0 s, 6486.3 tps, lat 9.897 ms stddev 2.756, 0 failed
-progress: 46.0 s, 6078.8 tps, lat 10.509 ms stddev 2.973, 0 failed
-progress: 47.0 s, 6283.3 tps, lat 10.188 ms stddev 3.029, 0 failed
-progress: 48.0 s, 6031.7 tps, lat 10.594 ms stddev 3.298, 0 failed
-progress: 49.0 s, 6460.4 tps, lat 9.922 ms stddev 2.582, 0 failed
-progress: 50.0 s, 6393.6 tps, lat 9.997 ms stddev 3.125, 0 failed
-progress: 51.0 s, 5985.8 tps, lat 10.681 ms stddev 3.070, 0 failed
-progress: 52.0 s, 6428.5 tps, lat 9.973 ms stddev 2.843, 0 failed
-progress: 53.0 s, 6014.6 tps, lat 10.612 ms stddev 3.482, 0 failed
-progress: 54.0 s, 6417.0 tps, lat 9.976 ms stddev 2.841, 0 failed
-progress: 55.0 s, 6333.4 tps, lat 10.122 ms stddev 3.128, 0 failed
-progress: 56.0 s, 6450.6 tps, lat 9.930 ms stddev 2.919, 0 failed
-progress: 57.0 s, 5875.0 tps, lat 10.858 ms stddev 3.773, 0 failed
-progress: 58.0 s, 5248.9 tps, lat 12.130 ms stddev 4.068, 0 failed
-progress: 59.0 s, 4247.1 tps, lat 15.167 ms stddev 8.460, 0 failed
-progress: 60.0 s, 5256.1 tps, lat 12.170 ms stddev 4.146, 0 failed
-progress: 61.0 s, 5351.0 tps, lat 11.942 ms stddev 4.054, 0 failed
-progress: 62.0 s, 4948.8 tps, lat 12.939 ms stddev 4.458, 0 failed
-progress: 63.0 s, 5967.4 tps, lat 10.728 ms stddev 3.147, 0 failed
-progress: 64.0 s, 5653.7 tps, lat 11.346 ms stddev 3.493, 0 failed
-progress: 65.0 s, 5928.7 tps, lat 10.784 ms stddev 3.624, 0 failed
-progress: 66.0 s, 5499.3 tps, lat 11.637 ms stddev 3.885, 0 failed
-progress: 67.0 s, 5843.0 tps, lat 10.956 ms stddev 3.513, 0 failed
-progress: 68.0 s, 5794.8 tps, lat 11.037 ms stddev 3.516, 0 failed
-progress: 69.0 s, 5437.9 tps, lat 11.728 ms stddev 3.765, 0 failed
-progress: 70.0 s, 4338.2 tps, lat 14.808 ms stddev 5.720, 0 failed
-progress: 71.0 s, 5957.0 tps, lat 10.713 ms stddev 3.342, 0 failed
-progress: 72.0 s, 4454.9 tps, lat 14.346 ms stddev 6.141, 0 failed
-progress: 73.0 s, 4593.0 tps, lat 13.974 ms stddev 4.901, 0 failed
-progress: 74.0 s, 4231.0 tps, lat 15.123 ms stddev 6.134, 0 failed
-progress: 75.0 s, 5104.0 tps, lat 12.539 ms stddev 4.134, 0 failed
-progress: 76.0 s, 5239.4 tps, lat 12.206 ms stddev 4.504, 0 failed
-progress: 77.0 s, 5509.6 tps, lat 11.610 ms stddev 3.983, 0 failed
-progress: 78.0 s, 5709.0 tps, lat 11.229 ms stddev 3.380, 0 failed
-progress: 79.0 s, 5110.1 tps, lat 12.520 ms stddev 4.424, 0 failed
-progress: 80.0 s, 5973.9 tps, lat 10.670 ms stddev 3.360, 0 failed
-progress: 81.0 s, 5983.0 tps, lat 10.717 ms stddev 3.392, 0 failed
-progress: 82.0 s, 5775.0 tps, lat 11.104 ms stddev 3.242, 0 failed
-progress: 83.0 s, 4986.0 tps, lat 12.794 ms stddev 4.834, 0 failed
-progress: 84.0 s, 5823.9 tps, lat 11.025 ms stddev 3.406, 0 failed
-progress: 85.0 s, 5460.1 tps, lat 11.699 ms stddev 3.875, 0 failed
-progress: 86.0 s, 6074.2 tps, lat 10.534 ms stddev 3.038, 0 failed
-progress: 87.0 s, 5517.9 tps, lat 11.574 ms stddev 4.086, 0 failed
-progress: 88.0 s, 5503.9 tps, lat 11.635 ms stddev 3.819, 0 failed
-progress: 89.0 s, 2870.0 tps, lat 22.272 ms stddev 12.418, 0 failed
-progress: 90.0 s, 4478.3 tps, lat 14.333 ms stddev 5.426, 0 failed
-progress: 91.0 s, 5435.6 tps, lat 11.762 ms stddev 3.566, 0 failed
-progress: 92.0 s, 4906.1 tps, lat 13.046 ms stddev 4.589, 0 failed
-progress: 93.0 s, 5256.9 tps, lat 12.179 ms stddev 3.891, 0 failed
-progress: 94.0 s, 5834.0 tps, lat 10.956 ms stddev 3.674, 0 failed
-progress: 95.0 s, 6423.9 tps, lat 9.987 ms stddev 2.974, 0 failed
-progress: 96.0 s, 6349.0 tps, lat 10.071 ms stddev 2.791, 0 failed
-progress: 97.0 s, 5899.2 tps, lat 10.826 ms stddev 3.347, 0 failed
-progress: 98.0 s, 5502.9 tps, lat 11.646 ms stddev 3.921, 0 failed
-progress: 99.0 s, 6310.2 tps, lat 10.128 ms stddev 2.767, 0 failed
-progress: 100.0 s, 5552.8 tps, lat 11.544 ms stddev 3.711, 0 failed
-progress: 101.0 s, 5675.1 tps, lat 11.267 ms stddev 3.658, 0 failed
-progress: 102.0 s, 5526.3 tps, lat 11.579 ms stddev 3.971, 0 failed
-progress: 103.0 s, 5779.6 tps, lat 11.079 ms stddev 3.200, 0 failed
-progress: 104.0 s, 6131.4 tps, lat 10.459 ms stddev 3.285, 0 failed
-progress: 105.0 s, 6400.6 tps, lat 9.957 ms stddev 2.869, 0 failed
-progress: 106.0 s, 6218.9 tps, lat 10.295 ms stddev 3.146, 0 failed
-progress: 107.0 s, 6219.0 tps, lat 10.313 ms stddev 2.993, 0 failed
-progress: 108.0 s, 6612.4 tps, lat 9.661 ms stddev 2.682, 0 failed
-progress: 109.0 s, 5970.1 tps, lat 10.742 ms stddev 3.236, 0 failed
-progress: 110.0 s, 6424.9 tps, lat 9.946 ms stddev 3.272, 0 failed
-progress: 111.0 s, 6297.6 tps, lat 10.152 ms stddev 3.048, 0 failed
-progress: 112.0 s, 6666.3 tps, lat 9.603 ms stddev 2.765, 0 failed
-progress: 113.0 s, 6628.1 tps, lat 9.647 ms stddev 2.716, 0 failed
-progress: 114.0 s, 6563.7 tps, lat 9.745 ms stddev 2.680, 0 failed
-progress: 115.0 s, 6393.0 tps, lat 10.027 ms stddev 2.885, 0 failed
-progress: 116.0 s, 6155.0 tps, lat 10.403 ms stddev 3.242, 0 failed
-progress: 117.0 s, 5337.9 tps, lat 11.908 ms stddev 4.477, 0 failed
-progress: 118.0 s, 5881.1 tps, lat 10.911 ms stddev 3.532, 0 failed
-progress: 119.0 s, 4466.9 tps, lat 14.352 ms stddev 7.430, 0 failed
-progress: 120.0 s, 6548.1 tps, lat 9.781 ms stddev 2.621, 0 failed
-progress: 121.0 s, 5623.0 tps, lat 11.344 ms stddev 3.846, 0 failed
-progress: 122.0 s, 4965.2 tps, lat 12.929 ms stddev 4.253, 0 failed
-progress: 123.0 s, 6152.8 tps, lat 10.374 ms stddev 3.025, 0 failed
-progress: 124.0 s, 5867.1 tps, lat 10.914 ms stddev 3.394, 0 failed
-progress: 125.0 s, 6350.9 tps, lat 10.066 ms stddev 3.138, 0 failed
-progress: 126.0 s, 5837.3 tps, lat 10.952 ms stddev 3.375, 0 failed
-progress: 127.0 s, 6026.7 tps, lat 10.671 ms stddev 3.589, 0 failed
-progress: 128.0 s, 5974.0 tps, lat 10.694 ms stddev 3.449, 0 failed
-progress: 129.0 s, 6403.9 tps, lat 9.987 ms stddev 2.882, 0 failed
-progress: 130.0 s, 6642.4 tps, lat 9.619 ms stddev 2.507, 0 failed
-progress: 131.0 s, 6247.8 tps, lat 10.241 ms stddev 3.058, 0 failed
-progress: 132.0 s, 6056.0 tps, lat 10.589 ms stddev 3.381, 0 failed
-progress: 133.0 s, 5396.3 tps, lat 11.814 ms stddev 3.943, 0 failed
-progress: 134.0 s, 5723.6 tps, lat 11.226 ms stddev 3.835, 0 failed
-progress: 135.0 s, 5859.0 tps, lat 10.915 ms stddev 3.442, 0 failed
-progress: 136.0 s, 5019.8 tps, lat 12.686 ms stddev 3.977, 0 failed
-progress: 137.0 s, 5477.1 tps, lat 11.751 ms stddev 4.348, 0 failed
-progress: 138.0 s, 5835.1 tps, lat 10.973 ms stddev 3.563, 0 failed
-progress: 139.0 s, 5462.0 tps, lat 11.711 ms stddev 4.288, 0 failed
-progress: 140.0 s, 5488.0 tps, lat 11.668 ms stddev 4.543, 0 failed
-progress: 141.0 s, 6131.0 tps, lat 10.408 ms stddev 2.981, 0 failed
-progress: 142.0 s, 5423.9 tps, lat 11.762 ms stddev 4.253, 0 failed
-progress: 143.0 s, 5842.9 tps, lat 11.004 ms stddev 3.458, 0 failed
-progress: 144.0 s, 5903.5 tps, lat 10.847 ms stddev 3.516, 0 failed
-progress: 145.0 s, 6557.6 tps, lat 9.758 ms stddev 2.905, 0 failed
-progress: 146.0 s, 6642.4 tps, lat 9.641 ms stddev 2.803, 0 failed
-progress: 147.0 s, 4999.7 tps, lat 12.768 ms stddev 5.632, 0 failed
-progress: 148.0 s, 5597.0 tps, lat 11.411 ms stddev 3.868, 0 failed
-progress: 149.0 s, 4003.0 tps, lat 15.952 ms stddev 6.468, 0 failed
-progress: 150.0 s, 5581.0 tps, lat 11.446 ms stddev 3.495, 0 failed
+progress: 1.0 s, 3046.8 tps, lat 11.998 ms stddev 6.455, 0 failed
+progress: 2.0 s, 4957.2 tps, lat 12.897 ms stddev 4.651, 0 failed
+progress: 3.0 s, 5901.1 tps, lat 10.839 ms stddev 3.035, 0 failed
+progress: 4.0 s, 5283.6 tps, lat 12.114 ms stddev 4.781, 0 failed
+progress: 5.0 s, 5690.0 tps, lat 11.262 ms stddev 3.559, 0 failed
+progress: 6.0 s, 5662.1 tps, lat 11.286 ms stddev 3.344, 0 failed
+progress: 7.0 s, 6004.9 tps, lat 10.638 ms stddev 2.866, 0 failed
+progress: 8.0 s, 5613.1 tps, lat 11.418 ms stddev 3.592, 0 failed
+progress: 9.0 s, 5881.0 tps, lat 10.867 ms stddev 3.201, 0 failed
+progress: 10.0 s, 5647.8 tps, lat 11.350 ms stddev 3.582, 0 failed
+progress: 11.0 s, 4974.1 tps, lat 12.823 ms stddev 5.216, 0 failed
+progress: 12.0 s, 5491.0 tps, lat 11.695 ms stddev 3.258, 0 failed
+progress: 13.0 s, 4010.0 tps, lat 15.893 ms stddev 6.866, 0 failed
+progress: 14.0 s, 4690.0 tps, lat 13.673 ms stddev 5.137, 0 failed
+progress: 15.0 s, 5827.8 tps, lat 10.992 ms stddev 3.008, 0 failed
+progress: 16.0 s, 5528.1 tps, lat 11.546 ms stddev 3.708, 0 failed
+progress: 17.0 s, 5606.0 tps, lat 11.440 ms stddev 3.398, 0 failed
+progress: 18.0 s, 6083.9 tps, lat 10.500 ms stddev 2.950, 0 failed
+progress: 19.0 s, 5647.9 tps, lat 11.331 ms stddev 3.474, 0 failed
+progress: 20.0 s, 5579.5 tps, lat 11.499 ms stddev 3.626, 0 failed
+progress: 21.0 s, 5901.6 tps, lat 10.852 ms stddev 3.409, 0 failed
+progress: 22.0 s, 5751.0 tps, lat 11.098 ms stddev 3.962, 0 failed
+progress: 23.0 s, 5337.0 tps, lat 12.021 ms stddev 4.235, 0 failed
+progress: 24.0 s, 6038.1 tps, lat 10.611 ms stddev 3.462, 0 failed
+progress: 25.0 s, 6158.9 tps, lat 10.348 ms stddev 3.043, 0 failed
+progress: 26.0 s, 5651.0 tps, lat 11.326 ms stddev 4.280, 0 failed
+progress: 27.0 s, 5732.9 tps, lat 11.128 ms stddev 3.533, 0 failed
+progress: 28.0 s, 5800.1 tps, lat 11.082 ms stddev 3.255, 0 failed
+progress: 29.0 s, 5722.9 tps, lat 11.206 ms stddev 3.562, 0 failed
+progress: 30.0 s, 5450.8 tps, lat 11.706 ms stddev 3.517, 0 failed
+progress: 31.0 s, 5461.2 tps, lat 11.744 ms stddev 3.548, 0 failed
+progress: 32.0 s, 5476.4 tps, lat 11.689 ms stddev 3.640, 0 failed
+progress: 33.0 s, 5759.6 tps, lat 11.111 ms stddev 3.532, 0 failed
+progress: 34.0 s, 5774.4 tps, lat 10.983 ms stddev 3.157, 0 failed
+progress: 35.0 s, 5872.6 tps, lat 10.961 ms stddev 3.616, 0 failed
+progress: 36.0 s, 6090.0 tps, lat 10.519 ms stddev 3.335, 0 failed
+progress: 37.0 s, 6033.0 tps, lat 10.634 ms stddev 3.629, 0 failed
+progress: 38.0 s, 5362.0 tps, lat 11.884 ms stddev 4.187, 0 failed
+progress: 39.0 s, 5732.0 tps, lat 11.193 ms stddev 3.590, 0 failed
+progress: 40.0 s, 5556.9 tps, lat 11.502 ms stddev 3.449, 0 failed
+progress: 41.0 s, 5377.0 tps, lat 11.864 ms stddev 4.286, 0 failed
+progress: 42.0 s, 5979.1 tps, lat 10.749 ms stddev 3.160, 0 failed
+progress: 43.0 s, 5274.0 tps, lat 12.082 ms stddev 5.696, 0 failed
+progress: 44.0 s, 5162.0 tps, lat 12.395 ms stddev 4.857, 0 failed
+progress: 45.0 s, 5747.0 tps, lat 11.186 ms stddev 3.321, 0 failed
+progress: 46.0 s, 5616.0 tps, lat 11.353 ms stddev 3.417, 0 failed
+progress: 47.0 s, 5757.9 tps, lat 11.117 ms stddev 3.616, 0 failed
+progress: 48.0 s, 5701.0 tps, lat 11.252 ms stddev 3.426, 0 failed
+progress: 49.0 s, 5575.0 tps, lat 11.485 ms stddev 3.653, 0 failed
+progress: 50.0 s, 5612.0 tps, lat 11.422 ms stddev 3.610, 0 failed
+progress: 51.0 s, 5706.1 tps, lat 11.117 ms stddev 3.398, 0 failed
+progress: 52.0 s, 5845.0 tps, lat 11.019 ms stddev 3.309, 0 failed
+progress: 53.0 s, 5901.9 tps, lat 10.845 ms stddev 3.458, 0 failed
+progress: 54.0 s, 5816.0 tps, lat 10.972 ms stddev 3.678, 0 failed
+progress: 55.0 s, 6105.1 tps, lat 10.522 ms stddev 3.003, 0 failed
+progress: 56.0 s, 5574.3 tps, lat 11.458 ms stddev 3.663, 0 failed
+progress: 57.0 s, 5903.5 tps, lat 10.840 ms stddev 3.103, 0 failed
+progress: 58.0 s, 6173.0 tps, lat 10.377 ms stddev 3.236, 0 failed
+progress: 59.0 s, 5980.0 tps, lat 10.670 ms stddev 3.162, 0 failed
+progress: 60.0 s, 6275.8 tps, lat 10.206 ms stddev 2.547, 0 failed
+progress: 61.0 s, 5733.3 tps, lat 11.190 ms stddev 3.206, 0 failed
+progress: 62.0 s, 5455.8 tps, lat 11.690 ms stddev 3.568, 0 failed
+progress: 63.0 s, 5606.0 tps, lat 11.439 ms stddev 3.573, 0 failed
+progress: 64.0 s, 5770.0 tps, lat 11.110 ms stddev 3.783, 0 failed
+progress: 65.0 s, 5578.4 tps, lat 11.477 ms stddev 3.307, 0 failed
+progress: 66.0 s, 5801.5 tps, lat 11.019 ms stddev 3.278, 0 failed
+progress: 67.0 s, 6063.1 tps, lat 10.563 ms stddev 3.084, 0 failed
+progress: 68.0 s, 5597.0 tps, lat 11.407 ms stddev 3.432, 0 failed
+progress: 69.0 s, 5783.0 tps, lat 11.056 ms stddev 3.436, 0 failed
+progress: 70.0 s, 5797.0 tps, lat 11.040 ms stddev 3.417, 0 failed
+progress: 71.0 s, 5624.1 tps, lat 11.366 ms stddev 3.847, 0 failed
+progress: 72.0 s, 5828.8 tps, lat 10.908 ms stddev 3.088, 0 failed
+progress: 73.0 s, 4894.2 tps, lat 13.139 ms stddev 5.131, 0 failed
+progress: 74.0 s, 5515.9 tps, lat 11.607 ms stddev 3.829, 0 failed
+progress: 75.0 s, 5700.0 tps, lat 11.265 ms stddev 3.409, 0 failed
+progress: 76.0 s, 5565.0 tps, lat 11.499 ms stddev 3.313, 0 failed
+progress: 77.0 s, 5799.1 tps, lat 11.002 ms stddev 3.098, 0 failed
+progress: 78.0 s, 6058.0 tps, lat 10.569 ms stddev 2.919, 0 failed
+progress: 79.0 s, 5473.9 tps, lat 11.633 ms stddev 3.302, 0 failed
+progress: 80.0 s, 5533.2 tps, lat 11.659 ms stddev 3.997, 0 failed
+progress: 81.0 s, 5740.9 tps, lat 11.132 ms stddev 3.368, 0 failed
+progress: 82.0 s, 5782.0 tps, lat 11.045 ms stddev 3.725, 0 failed
+progress: 83.0 s, 5755.0 tps, lat 11.131 ms stddev 3.617, 0 failed
+progress: 84.0 s, 6084.0 tps, lat 10.491 ms stddev 2.850, 0 failed
+progress: 85.0 s, 5830.1 tps, lat 11.024 ms stddev 3.203, 0 failed
+progress: 86.0 s, 5520.0 tps, lat 11.584 ms stddev 4.508, 0 failed
+progress: 87.0 s, 5876.9 tps, lat 10.877 ms stddev 3.063, 0 failed
+progress: 88.0 s, 5474.1 tps, lat 11.691 ms stddev 3.546, 0 failed
+progress: 89.0 s, 5788.9 tps, lat 11.043 ms stddev 3.517, 0 failed
+progress: 90.0 s, 5475.8 tps, lat 11.678 ms stddev 3.494, 0 failed
+progress: 91.0 s, 5917.2 tps, lat 10.827 ms stddev 3.175, 0 failed
+progress: 92.0 s, 5735.1 tps, lat 11.180 ms stddev 3.940, 0 failed
+progress: 93.0 s, 5815.3 tps, lat 11.004 ms stddev 3.246, 0 failed
+progress: 94.0 s, 5943.7 tps, lat 10.732 ms stddev 3.142, 0 failed
+progress: 95.0 s, 5862.0 tps, lat 10.906 ms stddev 3.531, 0 failed
+progress: 96.0 s, 5982.0 tps, lat 10.744 ms stddev 3.059, 0 failed
+progress: 97.0 s, 5738.0 tps, lat 11.104 ms stddev 2.960, 0 failed
+progress: 98.0 s, 5260.1 tps, lat 12.171 ms stddev 4.775, 0 failed
+progress: 99.0 s, 6075.9 tps, lat 10.554 ms stddev 3.035, 0 failed
+progress: 100.0 s, 5454.0 tps, lat 11.707 ms stddev 3.152, 0 failed
+progress: 101.0 s, 4967.1 tps, lat 12.905 ms stddev 4.816, 0 failed
+progress: 102.0 s, 5699.9 tps, lat 11.215 ms stddev 3.985, 0 failed
+progress: 103.0 s, 4966.3 tps, lat 12.872 ms stddev 5.185, 0 failed
+progress: 104.0 s, 5407.8 tps, lat 11.857 ms stddev 4.483, 0 failed
+progress: 105.0 s, 5624.0 tps, lat 11.405 ms stddev 3.907, 0 failed
+progress: 106.0 s, 5459.8 tps, lat 11.696 ms stddev 3.657, 0 failed
+progress: 107.0 s, 5608.0 tps, lat 11.439 ms stddev 3.329, 0 failed
+progress: 108.0 s, 5678.1 tps, lat 11.266 ms stddev 3.286, 0 failed
+progress: 109.0 s, 5332.0 tps, lat 11.861 ms stddev 3.939, 0 failed
+progress: 110.0 s, 5595.0 tps, lat 11.559 ms stddev 3.576, 0 failed
+progress: 111.0 s, 5947.9 tps, lat 10.740 ms stddev 3.959, 0 failed
+progress: 112.0 s, 5916.0 tps, lat 10.836 ms stddev 3.272, 0 failed
+progress: 113.0 s, 5537.1 tps, lat 11.542 ms stddev 4.186, 0 failed
+progress: 114.0 s, 6471.0 tps, lat 9.896 ms stddev 2.447, 0 failed
+progress: 115.0 s, 5993.4 tps, lat 10.669 ms stddev 3.082, 0 failed
+progress: 116.0 s, 5306.6 tps, lat 12.083 ms stddev 4.257, 0 failed
+progress: 117.0 s, 5794.0 tps, lat 11.021 ms stddev 3.183, 0 failed
+progress: 118.0 s, 5818.0 tps, lat 10.980 ms stddev 3.130, 0 failed
+progress: 119.0 s, 5703.0 tps, lat 11.250 ms stddev 3.706, 0 failed
+progress: 120.0 s, 5871.2 tps, lat 10.851 ms stddev 3.425, 0 failed
+progress: 121.0 s, 5545.8 tps, lat 11.590 ms stddev 3.862, 0 failed
+progress: 122.0 s, 5630.0 tps, lat 11.354 ms stddev 3.695, 0 failed
+progress: 123.0 s, 5903.0 tps, lat 10.802 ms stddev 3.350, 0 failed
+progress: 124.0 s, 5765.0 tps, lat 11.167 ms stddev 4.091, 0 failed
+progress: 125.0 s, 5900.0 tps, lat 10.802 ms stddev 3.331, 0 failed
+progress: 126.0 s, 5945.1 tps, lat 10.772 ms stddev 3.369, 0 failed
+progress: 127.0 s, 6064.3 tps, lat 10.574 ms stddev 3.562, 0 failed
+progress: 128.0 s, 5493.7 tps, lat 11.623 ms stddev 4.228, 0 failed
+progress: 129.0 s, 5804.0 tps, lat 11.011 ms stddev 3.303, 0 failed
+progress: 130.0 s, 6113.3 tps, lat 10.445 ms stddev 3.069, 0 failed
+progress: 131.0 s, 5681.7 tps, lat 11.293 ms stddev 4.317, 0 failed
+progress: 132.0 s, 6147.0 tps, lat 10.429 ms stddev 3.223, 0 failed
+progress: 133.0 s, 5283.0 tps, lat 12.124 ms stddev 4.938, 0 failed
+progress: 134.0 s, 5542.0 tps, lat 11.560 ms stddev 4.095, 0 failed
+progress: 135.0 s, 5753.0 tps, lat 11.060 ms stddev 3.138, 0 failed
+progress: 136.0 s, 5949.0 tps, lat 10.825 ms stddev 3.418, 0 failed
+progress: 137.0 s, 5830.1 tps, lat 10.935 ms stddev 3.412, 0 failed
+progress: 138.0 s, 5831.3 tps, lat 11.009 ms stddev 3.790, 0 failed
+progress: 139.0 s, 6046.7 tps, lat 10.559 ms stddev 3.310, 0 failed
+progress: 140.0 s, 5615.2 tps, lat 11.398 ms stddev 3.545, 0 failed
+progress: 141.0 s, 5519.7 tps, lat 11.555 ms stddev 3.739, 0 failed
+progress: 142.0 s, 5700.0 tps, lat 11.214 ms stddev 3.400, 0 failed
+progress: 143.0 s, 5316.1 tps, lat 12.089 ms stddev 4.115, 0 failed
+progress: 144.0 s, 5684.0 tps, lat 11.266 ms stddev 3.654, 0 failed
+progress: 145.0 s, 5948.9 tps, lat 10.753 ms stddev 3.773, 0 failed
+progress: 146.0 s, 5597.4 tps, lat 11.430 ms stddev 4.607, 0 failed
+progress: 147.0 s, 6192.5 tps, lat 10.341 ms stddev 3.288, 0 failed
+progress: 148.0 s, 5980.0 tps, lat 10.690 ms stddev 3.139, 0 failed
+progress: 149.0 s, 6056.8 tps, lat 10.571 ms stddev 3.437, 0 failed
+progress: 150.0 s, 5909.6 tps, lat 10.785 ms stddev 3.167, 0 failed
 transaction type: /tmp/write_stress.sql
 scaling factor: 1
 query mode: prepared
@@ -157,18 +157,18 @@ number of clients: 64
 number of threads: 8
 maximum number of tries: 1
 duration: 150 s
-number of transactions actually processed: 870218
+number of transactions actually processed: 851667
 number of failed transactions: 0 (0.000%)
-latency average = 11.003 ms
-latency stddev = 3.929 ms
-initial connection time = 374.711 ms
-tps = 5813.503369 (without initial connection time)
+latency average = 11.239 ms
+latency stddev = 3.716 ms
+initial connection time = 419.706 ms
+tps = 5691.871024 (without initial connection time)
 statement latencies in milliseconds and failures:
          0.001           0  \set aid random(1, 100000 * :scale)
          0.000           0  \set bid random(1, 1 * :scale)
          0.000           0  \set tid random(1, 10 * :scale)
          0.000           0  \set delta random(-5000, 5000)
-         0.987           0  BEGIN;
-         1.161           0  UPDATE pgbench_accounts SET abalance = abalance + :delta WHERE aid = :aid;
-         1.392           0  INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
-         7.462           0  END;
+         1.453           0  BEGIN;
+         1.783           0  UPDATE pgbench_accounts SET abalance = abalance + :delta WHERE aid = :aid;
+         1.632           0  INSERT INTO pgbench_history (tid, bid, aid, delta, mtime) VALUES (:tid, :bid, :aid, :delta, CURRENT_TIMESTAMP);
+         6.371           0  END;

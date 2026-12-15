@@ -1,0 +1,17 @@
+{
+  "vanilla_pg16": {
+    "median_ms": 0.097,
+    "p95_ms": 0.112,
+    "mean_ms": 0.099
+  },
+  "cloudsql_pg16": {
+    "median_ms": 0.976,
+    "p95_ms": 1.07,
+    "mean_ms": 0.983
+  },
+  "alloydb_pg16": {
+    "median_ms": 0.14,
+    "p95_ms": 0.187,
+    "mean_ms": 0.148
+  }
+}
